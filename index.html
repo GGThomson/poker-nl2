@@ -2461,6 +2461,8 @@ inset 0 0 0 2px rgba(0,0,0,.85),inset 0 0 0 4px var(--trim,#6b4a2c),inset 0 0 0 
 html body #felt.felt::after{border:1.5px dashed color-mix(in srgb,var(--trim,#6b4a2c) 60%,#fff)!important;opacity:.42;inset:-8px!important}
 @media (min-width:900px){html body #felt.felt::after{inset:-10px!important}}
 html body #felt.felt::before{border:1.5px solid rgba(255,255,255,.13)!important}
+/* ===== Ronda 8: reparto fluido ===== */
+html body .seat .anim-deal,html body .anim-flip,html body .boardc .anim-deal{will-change:transform,opacity;backface-visibility:hidden}
 </style>
 </head>
 <body>
@@ -5083,6 +5085,8 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   function render(sn, o) {
     if (!sn) return; o = o || {};
     const showT = $('tb-types').checked;
+    // reparto: se miden todos los asientos antes de tocar nada (antes se recalculaba la página 6 veces seguidas)
+    let dealR = null; if (o.deal) { try { dealR = { fr: felt.getBoundingClientRect(), cr: seatEl.map(e => e.getBoundingClientRect()) }; } catch (e) { } }
     sn.players.forEach(p => {
       const el = seatEl[p.s]; if (p.out) { el.style.display = 'none'; betEl[p.s].hidden = true; prevBets[p.s] = 0; return; } el.style.display = '';
       const cl = el.classList, tg = (c, v) => { if (cl.contains(c) !== !!v) cl.toggle(c, !!v); };
@@ -5112,7 +5116,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
       }
       if (o.deal) {
         // reparto: las cartas salen del centro de la mesa (donde está el crupier) hacia cada asiento
-        try { const fr = felt.getBoundingClientRect(), cr = el.getBoundingClientRect(); if (fr.width && cr.width) { el.style.setProperty('--dx', Math.round(fr.left + fr.width * LY.POT[0] / 100 - (cr.left + cr.width / 2)) + 'px'); el.style.setProperty('--dy', Math.round(fr.top + fr.height * LY.POT[1] / 100 - (cr.top + cr.height * .3)) + 'px'); } } catch (e) { }
+        try { const fr = dealR && dealR.fr, cr = dealR && dealR.cr[p.s]; if (fr && cr && fr.width && cr.width) { el.style.setProperty('--dx', Math.round(fr.left + fr.width * LY.POT[0] / 100 - (cr.left + cr.width / 2)) + 'px'); el.style.setProperty('--dy', Math.round(fr.top + fr.height * LY.POT[1] / 100 - (cr.top + cr.height * .3)) + 'px'); } } catch (e) { }
       }
       const up = (k, v, fn) => { if (sk.c[k] !== v) { sk.c[k] = v; fn(v); } };
       up('cs', stackH(p.stack), v => { sk.cs.innerHTML = v; }); up('cards', cards, v => { sk.cards.innerHTML = v; });
