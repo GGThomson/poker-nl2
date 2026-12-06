@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="nl2-ver" content="d2f023e4e6">
+<meta name="nl2-ver" content="997be78461">
 <title>Mesa de práctica NL2</title>
 
 <style>
@@ -2725,6 +2725,28 @@ html body #toasts .toast.lvl{box-shadow:inset 2px 0 0 var(--rdl),0 14px 30px -12
 @keyframes spLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 @media (max-width:640px){html body #scr .brand{width:24px;height:24px}html body #scr h2,html body #scr .lx-title h2,html body #scr .rinfo h2,html body #scr #p-name{font-size:27px!important}html body #scr #lobby::before{width:170px;height:170px;top:-14px;right:-20px}}
+/* ===== Ronda 13: sin rectángulos de fondo; pestañas sin saltos ===== */
+/* la barra de scroll siempre reserva su espacio: ninguna pestaña se corre al cambiar */
+html body #scr{scrollbar-gutter:stable}
+/* mesa: sin la caja oscura detrás */
+html body #scr .tfloor{background:transparent!important;box-shadow:none!important;border:0!important}
+/* Aprender: la cabecera deja de ser tarjeta */
+html body #scr .lrn-h{background:transparent!important;border:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+html body #scr .lrn-h::before,html body #scr .lrn-h::after{display:none!important}
+/* Cálculo y "Tu sesión": secciones separadas por línea, como el resto */
+html body #scr #view-calc .card-p,html body #scr #view-train .card-p.sess{background:transparent!important;border:0!important;border-top:1px solid var(--zl)!important;border-radius:0!important;box-shadow:none!important;padding:14px 0 10px!important}
+html body #scr #view-calc .card-p:first-of-type{border-top:0!important}
+html body #scr :is(#view-calc,#view-train) .card-p>h2:first-child{font-size:22px!important}
+/* cifras: grilla con divisores en vez de cajitas */
+html body #scr .kpis{gap:0!important;border-top:1px solid var(--zl)}
+html body #scr .kpis>div{background:transparent!important;border:0!important;border-bottom:1px solid var(--zl)!important;border-radius:0!important;box-shadow:none!important;padding:8px 12px 8px 0!important}
+html body #scr .kpis:not(.kpis2)>div:not(:nth-child(3n+1)),html body #scr .kpis.kpis2>div:nth-child(2n){padding-left:12px!important;border-left:1px solid var(--zl)!important}
+html body #scr .kpis .l,html body #scr .kpis .sub{color:var(--tx2)!important}
+html body #scr .kpis .big{color:var(--tx)!important}
+html body #scr .kpis .big.neg{color:#e0707f!important}
+/* etiquetas: texto champagne, sin fondo (antes quedaba blanco sobre blanco) */
+html body #scr :is(.rsub,.pnav){overflow-x:auto!important;overflow-y:hidden!important;max-width:100%}
+html body #scr .tag{background:transparent!important;color:var(--ch)!important;padding:0!important;border:0!important;font-weight:700!important}
 </style>
 </head>
 <body>
