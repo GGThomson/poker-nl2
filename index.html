@@ -2506,22 +2506,149 @@ html body #felt.felt.tall{border-width:clamp(14px,4.2vw,22px)!important}
 @media (min-width:641px) and (max-width:1100px){html body .hstat small{display:none}}
 html body #felt .railart{position:absolute;z-index:0;pointer-events:none;background:0 0/100% 100% no-repeat;border-radius:inherit}
 html body #felt.rart::after{display:none!important}
+/* ===== Ronda 10: sistema visual (brief de rediseño) ===== */
+/* tokens: carbón casi uniforme, texto blanco suave, gris neutro, rojo solo con significado */
+:root{--cond:"Public Sans","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
+--z0:#0e0e0f;--z1:#151517;--z2:#1c1c1f;--z3:#26262a;--zl:#232327;--zl2:#303036;--tx:#ececea;--tx2:#9d9da4;--tx3:#6f6f76;--rd:#d7192d;--rdh:#e8283c;--r1:6px;--r2:8px;--r3:10px}
+html body{color:var(--tx)}
+html body #scr{background:var(--z0)}
+/* tipografía: una sola familia, escala corta */
+html body #scr h2{font-family:var(--body)!important;font-size:22px!important;font-weight:800!important;letter-spacing:-.015em!important;line-height:1.15!important}
+html body #scr h3{font-family:var(--body)!important;font-size:17px!important;font-weight:700!important;letter-spacing:-.01em!important;line-height:1.2!important}
+html body #scr .muted,html body #scr p.small{color:var(--tx2)}
+html body #scr :is(.big,#bank-num,.lx-bank b,.pr2,.nm2,.rg-v,.kp2 b,.pkpi .big){font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+/* encabezado: carbón, sin banda roja; la sección activa se marca con una línea roja */
+html body #scr header.nav{background:var(--z0)!important;border-bottom:1px solid var(--zl)!important}
+html body #scr header.nav::before{background:var(--z0)!important;box-shadow:0 0 0 100vmax var(--z0)!important}
+html body #scr .bankchip{border-right:1px solid var(--zl2)!important;display:flex!important;align-items:center!important;gap:7px!important}
+html body #scr #bank-num{color:var(--tx)!important;font-size:24px!important;font-weight:800!important;text-decoration:none!important}
+html body #scr .bankchip.bad #bank-num{color:var(--tx)!important;text-decoration:underline 2px var(--rd)!important;text-underline-offset:5px}
+html body #scr .ic{width:1em;height:1em;display:inline-block;vertical-align:-.12em;flex:none}
+html body #scr .bkc{width:18px;height:18px;color:var(--tx3)}
+html body #scr .tab{color:var(--tx2)!important;font-weight:600!important}
+html body #scr .tab:hover{color:var(--tx)!important}
+html body #scr .tab i{color:inherit!important;opacity:1!important;display:inline-flex;align-items:center}
+html body #scr .tab i .ic{width:15px;height:15px}
+html body #scr header.nav .tab[aria-selected="true"]{color:var(--tx)!important;box-shadow:inset 0 -2px 0 var(--rd)!important}
+html body #scr header.nav .tab[aria-selected="true"] i{color:var(--rd)!important}
+html body #scr .gear{background:var(--z2)!important;border-radius:var(--r2)!important;color:var(--tx)!important;fill:var(--tx)!important}
+html body #scr .hstat{color:var(--tx)}
+html body #scr .hsb{border-color:var(--tx2)}html body #scr .hsb::after{background:var(--tx2)}html body #scr .hsb u{background:var(--tx)}
+/* controles: planos, esquinas cortas, estados claros */
+html body #scr .btn.go,html body #scr .lhint .btn{background:var(--rd)!important;box-shadow:none!important;border-radius:var(--r2)!important;font-weight:700!important}
+html body #scr .btn.go:hover{background:var(--rdh)!important}
+html body #scr .btn.go:active{transform:translateY(1px)}
+html body #scr :is(.pbtn,#tb-lobby,#tb-leave){background:var(--z2)!important;border:1px solid var(--zl2)!important;border-radius:var(--r2)!important;box-shadow:none!important;font-weight:600!important}
+html body #scr :is(.pbtn,#tb-lobby,#tb-leave):hover{background:var(--z3)!important}
+html body #scr :is(.pbtn,#tb-lobby,#tb-leave):active{transform:translateY(1px)}
+html body #scr .pbtn[aria-pressed="true"],html body #scr .rsub .pbtn[aria-pressed="true"],html body #scr .pnav .pbtn[aria-pressed="true"]{background:var(--z3)!important;color:var(--tx)!important;border-color:var(--zl2)!important;box-shadow:inset 0 -2px 0 var(--rd)!important}
+html body #scr :is(button,a,[role=tab]):focus-visible{outline:2px solid var(--tx)!important;outline-offset:2px}
+html body #scr :is(button,.pbtn,.lrow,.tn2,.fm2,.tab){transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s}
+/* superficies: un solo nivel de tarjeta, sin sombras */
+html body #scr .card-p{background:var(--z1)!important;border:1px solid var(--zl)!important;border-radius:var(--r3)!important;box-shadow:none!important}
+/* ---- Sala de póker ---- */
+html body #scr #lobby{background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 0 0!important}
+html body #scr #lobby .lx-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px;margin:0 0 14px!important;padding:0!important}
+html body #scr #lobby .lx-title h2{margin:0 0 2px!important}
+html body #scr #lobby .lx-title p{margin:0!important;font-size:13px!important;color:var(--tx2)!important}
+html body #scr #lobby .lx-side{display:flex;align-items:center;gap:14px}
+html body #scr #lobby .lx-bank{text-align:left!important;line-height:1.1}
+html body #scr #lobby .lx-bank span{font-size:11px!important;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3)!important}
+html body #scr #lobby .lx-bank b{display:flex!important;align-items:center;gap:7px;font-family:var(--body)!important;font-size:30px!important;font-weight:800!important;color:var(--tx)!important}
+html body #scr #lobby .lx-bank b .bkc{width:20px;height:20px}
+html body #scr #lobby .lx-bank small{font-size:12px!important;color:var(--tx2)!important;margin-top:2px}
+html body #scr #lobby #lb-back{min-height:40px;padding:0 18px!important}
+/* formatos: un selector segmentado */
+html body #scr #lobby .lx-f{display:grid!important;grid-template-columns:repeat(3,1fr);gap:0!important;padding:3px!important;margin:0 0 14px!important;background:var(--z1)!important;border:1px solid var(--zl)!important;border-radius:var(--r2)!important}
+html body #scr #lobby .fm2{display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:6px 8px!important;background:transparent!important;border:0!important;border-radius:var(--r1)!important;box-shadow:none!important;color:var(--tx2)!important;text-align:left}
+html body #scr #lobby .fm2 *{color:inherit!important}
+html body #scr #lobby .fm2 b{font-family:var(--body)!important;font-size:14px!important;font-weight:700!important;display:block}
+html body #scr #lobby .fm2 small{font-size:11px!important;color:var(--tx3)!important;font-weight:500}
+html body #scr #lobby .fm2 .ico{display:inline-flex;width:18px;height:18px;opacity:.8}
+html body #scr #lobby .fm2 .ico svg{width:18px;height:18px}
+html body #scr #lobby .fm2:hover{color:var(--tx)!important}
+html body #scr #lobby .fm2[aria-pressed="true"]{background:var(--z3)!important;color:var(--tx)!important;box-shadow:inset 0 -2px 0 var(--rd)!important}
+html body #scr #lobby .fm2[aria-pressed="true"] small{color:var(--tx2)!important}
+/* mesas simultáneas: botones iguales, la activa en rojo */
+html body #scr #lobby .lx-t{display:grid!important;grid-template-columns:auto repeat(6,44px);justify-content:start!important;align-items:center;gap:6px!important;margin:0 0 6px!important}
+html body #scr #lobby .lx-t>span{font-size:13px!important;font-weight:600;color:var(--tx2);margin-right:6px!important}
+html body #scr #lobby .tn2{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:34px!important;min-width:0!important;padding:0!important;background:var(--z1)!important;border:1px solid var(--zl2)!important;border-radius:var(--r1)!important;color:var(--tx)!important;font-size:14px!important;font-weight:700!important;box-shadow:none!important}
+html body #scr #lobby .tn2:hover{background:var(--z2)!important}
+html body #scr #lobby .tn2.on{background:var(--rd)!important;border-color:var(--rd)!important;color:#fff!important}
+html body #scr #lobby .tn2.lock{color:var(--tx3)!important;background:transparent!important;border-style:dashed!important;cursor:default}
+html body #scr #lobby .tn2.lock svg{width:10px;height:10px}
+html body #scr #lobby .lx-tn{grid-column:1/-1;font-size:12px;color:var(--tx2);line-height:1.4;margin-top:2px}
+/* límites: lista profesional con divisores; la fila actual lleva la línea roja lateral */
+html body #scr #lobby .lx-list{margin-top:12px!important;border:0!important;border-bottom:1px solid var(--zl)!important;background:transparent!important;border-radius:0!important}
+html body #scr #lobby .lx-hd{font-size:11px!important;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3)!important;padding:0 12px 6px!important;border:0!important;background:transparent!important}
+html body #scr #lobby .lrow{position:relative;background:transparent!important;border:0!important;border-top:1px solid var(--zl)!important;border-radius:0!important;box-shadow:none!important;padding:12px 12px!important;align-items:center}
+html body #scr #lobby .lrow:hover{background:rgba(255,255,255,.025)!important}
+html body #scr #lobby .lrow.lock:hover{background:transparent!important}
+html body #scr #lobby .lrow.cur::before,html body #scr #lobby .lrow.cf::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--rd)}
+html body #scr #lobby .lrow .nm2{display:flex;align-items:center;gap:10px;font-family:var(--body)!important;font-size:18px!important;font-weight:800!important;color:var(--tx)!important}
+html body #scr #lobby .chp2{width:16px!important;height:16px!important;flex:none;border-radius:50%;background:var(--cc)!important;box-shadow:inset 0 0 0 2px rgba(0,0,0,.35)!important;-webkit-mask:radial-gradient(circle,#000 3px,transparent 3.5px,transparent 4.5px,#000 5px);mask:radial-gradient(circle,#000 3px,transparent 3.5px,transparent 4.5px,#000 5px)}
+html body #scr #lobby .lrow .sb2{font-size:14px!important;color:var(--tx2)!important;font-weight:500}
+html body #scr #lobby .lrow .pr2{font-family:var(--body)!important;font-size:15px!important;font-weight:700!important;color:var(--tx)!important}
+html body #scr #lobby .lrow .pr2 small{color:var(--tx2);font-weight:500;font-size:12px}
+html body #scr #lobby .lrow .op2{font-size:12px!important;color:var(--tx2)!important}
+html body #scr #lobby .lrow .go2{display:inline-flex;align-items:center;justify-content:center;min-width:96px;min-height:34px;padding:0 14px!important;background:transparent!important;border:1px solid var(--zl2)!important;border-radius:var(--r1)!important;box-shadow:none!important;color:var(--tx)!important;font-size:13px!important;font-weight:700!important}
+html body #scr #lobby .lrow:not(.lock):hover .go2{border-color:var(--tx2)!important}
+html body #scr #lobby .lrow.cur .go2,html body #scr #lobby .lrow.cf .go2{background:var(--rd)!important;border-color:var(--rd)!important;color:#fff!important}
+html body #scr #lobby .lrow.lock .nm2,html body #scr #lobby .lrow.lock .pr2{color:var(--tx3)!important}
+html body #scr #lobby .lrow.lock .sb2{color:var(--tx3)!important}
+html body #scr #lobby .lrow.lock .chp2{opacity:.35;filter:grayscale(1)}
+html body #scr #lobby .lrow.lock .go2{border:0!important;min-width:0;min-height:0;padding:0!important;justify-content:flex-end;gap:5px;color:var(--tx2)!important;font-weight:500!important;font-size:12px!important;text-align:right;line-height:1.3}
+html body #scr #lobby .lrow.lock .go2 svg{display:inline-block!important;width:11px;height:11px;flex:none;opacity:.7}
+html body #scr #lobby .lx-note{font-size:12.5px!important;color:var(--tx2)!important;margin:12px 0 0!important;line-height:1.5}
+html body #scr #lobby .lx-note+.lx-note{margin-top:4px!important}
+html body #scr #lobby .lx-note b{color:var(--tx)!important}
+@media (max-width:640px){
+html body #scr #bank-num{font-size:24px!important}
+html body #scr header.nav .tab{background:var(--z0)!important;border-top:1px solid var(--zl)!important;color:var(--tx3)!important;font-weight:600!important}
+html body #scr header.nav .tab i .ic{width:20px;height:20px}
+html body #scr header.nav .tab[aria-selected="true"]{color:var(--tx)!important;box-shadow:inset 0 2px 0 var(--rd)!important;background:var(--z0)!important}
+html body #scr header.nav .tab[aria-selected="true"] i{color:var(--rd)!important}
+html body #scr #lobby .lx-side{width:100%;justify-content:space-between}
+html body #scr #lobby .lx-bank b{font-size:28px!important}
+html body #scr #lobby .fm2 .ico{display:none}
+html body #scr #lobby .lx-t{grid-template-columns:repeat(6,1fr)}
+html body #scr #lobby .lx-t>span{grid-column:1/-1;margin:0!important}
+html body #scr #lobby .lrow{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"n g" "s p"!important;row-gap:3px!important;padding:11px 10px 11px 12px!important}
+html body #scr #lobby .lrow .nm2{font-size:17px!important}
+html body #scr #lobby .lrow .sb2,html body #scr #lobby .lrow .pr2{font-size:13px!important}
+html body #scr #lobby .lrow .sb2::before,html body #scr #lobby .lrow .pr2::before{font-size:12px!important;color:var(--tx3)!important;font-weight:500!important}
+html body #scr #lobby .lrow .pr2{font-weight:700!important}
+html body #scr #lobby .lrow.lock .go2{max-width:170px}
+}
+@media (prefers-reduced-motion:reduce){html body #scr *{transition:none!important}}
+html body #scr .pnav a{background:var(--z2)!important;border:1px solid var(--zl2)!important;border-radius:var(--r2)!important;box-shadow:none!important;color:var(--tx2)!important;font-weight:600!important;transition:background-color .15s,color .15s}
+html body #scr .pnav a:hover{color:var(--tx)!important}
+html body #scr .pnav a[aria-current="true"]{background:var(--z3)!important;color:var(--tx)!important;box-shadow:inset 0 -2px 0 var(--rd)!important}
 </style>
 </head>
 <body>
 <div class="toasts" id="toasts" aria-live="polite"></div><div id="xpf" aria-hidden="true"></div>
 <div class="amb" aria-hidden="true"><i class="amb-glow"></i><i class="amb-lamp l1"></i><i class="amb-lamp l2"></i><i class="smoke s1"></i><i class="smoke s2"></i><i class="mote" style="--x:44vw;--s:2px;--d:38s;--dl:-41s;--w:-34px"></i><i class="mote" style="--x:12vw;--s:4px;--d:29s;--dl:-23s;--w:34px"></i><i class="mote" style="--x:10vw;--s:4px;--d:32s;--dl:-2s;--w:-29px"></i><i class="mote" style="--x:58vw;--s:3px;--d:28s;--dl:-15s;--w:-29px"></i><i class="mote" style="--x:73vw;--s:3px;--d:27s;--dl:-36s;--w:-25px"></i><i class="mote" style="--x:31vw;--s:4px;--d:27s;--dl:-36s;--w:34px"></i><i class="mote" style="--x:53vw;--s:2px;--d:33s;--dl:-2s;--w:31px"></i><i class="mote" style="--x:20vw;--s:3px;--d:39s;--dl:-9s;--w:29px"></i><i class="mote" style="--x:18vw;--s:4px;--d:35s;--dl:-35s;--w:-17px"></i><i class="mote" style="--x:16vw;--s:4px;--d:44s;--dl:-40s;--w:-16px"></i><i class="mote" style="--x:50vw;--s:2px;--d:43s;--dl:-4s;--w:32px"></i><i class="mote" style="--x:10vw;--s:4px;--d:32s;--dl:-31s;--w:28px"></i><i class="mote" style="--x:57vw;--s:3px;--d:40s;--dl:-37s;--w:18px"></i><i class="mote" style="--x:49vw;--s:3px;--d:33s;--dl:-11s;--w:-9px"></i><i class="mote" style="--x:13vw;--s:4px;--d:35s;--dl:-33s;--w:23px"></i><i class="mote" style="--x:46vw;--s:3px;--d:35s;--dl:-38s;--w:-31px"></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<mask id="ic-spm"><rect width="24" height="24" fill="#fff"/><path d="M13.6 9.6 20.4 4.2" stroke="#000" stroke-width="1.7" stroke-linecap="round"/></mask>
+<symbol id="ic-sp" viewBox="0 0 24 24"><path mask="url(#ic-spm)" fill="currentColor" d="M12 2.2c-2.4 3.4-8.6 6.6-8.6 11.2 0 2.8 2.2 4.6 4.6 4.6 1.5 0 2.6-.6 3.3-1.5L10 21.8h4l-1.3-5.3c.7.9 1.8 1.5 3.3 1.5 2.4 0 4.6-1.8 4.6-4.6 0-4.6-6.2-7.8-8.6-11.2z"/></symbol>
+<symbol id="ic-di" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2 19.6 12 12 21.8 4.4 12z"/></symbol>
+<symbol id="ic-cl" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="7" r="4.3"/><circle cx="7" cy="13.6" r="4.3"/><circle cx="17" cy="13.6" r="4.3"/><path d="M11 13h2l1.3 8.8H9.7z"/></g></symbol>
+<symbol id="ic-he" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.2c-1-1.2-9-6.6-9-12.1C3 6 5.2 3.8 7.9 3.8c1.8 0 3.2 1 4.1 2.4.9-1.4 2.3-2.4 4.1-2.4C18.8 3.8 21 6 21 9.1c0 5.5-8 10.9-9 12.1z"/></symbol>
+<symbol id="ic-pc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18.5 4.5 5.5 19.5"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/></g></symbol>
+<symbol id="ic-chip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9.2" stroke-width="2"/><circle cx="12" cy="12" r="5.2" stroke-width="1.4"/><path stroke-width="2.6" d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></g></symbol>
+</defs></svg>
 <div id="scr"><div class="wrap">
 <header class="nav">
   <div class="plank">
     <div class="tabs" role="tablist">
-      <div class="bankchip" id="bankchip" aria-label="Banca"><b id="bank-num">$30</b></div>
-      <button class="tab" role="tab" id="tab-train" aria-selected="true" aria-controls="view-train"><i>♠</i><span>Mesa</span></button>
-      <button class="tab" role="tab" id="tab-learn" aria-selected="false" aria-controls="view-learn"><i>♦</i><span>Aprender</span></button>
-      <button class="tab" role="tab" id="tab-calc" aria-selected="false" aria-controls="view-calc"><i>♦</i><span>Cálculo</span></button>
-      <button class="tab" role="tab" id="tab-rew" aria-selected="false" aria-controls="view-rew"><i>♣</i><span>Premios</span></button>
-      <button class="tab" role="tab" id="tab-prof" aria-selected="false" aria-controls="view-prof"><i>♥</i><span>Perfil</span></button>
-      <button class="tab" role="tab" id="tab-sim" aria-selected="false" aria-controls="view-sim"><i>%</i><span>Simulador</span></button>
+      <div class="bankchip" id="bankchip" aria-label="Banca"><svg class="ic bkc" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-chip"/></svg><b id="bank-num">$30</b></div>
+      <button class="tab" role="tab" id="tab-train" aria-selected="true" aria-controls="view-train"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sp"/></svg></i><span>Mesa</span></button>
+      <button class="tab" role="tab" id="tab-learn" aria-selected="false" aria-controls="view-learn"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-di"/></svg></i><span>Aprender</span></button>
+      <button class="tab" role="tab" id="tab-calc" aria-selected="false" aria-controls="view-calc"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-di"/></svg></i><span>Cálculo</span></button>
+      <button class="tab" role="tab" id="tab-rew" aria-selected="false" aria-controls="view-rew"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-cl"/></svg></i><span>Premios</span></button>
+      <button class="tab" role="tab" id="tab-prof" aria-selected="false" aria-controls="view-prof"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-he"/></svg></i><span>Perfil</span></button>
+      <button class="tab" role="tab" id="tab-sim" aria-selected="false" aria-controls="view-sim"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pc"/></svg></i><span>Simulador</span></button>
     </div>
     <div class="navbtns"><span class="hstat" id="hstat" hidden aria-label="Hora y batería"><b id="hs-t">--:--</b><i class="hsb" id="hs-b"><u></u></i><small id="hs-p"></small></span><button class="gear snd" id="sndbtn" type="button" aria-label="Sonido" aria-pressed="true" title="Sonido"></button><button class="gear" id="gear" type="button" aria-label="Configuración general" title="Configuración general">⚙</button></div>
   </div>
@@ -4742,7 +4869,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   function renderLobby() {
     const box = $('lobby'); if (!box) return;
     const eq = eqNow(), inTour = tour && tour.bought && !tour.over, pocket = BANK.get();
-    const bankH = `<div class="lx-bank"><span>Tu banca</span><b>${usd(pocket)}</b>${eq - pocket > 0.004 ? `<small>+ ${usd(eq - pocket)} en la mesa</small>` : ''}</div>`;
+    const bankH = `<div class="lx-bank"><span>Tu banca</span><b><svg class="ic bkc" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-chip"/></svg>${usd(pocket)}</b>${eq - pocket > 0.004 ? `<small>+ ${usd(eq - pocket)} en la mesa</small>` : ''}</div>`;
     if (eq < MINCOST - 1e-9 && !inTour) { box.innerHTML = `<div class="lx-h"><div class="lx-title"><h2>Sala de póker</h2></div>${bankH}</div>${bustHTML()}`; bindClaim(); return; }
     const mx = PROG.maxStake(), ti = PROG.tabInfo(), li = PROG.ladInfo(); lbTables = Math.min(lbTables, ti.max);
     const seatedCash = curMode === 'cash' && !tour && (sat || SLOT.some(s => s.sat));
