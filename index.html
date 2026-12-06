@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="nl2-ver" content="7ee276eb5f">
+<meta name="nl2-ver" content="e266003800">
 <title>Mesa de práctica NL2</title>
 
 <style>
@@ -2858,7 +2858,8 @@ html body .gpop span{color:#ef8a8f;font-weight:700;margin-left:2px}
 @media (max-width:640px){html body .gpop{top:6px;right:6px;font-size:12px}}
 /* ===== Ronda 21: solo el aviso chico mientras juegas en celular; botón Escuchar ===== */
 @media (max-width:759px){html body #mode-table:not(.full) .fbwrap.live{display:none!important}}
-html body #mode-table.full .fbwrap.live #fbs,html body #mode-table.full .fbwrap.live aside.coach{display:none!important}
+@media (max-width:759px){html body #mode-table.full .fbwrap.live #fbs{display:none!important}}
+html body #mode-table.full .fbwrap aside.coach{display:none!important}
 html body .cbb .cbv{display:inline-flex;align-items:center;gap:6px}
 html body .recap{position:relative}
 html body .recap .rcv{position:absolute;top:10px;right:10px;font:700 12px var(--body);padding:6px 10px;border-radius:8px;border:1px solid #3c3c43;background:#27272c;color:#f2f2f2;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:32px}
@@ -2868,6 +2869,42 @@ html body .xp.vzb.off{opacity:.55}
 html body .xp.vzb.off svg path:last-child{display:none}
 html body .xp.vzb.off::after{content:"";position:absolute;width:18px;height:2px;background:currentColor;transform:rotate(-45deg)}
 #mode-table.full .tbar>#tb-vz{display:grid}
+html body .vdiag{margin:8px 0 0;padding:8px 10px;background:#151517;border:1px solid #2e2e34;border-radius:8px;color:#d9d9dd;font:500 12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+html body #voice-inst{margin-top:8px}
+/* ===== Ronda 22: modo expandir ordenado ===== */
+/* botón Escuchar del resumen: arriba, sin apretar el título */
+html body .recap .rcv{position:static!important;float:right;margin:0 0 6px 10px}
+html body .recap h3{padding-right:0!important}
+/* PC: columna derecha fija (la mesa ya no cambia de tamaño entre manos); botones solo bajo la mesa */
+@media (min-width:760px){
+ html body #mode-table.full .tcol{grid-template-columns:minmax(0,1fr) clamp(260px,24vw,340px)!important;grid-template-rows:auto minmax(0,1fr) auto auto!important;gap:10px 14px!important}
+ html body #mode-table.full .tcol .tfloor,html body #mode-table.full .tcol:not(:has(.fbs .fb, .fbs .recap, .theory:not([hidden]))) .tfloor,html body #mode-table.full .tcol:has(.fbs .fb, .fbs .recap, .theory:not([hidden])) .tfloor{grid-column:1!important;grid-row:1/3!important}
+ html body #mode-table.full .actbar{grid-column:1!important;grid-row:3!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;max-width:none!important}
+ html body #mode-table.full .actbar>.arow:only-child,html body #mode-table.full .actbar>.result,html body #mode-table.full .actbar>.waiting{grid-column:1/-1!important}
+ html body #mode-table.full .rpbar{grid-column:1!important;grid-row:4!important}
+ html body #mode-table.full .theory:not([hidden]){grid-column:2!important;grid-row:1!important}
+ html body #mode-table.full .fbs,html body #mode-table.full .tcol:not(:has(.fbs .fb, .fbs .recap)) .fbs{display:flex!important;grid-column:2!important;grid-row:2/5!important;position:static!important;max-height:none!important;background:none!important;border:0!important;padding:0 4px 0 0!important;overflow:auto!important;justify-content:flex-start!important}
+ html body #mode-table.full .fbs:empty::before{content:"Don Ernesto comenta cada decisión aquí.";display:block;margin-top:8px;padding:14px;border:1px dashed #2e2e34;border-radius:12px;color:var(--tx3);font:600 13px/1.4 var(--body)}
+ html body #mode-table.full .fbs .fb.cb,html body #mode-table.full .fbs .recap{display:block!important;flex:0 0 auto}
+ html body #mode-table.full #fbs .cb.now::before{display:none}
+ html body #mode-table.full .actbar .result{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+}
+/* celular: al terminar la mano, un resumen compacto arriba; las jugadas en filas que se abren con un toque */
+@media (max-width:759px){
+ html body #mode-table.full .fbs.all{top:46px!important;left:8px!important;right:8px!important;max-width:none!important;width:auto!important;max-height:38vh!important;padding:6px!important;background:rgba(14,14,15,.95)!important;border:1px solid #2e2e34!important;border-radius:12px!important;gap:6px!important}
+ html body #mode-table.full .fbs.all .recap{padding:8px 10px!important;margin:0!important;border-radius:10px!important}
+ html body #mode-table.full .fbs.all .recap h3{font-size:16px!important;margin:0 0 4px!important}
+ html body #mode-table.full .fbs.all .recap p{display:none!important}
+ html body #mode-table.full .fbs.all .recap .rcp{margin:0!important}
+ html body #mode-table.full .fbs.all .recap .acc b{font-size:20px!important}
+ html body #mode-table.full .fbs.all .cb{padding:7px 10px!important;margin:0!important;cursor:pointer}
+ html body #mode-table.full .fbs.all .cb .cbbody{display:none}
+ html body #mode-table.full .fbs.all .cb.open .cbbody{display:block}
+ html body #mode-table.full .fbs.all .cb .gchip{font-size:12px}
+ html body #mode-table.full .fbs.all .cb.now::before{display:none}
+ html body #mode-table.full .fbs.all .cb .cbst::after{content:" ▾";color:var(--tx3)}
+ html body #mode-table.full .fbs.all .cb.open .cbst::after{content:" ▴"}
+}
 </style>
 </head>
 <body>
@@ -3188,6 +3225,7 @@ html body .xp.vzb.off::after{content:"";position:absolute;width:18px;height:2px;
         <div class="c2"><label class="chip" style="display:flex;margin:0"><input type="checkbox" id="tb-learn" checked> Modo aprendizaje (teoría y consejos)</label></div>
         <div class="c2" id="voice-row" hidden><label class="chip" style="display:flex;margin:0"><input type="checkbox" id="tb-voice" checked> Voz del coach</label> <button class="pbtn" id="tb-voice-t" type="button">Probar</button></div>
         <p class="small muted" id="voice-n" style="margin:0" hidden></p>
+        <pre class="vdiag" id="voice-d" hidden></pre><button class="pbtn" id="voice-inst" type="button" hidden>Instalar voces de Android</button>
         <div class="c2"><label class="chip" style="display:flex;margin:0"><input type="checkbox" id="tb-types"> Revelar el estilo de los rivales</label></div>
       </div>
       <div class="cfgg" hidden><h4>Rivales</h4>
@@ -5635,7 +5673,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
   const potEl = document.createElement('div'); potEl.className = 'potl'; felt.appendChild(potEl);
   const boardEl = document.createElement('div'); boardEl.className = 'boardc'; felt.appendChild(boardEl);
   function applyLayout() {
-    const w = felt.clientWidth, tall = w > 0 && w < 560; felt.classList.toggle('tall', tall); LY = tall ? LT : LW;
+    const fl = felt.parentNode; let w = felt.clientWidth; if (fullOn && fl && fl.clientHeight > 0) w = Math.min(fl.clientWidth, fl.clientHeight * 1.6); const tall = w > 0 && w < 560; felt.classList.toggle('tall', tall); LY = tall ? LT : LW;
     for (let s = 0; s < 6; s++) { seatEl[s].style.left = LY.TP[s][0] + '%'; seatEl[s].style.top = LY.TP[s][1] + '%'; betEl[s].style.left = LY.BP[s][0] + '%'; betEl[s].style.top = LY.BP[s][1] + '%'; }
     if (lastSn) render(lastSn, {});
   }
@@ -5657,7 +5695,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
   window.addEventListener('resize', fitFelt); if (window.visualViewport) visualViewport.addEventListener('resize', fitFelt);
   document.addEventListener('click', () => { if (innerWidth <= 640) setTimeout(fitFelt, 60); }, true);
   setTimeout(fitFelt, 0); setTimeout(fitFelt, 600);
-  try { new ResizeObserver(() => { const w = felt.clientWidth, tall = w > 0 && w < 560; if (tall !== felt.classList.contains('tall')) applyLayout(); }).observe(felt); } catch (e) { }
+  try { const ro = new ResizeObserver(() => { const fl = felt.parentNode; let w = felt.clientWidth; if (fullOn && fl && fl.clientHeight > 0) w = Math.min(fl.clientWidth, fl.clientHeight * 1.6); const tall = w > 0 && w < 560; if (tall !== felt.classList.contains('tall')) applyLayout(); }); ro.observe(felt); if (felt.parentNode) ro.observe(felt.parentNode); } catch (e) { }
   window.addEventListener('resize', () => { if (fullOn || !$('mode-table').hidden) applyLayout(); });
 
   /* ---------- mesa expandida ---------- */
@@ -6877,7 +6915,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
         say(t, queue) {
           if (!nv || !t) return; const c = $('coach'), my = ++busy;
           load(); const o = { text: cleanN(t), lang: nv.lang, rate: .93, pitch: nv.male ? .85 : .6, volume: Math.max(.1, Math.min(1, (prefs.vol || 60) / 100 + .2)), category: 'ambient', queueStrategy: queue ? 1 : 0 }; if (nv.i != null) o.voice = nv.i;
-          let k = 0; const go = () => { if (c) c.classList.add('talk'); return NT.speak(o).then(() => { nErr = ''; if (c && my === busy) c.classList.remove('talk'); }, er => { if (c) c.classList.remove('talk'); const msg = String(er && er.message || er || ''); if (k++ < 2 && my === busy) { if (/language/i.test(msg)) { o.lang = k === 1 ? 'es-ES' : 'es'; delete o.voice; } setTimeout(go, 900); return; } nErr = msg || 'sin respuesta'; voiceInfo(); }); };
+          let k = 0; const go = () => { if (c) c.classList.add('talk'); return NT.speak(o).then(() => { nErr = ''; if (c && my === busy) c.classList.remove('talk'); }, er => { if (c) c.classList.remove('talk'); const msg = String(er && er.message || er || ''); if (k++ < 2 && my === busy) { if (/language/i.test(msg)) { o.lang = k === 1 ? 'es-ES' : 'es'; delete o.voice; } setTimeout(go, 900); return; } nErr = msg || 'sin respuesta'; voiceInfo(); try { if (window.speechSynthesis && window.SpeechSynthesisUtterance) { const u = new SpeechSynthesisUtterance(cleanN(t)); u.lang = 'es-ES'; speechSynthesis.cancel(); speechSynthesis.speak(u); } } catch (e2) { } }); };
           const go0 = () => { return NT.speak({ text: cleanN(t), lang: nv.lang, voice: nv.i, rate: .93, pitch: nv.male ? .85 : .6, volume: Math.max(.1, Math.min(1, (prefs.vol || 60) / 100 + .2)), category: 'ambient', queueStrategy: queue ? 1 : 0 }).then(() => { if (c && my === busy) c.classList.remove('talk'); }, () => { if (c) c.classList.remove('talk'); }); };
           try { go(); } catch (e) { }
         },
@@ -6899,8 +6937,8 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
     return {
       get voice() { return v; },
       say(t, queue) {
-        if (!v || !t) return; const u = new SpeechSynthesisUtterance(clean(t)); u.voice = v; u.lang = v.lang;
-        u.pitch = MALE.test(v.name) ? .82 : .55; u.rate = .93; u.volume = Math.max(.1, Math.min(1, (prefs.vol || 60) / 100 + .2));
+        if (!t) return; if (!v) v = pick(); const u = new SpeechSynthesisUtterance(clean(t)); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'es-ES';
+        u.pitch = v && MALE.test(v.name) ? .82 : .6; u.rate = .93; u.volume = Math.max(.1, Math.min(1, (prefs.vol || 60) / 100 + .2));
         const c = $('coach'); u.onstart = () => c && c.classList.add('talk'); u.onend = u.onerror = () => c && c.classList.remove('talk');
         if (!queue) ss.cancel(); ss.speak(u);
       },
@@ -6909,7 +6947,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
   })();
   function voiceInfo() {
     const row = $('voice-row'), n = $('voice-n'); if (!row || !n) return;
-    row.hidden = !VOZ; n.hidden = !VOZ; if (!VOZ) return;
+    row.hidden = false; n.hidden = false; if (!VOZ) { n.textContent = 'Este navegador no tiene voz. Toca Probar para ver el detalle.'; return; }
     const v = VOZ.voice; if (VOZ.err) { n.textContent = 'La voz no sonó (' + VOZ.err + '). Revisa en Android: Ajustes > Sistema > Idioma > Salida de texto a voz, que el motor sea Google y tenga español.'; return; } n.textContent = v ? `Voz: ${v.name.replace(/^Microsoft\s+|\s+-\s+.*$/g, '')} (${v.lang})` : (/Windows/.test(navigator.userAgent) ? 'Windows no tiene voces en español instaladas. Agrégalas en Configuración > Hora e idioma > Voz > Agregar voces (Español, México).' : 'Este dispositivo no tiene voces en español.');
   }
   const coachSay = (t, queue) => { if (!VOZ || !prefs.snd || prefs.voice === false || DEMO || document.hidden || !tblSeen()) return; VOZ.say(t, queue); };
@@ -6918,7 +6956,38 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
   $('tb-voice').checked = prefs.voice !== false; voiceInfo(); vzSync();
   $('tb-voice').onchange = e => { prefs.voice = e.target.checked; psave(); if (!prefs.voice && VOZ) VOZ.stop(); vzSync(); };
   $('tb-vz').onclick = () => { $('tb-voice').checked = prefs.voice === false; $('tb-voice').onchange({ target: $('tb-voice') }); if (prefs.voice !== false && VOZ) { if (!prefs.snd) { $('tb-snd').checked = true; $('tb-snd').onchange({ target: $('tb-snd') }); } VOZ.say('Aquí estoy.'); } };
-  $('tb-voice-t').onclick = () => { if (!VOZ) return; if (!prefs.snd) { $('tb-snd').checked = true; $('tb-snd').onchange({ target: $('tb-snd') }); } VOZ.say('Buenas. Soy Don Ernesto. Juega tranquilo, que yo te voy diciendo.'); };
+  // "Probar": habla y muestra paso a paso qué funciona (para saber dónde falla en cada celular)
+  async function vDiag() {
+    const box = $('voice-d'), out = [], put = t => { out.push(t); box.textContent = out.join('\n'); }; box.hidden = false;
+    const CP = window.Capacitor, nat = !!(CP && CP.isNativePlatform && CP.isNativePlatform()), msg = e => String(e && (e.message || e.code) || e || '');
+    const wait = (pr, ms) => Promise.race([pr, new Promise((_, rj) => setTimeout(() => rj(new Error('sin respuesta en ' + ms / 1000 + ' s')), ms))]);
+    put('Versión: ' + ((document.querySelector('meta[name=nl2-ver]') || {}).content || 'web'));
+    put('Sonido del juego: ' + (prefs.snd ? 'activado' : 'apagado'));
+    put('App de Android: ' + (nat ? 'sí' : 'no'));
+    let ok = false;
+    if (nat) {
+      const NP = (m, o, ms) => wait(CP.nativePromise('TextToSpeech', m, o || {}), ms || 8000);
+      put('Complemento de voz: ' + (CP.Plugins && CP.Plugins.TextToSpeech ? 'sí' : 'no aparece'));
+      try { const r = await NP('getSupportedVoices'); const L = (r && r.voices) || []; put('Voces del teléfono: ' + L.length + ' (en español: ' + L.filter(v => /^es/i.test(v.lang || '')).length + ')'); } catch (e) { put('Voces del teléfono: error (' + msg(e) + ')'); }
+      for (const lang of ['es-US', 'es-ES']) { try { const r = await NP('isLanguageSupported', { lang }); put('Idioma ' + lang + ': ' + (r && r.supported ? 'sí' : 'no')); } catch (e) { put('Idioma ' + lang + ': error (' + msg(e) + ')'); } }
+      put('Probando la voz de Android…');
+      try { await NP('speak', { text: 'Hola. Soy Don Ernesto.', lang: 'es-ES', rate: 1, pitch: 1, volume: 1 }, 12000); put('Voz de Android: habló'); ok = true; }
+      catch (e) { put('Voz de Android: no habló (' + msg(e) + ')'); $('voice-inst').hidden = false; }
+    }
+    const ss = window.speechSynthesis;
+    put('Voz del navegador: ' + (ss && window.SpeechSynthesisUtterance ? 'sí' : 'no'));
+    if (ss && window.SpeechSynthesisUtterance && !ok) {
+      const L = ss.getVoices(); put('Voces del navegador: ' + L.length + ' (en español: ' + L.filter(v => /^es/i.test(v.lang)).length + ')');
+      try {
+        await wait(new Promise((res, rj) => { const u = new SpeechSynthesisUtterance('Hola. Soy Don Ernesto.'); u.lang = 'es-ES'; u.onend = res; u.onerror = e => rj(new Error(e.error || 'error')); ss.cancel(); ss.speak(u); }), 8000);
+        put('Voz del navegador: habló'); ok = true;
+      } catch (e) { put('Voz del navegador: no habló (' + msg(e) + ')'); }
+    }
+    if (ok && VOZ) setTimeout(() => VOZ.say('Juega tranquilo, que yo te voy diciendo.', true), 300);
+    put(ok ? 'Resultado: la voz funciona.' : 'Resultado: no hay voz. Revisa el volumen multimedia y, en Android, Ajustes > Sistema > Idioma > Salida de texto a voz.');
+  }
+  $('tb-voice-t').onclick = () => { if (!prefs.snd) { $('tb-snd').checked = true; $('tb-snd').onchange({ target: $('tb-snd') }); } vDiag().catch(e => { $('voice-d').hidden = false; $('voice-d').textContent += '\nFallo: ' + e; }); };
+  $('voice-inst').onclick = () => { try { window.Capacitor.nativePromise('TextToSpeech', 'openInstall', {}); } catch (e) { } };
   // repetir: la misma situación en una ventana aparte (no toca la mano real, ni la banca ni las estadísticas)
   function repOpen(d) {
     const R0 = d && d.rep; if (!R0) return; const evL = { toCall: R0.toCall, street: R0.street, cur: R0.cur };
@@ -6955,7 +7024,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
       }
       return;
     }
-    if (card && card.classList.contains('old')) { e.stopImmediatePropagation(); card.classList.toggle('open'); }
+    if (card && (card.classList.contains('old') || (fullOn && innerWidth < 760))) { e.stopImmediatePropagation(); card.classList.toggle('open'); }
   });
   let recap = '';
   function renderFbs() {
