@@ -2387,20 +2387,80 @@ html body .avlh{margin:16px 0 6px;font:800 20px/1 var(--cond);color:#f4f4f2}
 html body .avlook .avr{grid-template-columns:1fr 30px minmax(92px,auto) 30px}
 html body .avlook .avr b{font-size:13px;white-space:nowrap}
 /* fichas de stack: torres de fichas con cara, cantos y separación entre fichas */
-html body #felt .tw{--h:.62cqw;--w:2.3cqw;--ins:9%;position:relative;display:block;width:var(--w);height:calc(var(--n)*var(--h) + var(--w)*.4);border-radius:50%/calc(var(--w)*.2);outline:0;
+html body #felt .tw{--h:.4cqw;--w:1.5cqw;--ins:9%;position:relative;display:block;width:var(--w);height:calc(var(--n)*var(--h) + var(--w)*.4);border-radius:50%/calc(var(--w)*.2);outline:0;
 background:linear-gradient(90deg,#000000a0,#0000 24%,#ffffff38 44%,#0000 64%,#000000a8),
 repeating-linear-gradient(180deg,#0000 0 calc(var(--h) - .12cqw),#00000080 calc(var(--h) - .12cqw) var(--h)) 0 calc(var(--w)*.2)/100% 100% no-repeat,
 linear-gradient(90deg,var(--cc) 0 12%,var(--sp) 12% calc(12% + var(--ins)),var(--cc) 0 44%,var(--sp) 44% calc(44% + var(--ins)),var(--cc) 0 76%,var(--sp) 76% calc(76% + var(--ins)),var(--cc) 0);
 box-shadow:0 .3cqw .5cqw #000b}
 html body #felt .tw::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--w)*.4);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--cc) 78%,#fff) 0 50%,var(--sp) 51% 60%,var(--cc) 61% 75%,#0000 76%),repeating-conic-gradient(var(--cc) 0 22deg,var(--sp) 22deg 38deg);box-shadow:inset 0 -.12cqw 0 #0007}
-html body #felt.tall .tw{--h:1.05cqw;--w:4.1cqw}
-html body #felt .seat .cs{gap:.35cqw}html body #felt.tall .seat .cs{gap:.6cqw}
+html body #felt.tall .tw{--h:.7cqw;--w:2.6cqw}
+html body #felt .seat .cs{gap:.2cqw}html body #felt.tall .seat .cs{gap:.35cqw}
 html body #felt[data-chips="1"] .tw{--ins:0%;--sp:color-mix(in srgb,var(--cc) 70%,#fff)}
 html body #felt[data-chips="2"] .tw{--ins:15%}
 html body #felt[data-chips="2"] .tw.r{--cc:#d0242c;--sp:#fff}html body #felt[data-chips="2"] .tw.b{--cc:#1f63c6;--sp:#fff}html body #felt[data-chips="2"] .tw.g{--cc:#1f9a52;--sp:#fff}html body #felt[data-chips="2"] .tw.k{--cc:#1a1a1a;--sp:#f0c94a}html body #felt[data-chips="2"] .tw.w{--cc:#f2efe6;--sp:#3a6fd8}
 html body #felt[data-chips="3"] .tw.r{--cc:#f08a9a;--sp:#fff}html body #felt[data-chips="3"] .tw.b{--cc:#8ab8f0;--sp:#fff}html body #felt[data-chips="3"] .tw.g{--cc:#8ad6a8;--sp:#fff}html body #felt[data-chips="3"] .tw.k{--cc:#a894e0;--sp:#fff}html body #felt[data-chips="3"] .tw.w{--cc:#fff4d6;--sp:#f0a0b8}
 html body #felt[data-chips="4"] .tw{--cc:#17171a}html body #felt[data-chips="4"] .tw.r{--sp:#e05050}html body #felt[data-chips="4"] .tw.b{--sp:#4f8fe0}html body #felt[data-chips="4"] .tw.g{--sp:#4fd08a}html body #felt[data-chips="4"] .tw.k{--sp:#d8b65e}html body #felt[data-chips="4"] .tw.w{--sp:#e8e8e8}
 html body #felt[data-chips="5"] .tw{--cc:#0c0c10;--ins:12%;box-shadow:0 0 .7cqw var(--sp),0 .3cqw .5cqw #000b}html body #felt[data-chips="5"] .tw.r{--sp:#ff3b6b}html body #felt[data-chips="5"] .tw.b{--sp:#3bd8ff}html body #felt[data-chips="5"] .tw.g{--sp:#5bff8f}html body #felt[data-chips="5"] .tw.k{--sp:#ffd23b}html body #felt[data-chips="5"] .tw.w{--sp:#f0f0ff}
+/* ===== Ronda 7: rendimiento, espaciado, barras del celular, mesa ===== */
+/* rendimiento: sin "respiración" continua de los personajes (redibujaba todos los avatares en cada cuadro) */
+html body .seat .avch,html body .av .avf svg{animation-name:none}
+/* cada asiento, apuesta y carta en su propia capa: el paño no se repinta en cada jugada */
+html body #felt .seat,html body #felt .betchip,html body #felt .boardc,html body #felt .potl,html body #felt .dealer{will-change:transform}
+/* zonas seguras del celular (hora, batería, cámara, barra de gestos) */
+:root{--sat:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));--sab:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px));--sal:max(env(safe-area-inset-left,0px),var(--safe-area-inset-left,0px));--sar:max(env(safe-area-inset-right,0px),var(--safe-area-inset-right,0px))}
+html body header.nav{padding-top:calc(var(--sat) + 10px)!important}
+html body #toasts{top:calc(var(--sat) + 8px)!important}
+html body .modal{padding-top:calc(var(--sat) + 10px)!important;padding-bottom:calc(var(--sab) + 10px)!important}
+@media (max-width:640px){
+html body header.nav{padding-top:calc(var(--sat) + 6px)!important;padding-bottom:8px!important}
+html body header.nav .tab{height:calc(56px + var(--sab))!important;padding-bottom:var(--sab)!important}
+html body #scr{padding-bottom:calc(62px + var(--sab))!important}
+html body .wrap{padding-left:max(10px,var(--sal))!important;padding-right:max(10px,var(--sar))!important}
+}
+/* espaciado: más junto y cuadrado */
+html body .card-p{padding:14px!important;margin-bottom:10px}
+html body .card-p>h3:first-child,html body .card-p>h2:first-child{margin-top:0!important}
+html body h3{margin:12px 0 6px!important}
+html body h2{margin-bottom:8px!important}
+html body p.muted{margin-top:6px;margin-bottom:8px}
+html body .lrn-h{padding:14px 38px 30px!important}
+html body .lrn-u{margin-top:14px!important}
+html body .pbar{margin-top:6px!important;margin-bottom:8px!important}
+html body .grid.tgrid,html body .pgrid,html body .grid.sim{gap:10px!important}
+html body .sidecol{gap:10px!important}
+html body .rsec{margin-bottom:12px!important}
+html body .chg{gap:8px!important}
+html body .rhead{gap:8px!important}
+html body .kp2{padding:8px 10px!important}
+html body .pfhead{margin-bottom:8px!important;gap:10px!important}
+html body .rg{margin-top:8px!important}
+html body .rg-k{gap:10px!important}
+html body .ctl{margin-bottom:10px!important}
+html body .acts{margin-top:8px!important}
+html body .fbwrap{margin-top:8px!important}
+html body .ci{margin-bottom:10px!important}
+html body .chal{padding:10px!important}
+html body .cfgs{gap:10px!important}
+@media (max-width:640px){
+html body .card-p{padding:12px!important;margin-bottom:8px!important;border-radius:12px!important}
+html body h3{font-size:21px!important}
+html body h2{font-size:26px!important}
+html body .lrn-h{padding:12px 34px 28px!important}
+}
+/* mesa: barandilla de cuero con costura, aro de madera/metal, luz cenital y sombra en el piso */
+html body .tfloor{background:radial-gradient(ellipse 62% 56% at 50% 50%,rgba(255,236,190,.07),rgba(255,236,190,0) 72%),radial-gradient(ellipse 58% 50% at 50% 56%,rgba(0,0,0,.6),rgba(0,0,0,0) 74%),linear-gradient(180deg,#121614,#0a0c0b)!important}
+html body #felt.felt{background:
+radial-gradient(ellipse 60% 46% at 50% 40%,rgba(255,250,225,.17),rgba(255,250,225,0) 72%) padding-box,
+var(--grain) padding-box,
+radial-gradient(ellipse at 50% 45%,var(--f1,#2c6b52) 0,var(--f2,#1b4a37) 60%,var(--f3,#0f2f23) 100%) padding-box,
+linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 16%,rgba(0,0,0,0) 45%,rgba(0,0,0,.4) 100%) border-box,
+radial-gradient(ellipse at 50% 50%,var(--r1,#2a2521) 56%,var(--r2,#15120f) 82%,var(--r3,#0a0908)) border-box!important;
+background-blend-mode:normal,multiply,normal,normal,normal!important;
+box-shadow:0 0 0 1px rgba(0,0,0,.85),0 2px 0 1px rgba(255,255,255,.05),0 26px 46px rgba(0,0,0,.6),0 6px 12px rgba(0,0,0,.5),
+inset 0 0 0 2px rgba(0,0,0,.85),inset 0 0 0 4px var(--trim,#6b4a2c),inset 0 0 0 5px rgba(255,255,255,.16),inset 0 0 0 6px rgba(0,0,0,.55),inset 0 12px 24px rgba(0,0,0,.5),inset 0 0 56px rgba(0,0,0,.42)!important}
+html body #felt.felt::after{border:1.5px dashed color-mix(in srgb,var(--trim,#6b4a2c) 60%,#fff)!important;opacity:.42;inset:-8px!important}
+@media (min-width:900px){html body #felt.felt::after{inset:-10px!important}}
+html body #felt.felt::before{border:1.5px solid rgba(255,255,255,.13)!important}
 </style>
 </head>
 <body>
@@ -2647,6 +2707,10 @@ html body #felt[data-chips="5"] .tw{--cc:#0c0c10;--ins:12%;box-shadow:0 0 .7cqw 
   <div class="modal-box">
     <div class="mh"><h3 id="set-t">Configuración general</h3><button class="pbtn" id="set-x" type="button">Cerrar</button></div>
     <div class="cfgs cfg2">
+      <div class="cfgg cfgw" id="pcdisp" hidden><h4>Pantalla</h4>
+        <div class="seg" id="pcd-seg" role="radiogroup" aria-label="Modo de pantalla"><button type="button" role="radio" data-m="full">Pantalla completa</button><button type="button" role="radio" data-m="max">Ventana maximizada</button><button type="button" role="radio" data-m="win">Ventana</button></div>
+        <p class="small muted" style="margin:6px 0 0">F11 cambia entre pantalla completa y ventana.</p>
+      </div>
       <div class="cfgg cfgw"><h4>Velocidad del juego</h4>
         <div class="seg" id="pace-seg" role="radiogroup" aria-label="Velocidad del juego">
           <button type="button" role="radio" data-pace="real">Real</button><button type="button" role="radio" data-pace="tiempo">Ágil</button><button type="button" role="radio" data-pace="rapida">Rápida</button><button type="button" role="radio" data-pace="inst">Turbo</button>
@@ -4740,14 +4804,14 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   const LOOKN = [['Borde de la mesa', 'rail', RAILS], ['Logo del centro', 'emb', EMBS], ['Fichas', 'chips', CHIPS]];
   const LUNL = { rail: [0, 0, 3, 7, 12, 20, 35], emb: [0, 0, 2, 4, 6, 9, 15, 25], chips: [0, 4, 8, 13, 18, 28] };
   let LOOK = { rail: 0, emb: 0, chips: 0 }; try { Object.assign(LOOK, JSON.parse(localStorage.getItem('nl2_look') || '{}')); } catch (e) { }
-  let salaK = '';
+  let salaK = '', salaL = { t: 0, L: 1 };
   function embUrl(sym, sub) {
     const t = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'><text x='100' y='84' text-anchor='middle' font-family='Georgia,serif' font-size='92' fill='#fff' fill-opacity='.075'>${sym}</text>${sub ? `<text x='100' y='122' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='19' letter-spacing='7' fill='#fff' fill-opacity='.1'>${sub}</text>` : ''}</svg>`;
     return `url("data:image/svg+xml,${encodeURIComponent(t)}")`;
   }
   function salaApply() {
     const f = $('felt'); if (!f) return; const i = Math.max(0, Math.min(SALAS.length - 1, curStake | 0)), fd = document.documentElement.dataset.feltdef !== '0';
-    let L = 1; try { L = PROG.ladInfo().L; } catch (e) { } const LK = {}; ['rail', 'emb', 'chips'].forEach(q => { const v = LOOK[q] | 0; LK[q] = ((LUNL[q] || [])[v] || 0) <= L ? v : 0; });
+    const now = Date.now(); if (!salaL.t || now - salaL.t > 5000) { try { salaL.L = PROG.ladInfo().L; } catch (e) { } salaL.t = now; } const L = salaL.L || 1; const LK = {}; ['rail', 'emb', 'chips'].forEach(q => { const v = LOOK[q] | 0; LK[q] = ((LUNL[q] || [])[v] || 0) <= L ? v : 0; });
     const k = [i, fd, LK.rail, LK.emb, LK.chips].join('|'); if (k === salaK) return; salaK = k; const S = SALAS[i], st = f.style;
     ['--f1', '--f2', '--f3'].forEach((v, j) => fd ? st.setProperty(v, S[2][j]) : st.removeProperty(v));
     const r = RAILS[LK.rail] && LK.rail ? RAILS[LK.rail].slice(1) : S[3]; ['--r1', '--r2', '--r3', '--trim'].forEach((v, j) => st.setProperty(v, r[j]));
@@ -4761,6 +4825,14 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   }
   setInterval(() => { try { salaApply(); } catch (e) { } }, 500);
   setInterval(updLeave, 400);
+  /* versión de PC: modo de pantalla (lo da la app de escritorio) */
+  (function () {
+    const pc = window.nl2pc, box = $('pcdisp'); if (!pc || !box) return; box.hidden = false; const seg = $('pcd-seg');
+    const mark = m => seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', b.dataset.m === m ? 'true' : 'false'));
+    try { pc.getMode().then(mark).catch(() => { }); } catch (e) { }
+    seg.querySelectorAll('button').forEach(b => b.onclick = () => { try { pc.setMode(b.dataset.m).then(mark); } catch (e) { } });
+    try { pc.onMode(mark); } catch (e) { }
+  })();
   $('tb-leave').onclick = () => {
     const b = $('tb-leave'), inT = tour && tour.bought && !tour.over, seated = curMode === 'cash' && !tour && (sat || SLOT.some(s => s.sat));
     if (!inT && !seated) { showLobby(true); const g = document.querySelector('#lobby .lb-g'); if (g) { g.scrollIntoView({ behavior: 'smooth', block: 'center' }); g.classList.remove('pulse'); void g.offsetWidth; g.classList.add('pulse'); } return; }
@@ -4899,8 +4971,8 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   function stackH(v) {
     let rem = Math.round(v); if (rem < 1) return ''; const parts = []; let tot = 0;
     for (let i = 0; i < DEN.length; i++) { const d = DEN[i], n = Math.min(30, i === DEN.length - 1 ? rem : Math.floor(rem * d[2] / d[0])); if (n < 1) continue; rem -= n * d[0]; parts.push([d[1], n]); tot += n; }
-    const H = Math.min(10, Math.max(5, Math.ceil(tot / 4))); let cols = '', nt = 0;
-    parts.forEach(p => { let n = p[1]; while (n > 0 && nt < 5) { nt++; const k = Math.min(H, n); cols += `<b class="tw ${p[0]}" style="--n:${k}"></b>`; n -= k; } });
+    const H = Math.min(8, Math.max(4, Math.ceil(tot / 4))); let cols = '', nt = 0;
+    parts.forEach(p => { let n = p[1]; while (n > 0 && nt < 4) { nt++; const k = Math.min(H, n); cols += `<b class="tw ${p[0]}" style="--n:${k}"></b>`; n -= k; } });
     return `<div class="cs">${cols}</div>`;
   }
   const felt = $('felt'), seatEl = [], betEl = [], dealerEl = document.createElement('div');
@@ -4932,7 +5004,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     if (mt.style.getPropertyValue('--fh') !== h + 'px') { mt.style.setProperty('--fh', h + 'px'); mt.classList.add('fhset'); }
   }
   window.addEventListener('resize', fitFelt); if (window.visualViewport) visualViewport.addEventListener('resize', fitFelt);
-  document.addEventListener('click', () => setTimeout(fitFelt, 60), true);
+  document.addEventListener('click', () => { if (innerWidth <= 640) setTimeout(fitFelt, 60); }, true);
   setTimeout(fitFelt, 0); setTimeout(fitFelt, 600);
   try { new ResizeObserver(() => { const w = felt.clientWidth, tall = w > 0 && w < 560; if (tall !== felt.classList.contains('tall')) applyLayout(); }).observe(felt); } catch (e) { }
   window.addEventListener('resize', () => { if (fullOn || !$('mode-table').hidden) applyLayout(); });
@@ -5055,7 +5127,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     });
     dealerEl.hidden = false; dealerEl.style.left = LY.DP[sn.btn][0] + '%'; dealerEl.style.top = LY.DP[sn.btn][1] + '%';
     potEl.textContent = `Bote: ${bb(sn.pot)}${DEMO ? '' : ' BB'}`;
-    boardEl.innerHTML = sn.board.map((c, i) => faceCard(c, 'bd', i >= prevBoard ? 'anim-deal' : '', i >= prevBoard ? (i - prevBoard) * 130 : 0)).join('');
+    { const bh = sn.board.map((c, i) => faceCard(c, 'bd', i >= prevBoard ? 'anim-deal' : '', i >= prevBoard ? (i - prevBoard) * 130 : 0)).join(''); if (boardEl._h !== bh) { boardEl._h = bh; boardEl.innerHTML = bh; } }
     prevBoard = sn.board.length;
   }
   function lg(html, cls) { const li = document.createElement('li'); if (cls) li.className = cls; li.innerHTML = html; logEl.appendChild(li); logEl.scrollTop = logEl.scrollHeight; }
@@ -5400,7 +5472,8 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   const DS = 5, withDS = fn => { const c = curStake; curStake = DS; try { return fn(); } finally { curStake = c; } };
   let DEMO = false, demoHero = null, demoTm = 0, demoBtn = 0, SPEC = false, revealNow = false, showMap = {}, heroShown = [], winInfo = null; const popAt = {}, talkAt = {};
   const popOn = s => popAt[s] && Date.now() - popAt[s].t < popAt[s].d, talkOn = s => talkAt[s] && Date.now() < talkAt[s];
-  const avHTML = s => { const o = s === 0 ? (DEMO ? demoHero : HERO_OPP) : (opp && opp[s]); if (!o) return ''; return `<span class="av"><span class="avf">${avSvg(o.av)}</span><span class="avp">${avSvg(o.av, true)}</span></span>`; };
+  const AVHC = new Map();
+  const avHTML = s => { const o = s === 0 ? (DEMO ? demoHero : HERO_OPP) : (opp && opp[s]); if (!o) return ''; const k = JSON.stringify(o.av); let v = AVHC.get(k); if (!v) { v = `<span class="av"><span class="avf">${avSvg(o.av)}</span><span class="avp">${avSvg(o.av, true)}</span></span>`; if (AVHC.size > 300) AVHC.clear(); AVHC.set(k, v); } return v; };
   function doPop(s, ms) { popAt[s] = { t: Date.now(), d: ms || 1800 }; const el = seatEl[s]; if (el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); setTimeout(() => { if (!popOn(s)) el.classList.remove('pop'); }, (ms || 1800) + 80); } }
 
   /* ---------- mostrar cartas ---------- */
