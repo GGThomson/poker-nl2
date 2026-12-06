@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#101413">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0e0e0f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2102,6 +2102,148 @@ html body .lx-t{gap:5px!important}
 html body .lx-t>span{margin-right:2px!important;font-size:13px!important}
 html body .kpis .big{font-size:24px!important}
 }
+
+/* ===== Tema "Arena" (D con detalles de C) =====
+   VOICE sala de cartas competitiva, pero amable para aprender
+   IDEA los objetos del póker: carta blanca impresa, fichas con color de casino, los cuatro palos
+   PICTURE la mesa; alrededor, banda roja con la banca y páginas negras con cartas blancas
+   COLOUR negro mesa #0e0e0f, rojo naipe #d7192d, blanco carta, verde acierto #23935a
+   TYPE Big Shoulders Display (letreros de sala) + Public Sans
+   LAYOUT banda roja arriba; en el celular, navegación con los palos abajo */
+:root{--k-bg:#0e0e0f;--k-pn:#151517;--k-pn2:#1d1d21;--k-ln:#29292e;--k-ln2:#3d3d44;--k-go:#23935a;--k-go2:#2fae6e;--k-neg:#ff5a66;
+--ink:#f4f4f2;--mute:#a2a2a8;--edge:#29292e;--gold:#f4f4f2;--gold2:#ffffff;--red:#d7192d;--red2:#8f0f1d;--grn:#23935a;--grn2:#146339;
+--paper:#151517;--paper2:#1d1d21;--pink:#f4f4f2;--pmute:#a2a2a8;--prule:#29292e;
+--body:"Public Sans","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
+--cond:"Big Shoulders Display","Bahnschrift SemiCondensed","Arial Narrow",sans-serif;--disp:var(--cond)}
+html body{background:#0e0e0f!important;font-family:var(--body)!important}
+/* hojas: superficies negras; lo importante va en cartas blancas */
+html body :is(.card-p,.lobby,.cfgwrap,details.theory,.revbox,.modal-box){
+--k-bg:#0e0e0f;--k-pn:#151517;--k-pn2:#1d1d21;--k-ln:#29292e;--k-ln2:#3d3d44;--k-go:#23935a;--k-go2:#2fae6e;--k-neg:#ff5a66;--ink:#f4f4f2;--mute:#a2a2a8;--edge:#29292e;--gold:#f4f4f2;--gold2:#fff;
+background:#151517!important;color:#f4f4f2!important;border:1px solid #232327!important;border-radius:14px!important;box-shadow:none!important}
+html body :is(.card-p,.lobby,.modal-box) :is(.pos,.good,.rg-s.ok,.big.pos){color:#3ccf85!important}
+html body :is(.card-p,.lobby,.modal-box) :is(.neg,.bad,.rg-s.no,.big.neg){color:#ff5a66!important}
+html body .kpis .big.pos{color:#3ccf85!important}html body .kpis .big.neg{color:#ff5a66!important}
+.big.pos,.pos{color:#3ccf85}.big.neg,.neg{color:#ff5a66}
+h2{font-family:var(--cond)!important;font-weight:900!important;font-size:clamp(30px,4vw,40px)!important;line-height:1!important;letter-spacing:0!important}
+h3{font-family:var(--cond)!important;font-weight:800!important;font-size:24px!important;line-height:1.05!important}
+.kpis .big,#bank-num,.lx-bank b,.lv>div b{font-family:var(--cond)!important;font-weight:900!important}
+/* cabecera: banda roja plana */
+html body header.nav{background:var(--red)!important;position:relative;z-index:50;isolation:isolate;border:0!important;box-shadow:none!important}
+html body header.nav::before{content:"";position:absolute;inset:0;background:var(--red);box-shadow:0 0 0 100vmax var(--red);clip-path:inset(0 -100vmax);z-index:-1;pointer-events:none}
+html body .plank{border-bottom:0!important}
+html body .bankchip{border-right:1px solid #ffffff40!important}
+html body .bankchip span{color:#ffd9dd!important;font-weight:600}
+html body #bank-num{color:#fff!important;font-size:28px!important}
+html body .bankchip.bad #bank-num{color:#fff!important;text-decoration:underline 2px #ffffff80}
+html body .tab{color:#ffd9dd!important;font-weight:700!important}
+html body .tab:hover{color:#fff!important}
+html body .tab i{font-style:normal;color:#fff;opacity:.8;margin-right:4px}
+html body .plank .tabs .tab[aria-selected="true"],html body .tab[aria-selected="true"]{color:#fff!important;box-shadow:inset 0 -4px 0 #0e0e0f!important}
+html body .gear{border:0!important;background:#00000026!important;border-radius:10px!important;color:#fff!important}
+html body .gear svg,html body .gear{fill:#fff}
+/* botones: gruesos, con borde inferior */
+html body .btn.go,html body .lhint .btn{background:var(--red)!important;color:#fff!important;border:0!important;border-radius:12px!important;box-shadow:0 4px 0 var(--red2)!important;font-weight:800!important}
+html body .btn.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red2)!important}
+html body .pbtn,html body #tb-lobby,html body #tb-leave{background:#1d1d21!important;border:1px solid #2c2c31!important;border-radius:10px!important;color:#f4f4f2!important;box-shadow:0 3px 0 #000!important;font-weight:700!important}
+html body .pbtn:hover{background:#26262b!important}
+html body .pbtn.on,html body .pbtn[aria-pressed="true"]{background:#fff!important;color:#111!important;border-color:#fff!important}
+html body .pbtn.sit,html body #tb-leave.sit{background:var(--grn)!important;border-color:var(--grn)!important;box-shadow:0 3px 0 var(--grn2)!important;color:#fff!important}
+html body .btn:not(.go):not(.f):not(.c):not(.sz){background:#1d1d21!important;border:1px solid #2c2c31!important;border-radius:12px!important;box-shadow:0 3px 0 #000!important;color:#f4f4f2!important}
+/* barra de la mesa y nivel como ficha */
+html body .hud .hlv{background:#111!important;color:#fff!important;border-radius:999px!important;padding:1px 9px!important;font:900 14px var(--cond)!important;box-shadow:0 0 0 2px #fff,0 0 0 3px #111!important;margin-left:3px}
+html body .hud .hbar i{background:var(--grn)!important}
+/* progreso */
+html body .pbar{height:10px!important;border-radius:9px!important;background:#26262a!important}
+html body .pbar>i{border-radius:9px!important;background:var(--grn)!important}
+/* sala */
+html body .lx-h{border-bottom:0!important;padding-bottom:0!important}
+html body .lx-f{border:0!important;gap:8px!important}
+html body .fm2{border:1px solid #2c2c31!important;border-radius:12px!important;background:#1d1d21!important;box-shadow:0 3px 0 #000}
+html body .fm2[aria-pressed="true"]{background:#fff!important;border-color:#fff!important}
+html body .lobby .fm2[aria-pressed="true"] *{color:#111!important}
+html body .lx-list{border:0!important;background:transparent!important}
+html body .lrow{background:transparent!important;border-top:1px solid #26262a!important}
+html body .lrow:hover{background:#1b1b1e!important}
+html body .chp2{width:34px!important;height:34px!important;box-shadow:inset 0 0 0 2px #0004!important}
+html body .lrow .nm2{font-family:var(--cond)!important;font-weight:800!important;font-size:24px!important}
+html body .lrow .go2{background:var(--red)!important;border-radius:10px!important;box-shadow:0 3px 0 var(--red2)!important;font-weight:800!important}
+html body .lrow.cur .go2{background:#fff!important;box-shadow:0 3px 0 #000!important}
+html body .lobby .lrow.cur .go2{color:#111!important}
+html body .lrow.lock .go2{background:transparent!important;box-shadow:none!important}
+html body .tn2{background:#1d1d21!important;border:1px solid #2c2c31!important;border-radius:9px!important;color:#f4f4f2!important}
+html body .tn2.on{background:#fff!important;color:#111!important;border-color:#fff!important}
+/* tarjetas internas */
+html body .kpis>div,html body .pkpi>div,html body .lbme{border-top:0!important;background:#1d1d21!important;border-radius:12px!important;padding:10px 12px!important}
+html body .chal,html body .ac,html body .si{background:#1d1d21!important;border:1px solid #2c2c31!important;border-radius:12px!important}
+html body .chal.done{border-color:var(--grn)!important}
+html body .lbtabs button,html body .seg{border-radius:9px!important}
+html body .lbtabs button.on,html body .lbtabs button[aria-pressed="true"],html body .seg button[aria-checked=true]{background:#fff!important;color:#111!important}
+html body .lbr.lbh{background:#151517!important}
+html body .lbr.me{background:#d7192d33!important;outline-color:var(--red)!important}
+html body .pnav a{border-radius:10px!important}
+/* Aprender: la lección siguiente es una carta blanca */
+html body .lrn-h{position:relative;background:#fff;color:#111;border-radius:14px;padding:18px 46px 44px}
+html body .lrn-h *{color:#111!important}
+html body .card-p.lrn .lrn-h h2,html body .lrn .lrn-h h2{color:#111!important}
+html body .lrn-h .muted{color:#505056!important}
+html body .lrn-h::before,html body .lrn-h::after{content:"A\A♦";white-space:pre;position:absolute;left:14px;top:14px;font:900 22px/0.9 var(--cond);color:var(--red);text-align:center}
+html body .lrn-h::after{left:auto;top:auto;right:14px;bottom:14px;transform:rotate(180deg)}
+html body .lrn-h .pbar{background:#e6e6ea!important}
+html body .lrn-h .btn.go{color:#fff!important}
+html body .lrn-l li{border-color:#26262a!important}
+html body .lrn-l button:before{border-color:#3d3d44!important}
+html body .lrn .lrn-l li.nx button:before{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+html body .lrn .lrn-l li.nx button em{color:#ff8a94!important}
+html body .lrn .lrn-l li.ok button:before{background:var(--grn)!important;border-color:var(--grn)!important}
+html body .les-prog{background:#26262a!important;height:12px!important}
+html body .les-prog i{background:var(--grn)!important;border-radius:9px}
+html body .les-o button{background:#1d1d21!important;color:#f4f4f2!important;border:2px solid #2c2c31!important;border-radius:12px!important;box-shadow:0 4px 0 #000;font-weight:600}
+html body .lrn .les-o button.ok{border-color:var(--grn)!important;background:#10261a!important;color:#c9f2d9!important}
+html body .lrn .les-o button.no{border-color:var(--red)!important;background:#2a0d11!important;color:#ffc2c8!important}
+html body .les-f.ok{background:#10261a!important;border-left-color:var(--grn)!important}
+html body .les-f.no{background:#2a0d11!important;border-left-color:var(--red)!important}
+html body .lnote{background:#ffffff0d!important;border-left-color:#f0b429!important}
+html body .lhint{background:#fff!important;border-left:0!important;border-radius:14px!important}
+html body .lhint *{color:#111}
+html body .lhint span{color:#505056!important}
+html body .lhint .btn{color:#fff!important}
+html body .lc{box-shadow:0 2px 0 #0006!important}
+/* modales */
+html body .modal-box{border-radius:16px!important}
+/* celular: navegación con los palos abajo */
+@media (max-width:640px){
+html body header.nav{padding-top:8px!important;padding-bottom:10px!important}
+html body header.nav .tab{position:fixed;bottom:0;z-index:60;height:58px!important;min-height:0!important;flex-direction:column!important;justify-content:center!important;gap:0!important;background:#0b0b0c!important;border-top:1px solid #26262a!important;color:#7d7d84!important;font-size:11px!important;padding-bottom:env(safe-area-inset-bottom,0)!important;box-shadow:none!important}
+html body header.nav .tab i{display:block!important;font-size:20px;line-height:1.1;margin:0!important;color:inherit;opacity:1}
+html body header.nav .plank .tabs .tab[aria-selected="true"],html body header.nav .tab[aria-selected="true"]{color:#fff!important;box-shadow:none!important;background:#0b0b0c!important}
+html body header.nav .tab[aria-selected="true"] i{color:var(--red)!important}
+html body header.nav #tab-train{left:0;width:20%}html body header.nav #tab-learn{left:20%;width:20%}html body header.nav #tab-rew{left:40%;width:20%}html body header.nav #tab-prof{left:60%;width:20%}html body header.nav #tab-sim{left:80%;width:20%}
+html body #scr{padding-bottom:calc(64px + env(safe-area-inset-bottom,0))}
+html body #bank-num{font-size:30px!important}
+html body #mode-table:not(.full) .felt.tall{width:min(100%,max(min(100%,310px),calc((100svh - 392px) * .75)))!important}
+html body h2{font-size:clamp(28px,8vw,34px)!important}
+}
+/* mesa de ejemplo de Aprender */
+html body .lrn .ms{position:relative;width:100%;max-width:460px;aspect-ratio:5/4;margin:14px auto 16px;border-radius:46%/48%;background:#1c6b47;border:9px solid #241812;box-shadow:inset 0 0 0 2px #ffffff1f,0 4px 0 #000}
+html body .lrn .ms-s{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;z-index:2}
+html body .lrn .ms-c{display:flex;height:34px;align-items:flex-end}
+html body .lrn .ms .lc{min-width:24px!important;height:32px!important;font-size:12px!important;padding:0 2px!important;margin:0 1px!important;border-radius:4px!important;box-shadow:0 2px 0 #0007!important}
+html body .lrn .ms .lc.bk{background:#d7192d!important;border:2px solid #fff!important;min-width:20px!important;height:28px!important}
+html body .lrn .ms-s.me .ms-c{height:42px}html body .lrn .ms-s.me .lc{min-width:30px!important;height:40px!important;font-size:15px!important}
+html body .lrn .ms-p{background:#0e0e0f;border:1px solid #3d3d44;border-radius:7px;padding:2px 7px;display:flex;gap:5px;align-items:baseline;white-space:nowrap;font-size:12px;line-height:1.3}
+html body .lrn .ms-p b{color:#fff!important;font-weight:700}html body .lrn .ms-p i{font-style:normal;font-weight:800;color:#f0b429!important;font-family:var(--cond);font-size:13px}html body .lrn .ms-p u{text-decoration:none;color:#a2a2a8!important}
+html body .lrn .ms-s.me .ms-p{border-color:#fff}
+html body .lrn .ms-s em{font-style:normal;font-size:11px;font-weight:700;background:#fff;color:#111!important;border-radius:5px;padding:0 6px;line-height:1.5}
+html body .lrn .ms-s.turn .ms-p{border-color:#f0b429;box-shadow:0 0 0 2px #f0b429}
+html body .lrn .ms-s.turn em{background:#f0b429}
+html body .lrn .ms-s.out{opacity:.45}html body .lrn .ms-s.out em{background:#3d3d44;color:#ddd!important}
+html body .lrn .ms-d{position:absolute;transform:translate(-50%,-50%);width:20px;height:20px;border-radius:50%;background:#fff;color:#111!important;font:900 12px/20px var(--cond);text-align:center;box-shadow:0 2px 0 #0007;z-index:1}
+html body .lrn .ms-m{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px}
+html body .lrn .ms-b{display:flex;white-space:nowrap}
+html body .lrn .ms-pot{background:#00000059;color:#fff!important;font-weight:700;font-size:12px;border-radius:9px;padding:1px 9px}
+html body .lrn .ms-m small{color:#d6eadf!important;font-size:11px;white-space:nowrap}
+html body .lrn ul.lbots{list-style:none;padding:0}html body .lrn ul.lbots li{padding:8px 0;border-top:1px solid #26262a}html body .lrn ul.lbots li span{color:#a2a2a8;font-size:13px}html body .lrn ul.lbots li p{margin:2px 0 0;font-size:14px}
+@media (max-width:420px){html body .lrn .ms{border-width:7px}html body .lrn .ms .lc{min-width:20px!important;height:27px!important;font-size:11px!important}html body .lrn .ms .lc.bk{min-width:16px!important;height:23px!important}html body .lrn .ms-c{height:29px}html body .lrn .ms-s.me .lc{min-width:26px!important;height:35px!important;font-size:13px!important}html body .lrn .ms-p{font-size:11px;padding:1px 5px}}
 </style>
 </head>
 <body>
@@ -2115,9 +2257,9 @@ html body .kpis .big{font-size:24px!important}
       <button class="tab" role="tab" id="tab-train" aria-selected="true" aria-controls="view-train"><i>♠</i><span>Mesa</span></button>
       <button class="tab" role="tab" id="tab-learn" aria-selected="false" aria-controls="view-learn"><i>♦</i><span>Aprender</span></button>
       <button class="tab" role="tab" id="tab-calc" aria-selected="false" aria-controls="view-calc"><i>♦</i><span>Cálculo</span></button>
-      <button class="tab" role="tab" id="tab-rew" aria-selected="false" aria-controls="view-rew"><i>★</i><span>Premios</span></button>
+      <button class="tab" role="tab" id="tab-rew" aria-selected="false" aria-controls="view-rew"><i>♣</i><span>Premios</span></button>
       <button class="tab" role="tab" id="tab-prof" aria-selected="false" aria-controls="view-prof"><i>♥</i><span>Perfil</span></button>
-      <button class="tab" role="tab" id="tab-sim" aria-selected="false" aria-controls="view-sim"><i>♣</i><span>Simulador</span></button>
+      <button class="tab" role="tab" id="tab-sim" aria-selected="false" aria-controls="view-sim"><i>%</i><span>Simulador</span></button>
     </div>
     <div class="navbtns"><button class="gear snd" id="sndbtn" type="button" aria-label="Sonido" aria-pressed="true" title="Sonido"></button><button class="gear" id="gear" type="button" aria-label="Configuración general" title="Configuración general">⚙</button></div>
   </div>
@@ -3225,6 +3367,78 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   const lrnSave = () => { try { localStorage.setItem(LRK, JSON.stringify(LRN)); } catch (e) { } };
   const cd = (t, red) => `<span class="lc${red ? ' r' : ''}">${t}</span>`;
   const LH = t => t.split(' ').map(x => cd(x, /[♥♦]/.test(x))).join('');
+  // mesa de ejemplo: tú abajo; los demás en el sentido de las agujas del reloj (UTG → HJ → CO → BTN → SB → BB)
+  const MRING = ['UTG', 'HJ', 'CO', 'BTN', 'SB', 'BB'], MXY = [[50, 84], [12, 64], [12, 27], [50, 13], [88, 27], [88, 64]];
+  const MS = o => {
+    const hi = MRING.indexOf(o.h); let h = `<div class="ms" role="img" aria-label="Mesa de ejemplo">`;
+    for (let k = 0; k < 6; k++) {
+      const p = MRING[(hi + k) % 6], xy = MXY[k], s = (o.s && o.s[p]) || {}, me = k === 0, out = (o.f || []).indexOf(p) >= 0;
+      const cards = me ? LH(o.hc) : s.c ? LH(s.c) : out ? '' : '<span class="lc bk"></span><span class="lc bk"></span>';
+      h += `<div class="ms-s${me ? ' me' : ''}${out ? ' out' : ''}${s.t ? ' turn' : ''}" style="left:${xy[0]}%;top:${xy[1]}%"><div class="ms-c">${cards}</div><div class="ms-p">${me ? '<b>Tú</b>' : s.n ? `<b>${s.n}</b>` : ''}<i>${p}</i>${s.bb ? `<u>${s.bb} BB</u>` : ''}</div>${s.a ? `<em>${s.a}</em>` : out ? '<em>Fold</em>' : ''}</div>`;
+      if (p === 'BTN') h += `<span class="ms-d" style="left:${xy[0] + (k === 0 ? 17 : k === 3 ? -17 : xy[0] < 50 ? 13 : -13)}%;top:${xy[1] + (k === 0 ? -10 : k === 3 ? 8 : 0)}%">D</span>`;
+    }
+    h += `<div class="ms-m">${o.b ? `<div class="ms-b">${LH(o.b)}</div>` : ''}${o.pot ? `<div class="ms-pot">Bote: ${o.pot} BB</div>` : ''}${o.st ? `<small>${o.st}</small>` : ''}</div></div>`;
+    return h;
+  };
+  const BOTL = () => Object.keys(BOT_INFO).map(k => { const b = BOT_INFO[k]; return `<li><b>${b.name}</b> <span>entra en el ${b.vpip}% de las manos, sube con el ${b.pfr}%</span><p>${b.tip}</p></li>`; }).join('');
+  const LU_PRAC = { u: 'Práctica en la mesa', d: 'Situaciones de juego reales en una mesa de ejemplo. Mira la mesa y decide.', ls: [
+    { id: 'p1', t: '¿Quién gana la mano?', p: [
+      `<p>Al final de la mano se enseñan las cartas. Para saber quién gana, arma <b>la mejor mano de 5 cartas de cada jugador</b> con sus 2 cartas y las 5 de la mesa.</p>${MS({ h: 'BTN', hc: 'A♠ K♦', s: { BB: { c: 'Q♣ Q♥', a: 'Enseña' } }, f: ['UTG', 'HJ', 'CO', 'SB'], b: 'K♣ 9♦ 4♠ 2♥ 7♣', pot: 12, st: 'River' })}<p>Tú: pareja de reyes (${LH('K♦ K♣')}) con as. Él: pareja de damas. <b>Ganas tú</b>: la pareja más alta manda.</p>`,
+      `<p>Tres trampas típicas al leer un showdown:</p><ul><li><b>El kicker</b>: si los dos tienen la misma pareja, gana la carta más alta que sobra.</li><li><b>La mesa juega</b>: si las 5 cartas de la mesa son la mejor mano de los dos, se reparten el bote.</li><li><b>Los palos no desempatan</b>: un color de corazones y uno de picas valen igual; gana el de carta más alta.</li></ul>`],
+      q: [{ m: MS({ h: 'BTN', hc: '8♥ 8♣', s: { BB: { c: 'A♠ K♦', a: 'Enseña' } }, f: ['UTG', 'HJ', 'CO', 'SB'], b: 'K♣ 7♦ 8♠ 2♥ J♣', pot: 24, st: 'River' }), q: '¿Quién gana?', o: ['Tú, con trío de ochos', 'El rival, con pareja de reyes y as', 'Se reparten el bote'], a: 0, w: 'Tus dos ochos y el 8♠ de la mesa forman un trío, que gana a cualquier pareja.' },
+          { m: MS({ h: 'CO', hc: 'A♥ 5♥', s: { BTN: { c: 'Q♠ Q♦', a: 'Enseña' } }, f: ['UTG', 'HJ', 'SB', 'BB'], b: 'K♥ 9♥ 2♥ 3♣ J♠', pot: 30, st: 'River' }), q: '¿Quién gana?', o: ['Tú, con color', 'El rival, con pareja de damas', 'Se reparten el bote'], a: 0, w: 'Tu A♥ 5♥ más K♥ 9♥ 2♥ de la mesa son 5 corazones: color al as. Gana a la pareja de damas.' },
+          { m: MS({ h: 'SB', hc: 'A♣ K♣', s: { BB: { c: 'A♦ K♠', a: 'Enseña' } }, f: ['UTG', 'HJ', 'CO', 'BTN'], b: 'A♠ 7♥ 7♦ 3♣ 2♠', pot: 18, st: 'River' }), q: '¿Quién gana?', o: ['Tú, porque tus cartas son del mismo palo', 'El rival', 'Se reparten el bote'], a: 2, w: 'Los dos tienen doble pareja de ases y sietes con rey: exactamente la misma mano. Se reparte; los palos no desempatan.' },
+          { m: MS({ h: 'BTN', hc: 'A♠ 9♣', s: { BB: { c: 'A♦ Q♥', a: 'Enseña' } }, f: ['UTG', 'HJ', 'CO', 'SB'], b: 'A♣ 8♦ 5♠ J♥ 2♣', pot: 20, st: 'River' }), q: '¿Quién gana?', o: ['Tú', 'El rival, por el kicker', 'Se reparten el bote'], a: 1, w: 'Los dos tienen pareja de ases. Desempata la siguiente carta más alta: su dama le gana a tu nueve.' },
+          { m: MS({ h: 'HJ', hc: 'J♠ T♠', s: { BB: { c: '9♦ 9♣', a: 'Enseña' } }, f: ['UTG', 'CO', 'BTN', 'SB'], b: 'Q♥ 8♣ 9♠ K♦ 2♥', pot: 40, st: 'River' }), q: '¿Quién gana?', o: ['Tú, con escalera', 'El rival, con trío de nueves', 'Se reparten el bote'], a: 0, w: 'Con K-Q-9 de la mesa y tu J-T formas K-Q-J-T-9: escalera, que gana al trío.' }] },
+    { id: 'p2', t: 'Quién habla y cuánto hay en el bote', p: [
+      `<p>Antes del flop el primero en hablar es <b>UTG</b>, el asiento a la izquierda de la ciega grande. La ronda gira en el sentido de las agujas del reloj y la BB habla la última.</p>${MS({ h: 'HJ', hc: 'K♥ Q♥', s: { UTG: { t: 1, a: 'Le toca' }, SB: { a: 'Pone 0.5' }, BB: { a: 'Pone 1' } }, pot: 1.5, st: 'Preflop' })}`,
+      `<p>Después del flop habla primero <b>el que sigue en la mano más cerca a la izquierda del botón</b> (SB, luego BB, luego UTG…). El botón, si sigue, habla siempre el último.</p><p>Para contar el bote suma <b>todo lo que se puso</b>: las ciegas, aunque luego se retiren, y cada apuesta pagada.</p><p class="lnote">Ejemplo: UTG sube a 3, todos se retiran hasta la BB, que paga. Bote: 0.5 (SB) + 3 (UTG) + 3 (BB) = 6.5 BB.</p>`],
+      q: [{ m: MS({ h: 'BB', hc: '9♠ 9♦', s: { UTG: { a: 'Sigue' } }, f: ['HJ', 'CO', 'BTN', 'SB'], b: 'K♠ 6♦ 2♣', pot: 6.5, st: 'Flop' }), q: 'Flop. Siguen tú (BB) y UTG. ¿Quién habla primero?', o: ['Tú', 'UTG'], a: 0, w: 'Después del flop habla primero el más cercano a la izquierda del botón: la BB va antes que UTG.' },
+          { m: MS({ h: 'BB', hc: '9♠ 9♦', s: { UTG: { a: 'Sube a 3' } }, f: ['HJ', 'CO', 'BTN', 'SB'], st: 'Preflop · pagas 2 más' }), q: 'UTG subió a 3 BB, todos se retiraron y tú pagas. ¿Cuánto habrá en el bote?', o: ['6 BB', '6.5 BB', '7 BB'], a: 1, w: '0.5 de la SB (se queda en el bote) + 3 de UTG + tus 3 = 6.5 BB.' },
+          { m: MS({ h: 'BTN', hc: 'A♣ T♣', s: { BB: { a: 'Apuesta 4' } }, f: ['UTG', 'HJ', 'CO', 'SB'], b: 'Q♣ 8♣ 3♦', pot: 12, st: 'Flop · bote de 8 + apuesta de 4' }), q: 'El bote era de 8 BB y la BB apuesta 4. Si pagas, ¿cuánto pagas y cuánto puedes ganar?', o: ['Pagas 4 para ganar 12', 'Pagas 8 para ganar 8', 'Pagas 4 para ganar 4'], a: 0, w: 'Pagas 4 para llevarte 12 (el bote de 8 + sus 4). Necesitas ganar 4 de cada 16 veces: un 25%.' },
+          { m: MS({ h: 'CO', hc: 'A♥ J♦', s: { UTG: { a: 'Sube a 2.5' }, HJ: { a: 'Paga' } }, st: 'Preflop' }), q: 'Te toca. ¿Quién habla después de ti?', o: ['El botón (BTN)', 'La ciega grande', 'UTG'], a: 0, w: 'El turno pasa a tu izquierda: CO → BTN → SB → BB.' }] },
+    { id: 'p3', t: 'Decide antes del flop', p: [
+      `<p>Con qué manos entrar <b>subiendo cuando nadie entró antes</b>, más o menos:</p><dl class="lact"><dt>UTG, HJ</dt><dd>Parejas, A-J o mejor, A-x del mismo palo altos, K-Q, conectores altos del mismo palo (unas 1 de cada 6).</dd><dt>CO</dt><dd>Lo anterior más A-T, K-J, Q-J, más conectores del mismo palo (1 de cada 4).</dd><dt>BTN</dt><dd>Casi la mitad: cualquier as del mismo palo, reyes y damas con carta media, conectores.</dd><dt>SB</dt><dd>Sube o retírate; evita solo completar.</dd></dl>`,
+      `<p>Si alguien ya subió, se juega <b>mucho más cerrado</b>: tu mano tiene que ser buena contra las manos con las que él sube.</p><ul><li><b>3-bet</b> (resubir) con las mejores: AA, KK, QQ, AK, y algo más contra quien abre mucho.</li><li><b>Pagar</b> con parejas medianas y cartas altas del mismo palo, sobre todo en posición.</li><li><b>La BB defiende mucho</b>: ya puso 1 BB y cierra la acción, así que paga con más manos.</li></ul>`],
+      q: [{ m: MS({ h: 'UTG', hc: 'K♦ 9♣', st: 'Preflop · nadie habló' }), q: 'Eres el primero en hablar. ¿Qué haces?', o: ['Retirarte', 'Pagar 1 BB', 'Subir a 2.5'], a: 0, w: 'Con cinco jugadores detrás, K-9 de palos distintos es demasiado flojo: casi siempre irás dominado por K-Q, K-J o A-K.' },
+          { m: MS({ h: 'BTN', hc: 'Q♠ 9♠', f: ['UTG', 'HJ', 'CO'], st: 'Preflop' }), q: 'Todos se retiraron hasta ti. ¿Qué haces?', o: ['Retirarte', 'Pagar 1 BB', 'Subir a 2.5'], a: 2, w: 'Desde el botón, con solo las ciegas detrás, Q-9 del mismo palo es una subida clara: ganas muchas veces de inmediato y juegas en posición.' },
+          { m: MS({ h: 'BTN', hc: 'A♠ A♦', s: { CO: { a: 'Sube a 2.5' } }, f: ['UTG', 'HJ'], pot: 4, st: 'Preflop' }), q: 'El CO sube a 2.5. ¿Qué haces?', o: ['Pagar', 'Resubir (3-bet) a unas 8', 'All-in de 100 BB'], a: 1, w: 'Con la mejor mano posible quieres un bote grande. Un 3-bet a ~3 veces la subida cobra a sus manos fuertes sin espantar a todas.' },
+          { m: MS({ h: 'HJ', hc: '7♣ 2♦', s: { UTG: { a: 'Sube a 2.5' } }, pot: 4, st: 'Preflop' }), q: 'UTG sube. ¿Qué haces?', o: ['Retirarte', 'Pagar', 'Resubir de farol'], a: 0, w: '7-2 es la peor mano del póker y UTG sube con un rango fuerte. Fold sin dudar.' },
+          { m: MS({ h: 'BB', hc: '8♥ 7♥', s: { BTN: { a: 'Sube a 2.5' }, SB: { a: 'Fold' } }, f: ['UTG', 'HJ', 'CO', 'SB'], pot: 4, st: 'Preflop · te cuesta 1.5' }), q: 'El botón sube a 2.5 y la SB se retira. ¿Qué haces?', o: ['Retirarte', 'Pagar', 'All-in'], a: 1, w: 'Pagas 1.5 para ver el flop con un bote de 5.5, y el botón sube con muchas manos. 8-7 del mismo palo se defiende pagando.' },
+          { m: MS({ h: 'BTN', hc: 'Q♣ J♦', s: { UTG: { a: 'Sube a 2.5' }, CO: { a: 'Resube a 9' } }, f: ['HJ'], pot: 13, st: 'Preflop' }), q: 'UTG sube y el CO resube a 9. ¿Qué haces?', o: ['Retirarte', 'Pagar 9', 'Resubir'], a: 0, w: 'Con una subida y una resubida delante, Q-J va casi siempre dominada (A-Q, K-Q, parejas altas). Se tira.' }] },
+    { id: 'p4', t: 'Decide después del flop', p: [
+      `<p>En cada decisión después del flop hazte tres preguntas:</p><ol class="lstep"><li><b>¿Qué tengo?</b> Mano hecha fuerte, mano media, proyecto o nada.</li><li><b>¿Qué puede tener él?</b> Piensa en las manos con las que jugó así hasta ahora, y en su tipo de jugador.</li><li><b>¿Qué consigo apostando?</b> Que pague con algo peor (valor) o que se retire algo mejor (farol). Si no consigues ninguna de las dos, pasa.</li></ol>`,
+      `${MS({ h: 'BTN', hc: 'A♠ K♠', s: { BB: { a: 'Pasa' } }, f: ['UTG', 'HJ', 'CO', 'SB'], b: 'K♦ 7♣ 2♥', pot: 5.5, st: 'Flop' })}<p>Ejemplo: tienes pareja de reyes con as en una mesa sin proyectos. Ganas casi siempre y el rival paga con muchas peores (K-Q, K-J, sietes, parejas). <b>Apuesta pequeña</b>, un tercio del bote, para cobrar a todas ellas.</p>`],
+      q: [{ m: MS({ h: 'BTN', hc: 'A♠ K♠', s: { BB: { a: 'Pasa' } }, f: ['UTG', 'HJ', 'CO', 'SB'], b: 'K♦ 7♣ 2♥', pot: 5.5, st: 'Flop' }), q: 'Subiste antes del flop y la BB pagó. Ahora pasa. ¿Qué haces?', o: ['Pasar', 'Apostar un tercio (unas 2 BB)', 'All-in'], a: 1, w: 'Tienes la mejor mano casi siempre y hay muchas peores que pagan una apuesta pequeña. Pasar regala cartas gratis; all-in solo lo pagan manos mejores.' },
+          { m: MS({ h: 'BB', hc: 'J♥ T♥', s: { BTN: { a: 'Apuesta 3' } }, f: ['UTG', 'HJ', 'CO', 'SB'], b: 'Q♥ 9♥ 3♣', pot: 9, st: 'Flop · bote de 6 + apuesta de 3' }), q: 'El botón apuesta medio bote. ¿Qué haces?', o: ['Retirarte', 'Pagar', 'Pasar'], a: 1, w: 'Tienes proyecto de color y de escalera: 15 outs, cerca de un 30% en la siguiente carta y más del 50% hasta el river. Pagar 3 para ganar 9 solo exige un 25%.' },
+          { m: MS({ h: 'BTN', hc: 'K♠ Q♦', s: { BB: { n: 'Pagador', a: 'Pasa' } }, f: ['UTG', 'HJ', 'CO', 'SB'], b: 'K♦ 8♣ 4♥ 2♠ 6♦', pot: 20, st: 'River' }), q: 'River. Tu rival es un Pagador y pasa. ¿Qué haces?', o: ['Pasar y ver', 'Apostar unos 2/3 del bote', 'All-in de farol'], a: 1, w: 'Contra un Pagador, cobra tus manos buenas: paga con cualquier rey peor, con el 8 o con parejas pequeñas.' },
+          { m: MS({ h: 'BTN', hc: 'K♣ 6♣', s: { BB: { n: 'Nit', a: 'Resube a 30' } }, f: ['UTG', 'HJ', 'CO', 'SB'], b: 'K♥ 9♠ 4♦ 7♠', pot: 60, st: 'Turn · apostaste 10' }), q: 'Apostaste 10 en el turn y el Nit resube a 30. ¿Qué haces?', o: ['Retirarte', 'Pagar', 'All-in'], a: 0, w: 'Un Nit que resube fuerte en el turn casi nunca tiene un rey peor que el tuyo: suele tener doble pareja, trío o escalera. Tu pareja con kicker 6 está detrás.' },
+          { m: MS({ h: 'CO', hc: '5♦ 4♦', s: { BB: { a: 'Pasa' } }, f: ['UTG', 'HJ', 'BTN', 'SB'], b: 'A♣ K♠ T♥', pot: 5.5, st: 'Flop' }), q: 'Subiste con 5-4 y la BB pagó. No ligaste nada en una mesa que no te ayuda. ¿Qué haces?', o: ['Apostar el bote para que se retire', 'Pasar', 'All-in'], a: 1, w: 'Sin mano ni proyecto, y en una mesa de cartas altas que pega mucho con lo que paga la BB, lo mejor es pasar y no tirar fichas.' }] }] };
+  const LU_ADV = { u: 'Nivel avanzado', d: 'Para cuando ya jugaste unos cientos de manos y quieres afinar.', ls: [
+    { id: 'v1', t: 'Tamaños de apuesta', p: [
+      `<p><b>Antes del flop</b>:</p><ul><li>Entrar subiendo: <b>2.5 BB</b>. Suma <b>1 BB por cada jugador que hizo limp</b> antes.</li><li>3-bet: unas <b>3 veces</b> la subida si estás en posición, unas <b>4 veces</b> si estás en las ciegas.</li><li>4-bet: unas 2.2 veces el 3-bet.</li></ul>`,
+      `<p><b>Después del flop</b>, el tamaño depende de la mesa:</p><dl class="lact"><dt>Mesa seca</dt><dd>${LH('K♦ 7♣ 2♥')} Pocos proyectos: apuesta pequeña, <b>un tercio</b> del bote.</dd><dt>Mesa mojada</dt><dd>${LH('J♥ T♥ 6♣')} Muchos proyectos: apuesta <b>dos tercios</b> o más para que paguen caro.</dd><dt>River</dt><dd>Con mano muy fuerte contra un rival que paga, apuesta grande: <b>3/4 del bote o más</b>.</dd></dl>`],
+      q: [{ m: MS({ h: 'BTN', hc: 'A♥ Q♠', s: { HJ: { a: 'Limp 1' }, CO: { a: 'Limp 1' } }, f: ['UTG'], pot: 3.5, st: 'Preflop' }), q: 'Dos jugadores hicieron limp. Quieres subir. ¿A cuánto?', o: ['2.5 BB', '4.5 BB', '10 BB'], a: 1, w: '2.5 BB + 1 BB por cada limper = 4.5 BB. Más pequeño invita a todos a pagar.' },
+          { m: MS({ h: 'SB', hc: 'A♠ A♣', s: { CO: { a: 'Sube a 2.5' } }, f: ['UTG', 'HJ', 'BTN'], pot: 4, st: 'Preflop' }), q: 'El CO sube a 2.5 y estás en la SB. ¿De cuánto haces el 3-bet?', o: ['5 BB', '10 BB', '25 BB'], a: 1, w: 'Fuera de posición, unas 4 veces la subida: 10 BB. Así le cobras más y jugarás un bote más pequeño en relación con los stacks.' },
+          { m: MS({ h: 'BTN', hc: 'Q♠ Q♦', s: { BB: { a: 'Pasa' } }, f: ['UTG', 'HJ', 'CO', 'SB'], b: 'J♥ T♥ 6♣', pot: 5.5, st: 'Flop' }), q: 'Tienes pareja alta en una mesa con muchos proyectos y la BB pasa. ¿Qué tamaño?', o: ['Un tercio (2 BB)', 'Dos tercios (unas 4 BB)', 'Pasar'], a: 1, w: 'Con tantos proyectos posibles (color, escaleras) apuesta grande: cobras a las manos peores y les cobras caro a los proyectos.' }] },
+    { id: 'v2', t: 'Conoce a tus rivales', p: [
+      `<p>En la mesa juegan varios tipos de bots. Toca a un jugador para ver su tipo y sus números:</p><ul class="lbots">${BOTL()}</ul>`,
+      `<p>Dos números describen a casi cualquier jugador:</p><ul><li><b>VPIP</b>: % de manos en las que pone dinero voluntariamente. Alto = juega muchas manos.</li><li><b>PFR</b>: % de manos en las que sube antes del flop.</li></ul><p>Si el VPIP es mucho más alto que el PFR (ej. 45 / 6), es un jugador <b>pasivo</b> que paga mucho: sácale valor y no lo farolees. Si los dos son bajos (13 / 11), es un <b>Nit</b>: respeta sus subidas y róbale las ciegas.</p>`],
+      q: [{ q: 'Un rival tiene VPIP 45 y PFR 6. ¿Qué tipo de jugador es?', o: ['Un Nit muy cerrado', 'Un pasivo que paga mucho (Fish o Pagador)', 'Un agresivo que sube todo'], a: 1, w: 'Entra en casi la mitad de las manos pero casi nunca sube: paga mucho y apuesta poco.' },
+          { q: 'Contra un Pagador, ¿qué funciona mejor?', o: ['Farolear a menudo', 'Apostar fuerte las manos buenas y no farolear', 'Pasar siempre para no arriesgar'], a: 1, w: 'Paga hasta el final con manos flojas: tus faroles no funcionan, pero tus manos buenas cobran mucho.' },
+          { m: MS({ h: 'BTN', hc: 'A♦ J♣', s: { UTG: { n: 'Nit', a: 'Sube a 2.5' } }, f: ['HJ', 'CO'], pot: 4, st: 'Preflop' }), q: 'Un Nit sube desde UTG. ¿Qué haces con A-J?', o: ['Resubir', 'Pagar', 'Retirarte'], a: 2, w: 'Un Nit desde UTG sube con parejas altas, A-K y A-Q. A-J pierde contra casi todo eso: tíralo.' }] },
+    { id: 'v3', t: 'Stacks cortos y torneos', p: [
+      `<p>Cuando te quedan <b>pocas fichas (unas 12 BB o menos)</b>, subir y retirarte después cuesta demasiado. La jugada correcta suele ser <b>todo o nada</b>: all-in o fold (<i>push/fold</i>).</p><p>Con 10 BB, desde el botón y sin nadie delante, puedes ir all-in con cualquier pareja, cualquier as, K-9 o mejor, Q-T o mejor y conectores altos del mismo palo.</p><p class="lnote">Para <b>pagar</b> un all-in necesitas manos más fuertes que para hacerlo: el que empuja puede ganar sin enseñar; el que paga tiene que ganar el showdown.</p>`,
+      `<p>En un Sit &amp; Go cobran los 2 primeros de 6. Cuando quedan 3 estás en la <b>burbuja</b>: quedar fuera ahora es no cobrar nada.</p><ul><li>Con stack mediano, <b>evita los all-in dudosos</b>: deja que el más corto caiga.</li><li>Con el stack más grande, <b>ataca</b>: los demás no pueden pagarte sin arriesgar su premio.</li></ul><p>Las fichas no valen lo mismo que el dinero: doblar tu stack no dobla tu premio. Eso es lo que mide el <i>ICM</i>.</p>`],
+      q: [{ m: MS({ h: 'BTN', hc: 'A♦ 7♣', s: { BTN: { bb: 9 } }, f: ['UTG', 'HJ', 'CO'], pot: 1.5, st: 'Preflop · tienes 9 BB' }), q: 'Torneo. Te quedan 9 BB y todos se retiraron hasta ti. ¿Qué haces?', o: ['Subir a 2.5', 'All-in', 'Retirarte'], a: 1, w: 'Con 9 BB, A-7 es un all-in claro desde el botón. Subir a 2.5 y retirarte si te resuben tira un cuarto de tus fichas.' },
+          { m: MS({ h: 'SB', hc: 'K♣ J♦', f: ['UTG', 'HJ', 'CO', 'BTN'], pot: 1.5, st: 'Preflop · tienes 8 BB' }), q: 'Tienes 8 BB en la SB y todos se retiraron. ¿Qué haces?', o: ['Retirarte', 'All-in', 'Solo completar 0.5'], a: 1, w: 'Solo contra la BB y con 8 BB, K-J es mucho mejor que su mano media. All-in: ganas las ciegas a menudo y vas bien si paga.' },
+          { q: 'Burbuja de Sit & Go: quedan 3, cobran 2. Tienes stack medio y el más corto tiene 3 BB. El líder te pone all-in. ¿Con qué pagas?', o: ['Con muchas más manos de lo normal', 'Solo con manos muy fuertes', 'Con cualquier as'], a: 1, w: 'Si pierdes te vas sin premio, y el corto probablemente caiga pronto. Paga solo con manos muy fuertes.' }] },
+    { id: 'v4', t: 'Varianza y gestión de banca', p: [
+      `<p>El póker tiene mucha suerte a corto plazo. Un buen jugador que gana 5 BB/100 puede ir <b>perdiendo después de 10.000 manos</b> sin jugar mal: el margen de error a esa muestra es de unos ±20 BB/100.</p><p>Por eso la app separa la suerte de tus decisiones: el coach juzga cada decisión y el perfil muestra tu winrate con su margen.</p>`,
+      `<p><b>Gestión de banca</b>: ten al menos <b>25 a 40 entradas</b> (de 100 BB) del límite que juegas. Así una mala racha no te saca del juego.</p><ul><li>Sube de límite cuando tengas esa banca para el siguiente.</li><li>Baja si caes por debajo de unas 20 entradas.</li><li><b>Tilt</b>: si estás enojado después de un mal golpe, juegas peor. Para un rato. Nunca subas de límite para recuperar.</li></ul>`],
+      q: [{ q: 'Llevas 2.000 manos y vas perdiendo. ¿Qué te dice eso?', o: ['Que eres un jugador perdedor', 'Casi nada: es una muestra muy pequeña', 'Que tienes que jugar más agresivo'], a: 1, w: 'En 2.000 manos la suerte pesa mucho más que la habilidad. Mira la calidad de tus decisiones en el coach, no el resultado.' },
+          { q: '¿Cuántas entradas del límite conviene tener en la banca?', o: ['5', '25 a 40', 'Con 1 basta'], a: 1, w: 'Entre 25 y 40 entradas aguantan las rachas normales sin quebrar.' },
+          { q: 'Perdiste 3 botes grandes seguidos y estás enojado. ¿Qué haces?', o: ['Subo de límite para recuperarlo rápido', 'Hago una pausa', 'Juego más manos para cambiar la racha'], a: 1, w: 'Jugar con tilt es la forma más rápida de perder. Una pausa corta te ahorra mucho dinero.' }] }] };
   const LU = [
     { u: 'Las reglas', d: 'Para quien nunca jugó. Al final sabrás jugar una mano completa.', ls: [
       { id: 'r1', t: '¿De qué va el póker?', p: [
@@ -3255,7 +3469,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
             { q: 'Tienes A♠ A♥ y otro jugador K♠ K♥. La mesa: 7♦ 7♣ 2♠ 9♥ 4♦. ¿Quién gana?', o: ['Tú, con doble pareja de ases y sietes', 'Él, porque tiene dos reyes', 'Empatan porque los dos tienen doble pareja'], a: 0, w: 'Los dos tienen doble pareja con los sietes de la mesa, pero la tuya es de ases: gana la pareja más alta.' }] },
       { id: 'r4', t: 'El botón y las ciegas', p: [
         `<p>Una ficha con la letra <b>D</b> (el <i>botón</i>) marca quién reparte en esa mano. Pasa al jugador de la izquierda en cada mano.</p><p>Los dos jugadores a la izquierda del botón ponen apuestas obligatorias antes de ver sus cartas:</p><ul><li><b>Ciega pequeña (SB)</b>: media BB.</li><li><b>Ciega grande (BB)</b>: 1 BB.</li></ul><p>Así siempre hay algo en el bote por lo que pelear.</p>`,
-        `<p>Cada asiento tiene un nombre según su lugar respecto al botón. En la mesa lo ves en la etiqueta junto a cada nombre:</p><p class="lpos"><b>UTG</b> → <b>HJ</b> → <b>CO</b> → <b>BTN</b> → <b>SB</b> → <b>BB</b></p><p>Antes del flop habla primero UTG y la BB al final. Después del flop, la SB habla primero y el botón al final. Hablar el último es una ventaja: ves lo que hacen los demás antes de decidir.</p>`],
+        `<p>Cada asiento tiene un nombre según su lugar respecto al botón. En la mesa lo ves en la etiqueta junto a cada nombre:</p><p class="lpos"><b>UTG</b> → <b>HJ</b> → <b>CO</b> → <b>BTN</b> → <b>SB</b> → <b>BB</b></p><p>Antes del flop habla primero UTG y la BB al final. Después del flop, la SB habla primero y el botón al final. Hablar el último es una ventaja: ves lo que hacen los demás antes de decidir.</p>${MS({ h: 'CO', hc: 'A♣ Q♦', s: { UTG: { t: 1, a: 'Habla primero' }, SB: { a: '0.5' }, BB: { a: '1' } }, pot: 1.5, st: 'Preflop' })}`],
         q: [{ q: '¿Cuánto pone la ciega grande?', o: ['Media BB', '1 BB', 'Lo que quiera'], a: 1, w: 'La ciega grande pone exactamente 1 BB; la pequeña, media.' },
             { q: 'Después del flop, ¿qué posición habla la última?', o: ['La ciega grande', 'UTG', 'El botón (BTN)'], a: 2, w: 'Después del flop, el botón actúa el último: por eso es la mejor posición.' }] },
       { id: 'r5', t: 'Tus opciones en cada turno', p: [
@@ -3281,6 +3495,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
         `<p>Antes de pagar una apuesta, compara lo que pagas con lo que puedes ganar. Son las <b>pot odds</b>.</p><p>Ejemplo: el bote tiene 10 BB y te apuestan 5 BB. Pagas 5 para ganar 15 (10 + 5): necesitas ganar <b>1 de cada 4 veces</b> (25%) para que te compense.</p>`,
         `<p>Con un proyecto (te falta una carta para color o escalera) cuenta tus <b>outs</b>, las cartas que te dan la mano. Regla rápida: outs × 2 = % de ligar en la siguiente carta.</p><p>Un proyecto de color tiene 9 outs: unas 18% por carta.</p><p><button class="pbtn" data-les="post_call" type="button">Lección completa: pot odds y equity</button></p>`],
         q: [{ q: 'El bote tiene 10 BB y te apuestan 10 BB. ¿Qué % necesitas ganar para pagar?', o: ['10%', '33%', '50%'], a: 1, w: 'Pagas 10 para ganar 30 (10 del bote + 10 de la apuesta + tus 10): 10 de 30 es un 33%.' }] }] },
+    LU_PRAC, LU_ADV,
     { u: 'Cómo usar la app', d: 'Qué hace cada pantalla y cómo sacarle partido.', ls: [
       { id: 'a1', t: 'La sala y la mesa', p: [
         `<p>En <b>Mesa</b> eliges el formato:</p><ul><li><b>Cash</b>: entras y sales cuando quieras.</li><li><b>Sit &amp; Go</b>: torneo rápido de 6 jugadores; cobran los 2 primeros.</li><li><b>Torneo</b>: 45 jugadores; cobran 7.</li></ul><p>Luego eliges el límite (NL2 es el más bajo) y tocas <b>Sentarse</b>. La entrada se paga con tu banca de práctica.</p>`,
@@ -3304,7 +3519,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     const b = $('learn'); if (!b) return;
     if (LV) { renderLesson(b); return; }
     const n = LRN.done.length, nx = LALL.find(l => LRN.done.indexOf(l.id) < 0);
-    let h = `<div class="lrn-h"><h2>Aprender</h2><p class="muted">${n === LALL.length ? 'Completaste todas las lecciones. Puedes repasarlas cuando quieras.' : `Llevas ${n} de ${LALL.length} lecciones. Cada una dura 1 o 2 minutos y acaba con una pregunta.`}</p><div class="pbar"><i style="width:${(n / LALL.length * 100).toFixed(1)}%"></i></div>${nx ? `<button class="btn go" type="button" data-lo="${nx.id}">${n ? 'Seguir' : 'Empezar'}: ${nx.t}</button>` : ''}</div>`;
+    let h = `<div class="lrn-h"><h2>Aprender</h2><p class="muted">${n === LALL.length ? 'Completaste todas las lecciones. Puedes repasarlas cuando quieras.' : `Llevas ${n} de ${LALL.length} lecciones. Cada una dura 1 a 3 minutos y acaba con preguntas, muchas sobre una mesa de ejemplo.`}</p><div class="pbar"><i style="width:${(n / LALL.length * 100).toFixed(1)}%"></i></div>${nx ? `<button class="btn go" type="button" data-lo="${nx.id}">${n ? 'Seguir' : 'Empezar'}: ${nx.t}</button>` : ''}</div>`;
     LU.forEach((u, ui) => {
       const dn = u.ls.filter(l => LRN.done.indexOf(l.id) >= 0).length;
       h += `<div class="lrn-u"><h3>${ui + 1}. ${u.u} <small>${dn} de ${u.ls.length}</small></h3><p class="muted small">${u.d}</p><ol class="lrn-l">` + u.ls.map(l => { const ok = LRN.done.indexOf(l.id) >= 0; return `<li class="${ok ? 'ok' : ''}${nx && nx.id === l.id ? ' nx' : ''}"><button type="button" data-lo="${l.id}"><span>${l.t}</span><em>${ok ? 'Hecha' : nx && nx.id === l.id ? 'Siguiente' : ''}</em></button></li>`; }).join('') + '</ol></div>';
@@ -3317,7 +3532,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     let h = `<div class="les-top"><button class="pbtn" type="button" id="lx-back">← Lecciones</button><div class="les-prog"><i style="width:${((at + (LV.ans != null ? 1 : 0)) / tot * 100).toFixed(1)}%"></i></div></div><h2 class="les-t">${l.t}</h2>`;
     if (!inQ) h += `<div class="les-b">${l.p[LV.i]}</div><div class="les-nav">${LV.i ? '<button class="pbtn" type="button" id="lx-prev">Atrás</button>' : '<span></span>'}<button class="btn go" type="button" id="lx-next">${LV.i === np - 1 ? 'A practicar' : 'Siguiente'}</button></div>`;
     else {
-      h += `<p class="les-q"><b>Pregunta ${LV.qi + 1} de ${l.q.length}.</b> ${q.q}</p><div class="les-o">` + q.o.map((o, i) => `<button type="button" data-ans="${i}" class="${LV.ans == null ? '' : i === q.a ? 'ok' : i === LV.ans ? 'no' : 'dim'}" ${LV.ans == null ? '' : 'disabled'}>${o}</button>`).join('') + '</div>';
+      h += `${q.m || ''}<p class="les-q"><b>Pregunta ${LV.qi + 1} de ${l.q.length}.</b> ${q.q}</p><div class="les-o">` + q.o.map((o, i) => `<button type="button" data-ans="${i}" class="${LV.ans == null ? '' : i === q.a ? 'ok' : i === LV.ans ? 'no' : 'dim'}" ${LV.ans == null ? '' : 'disabled'}>${o}</button>`).join('') + '</div>';
       if (LV.ans != null) { const ok = LV.ans === q.a; h += `<div class="les-f ${ok ? 'ok' : 'no'}"><b>${ok ? 'Correcto.' : 'No exactamente.'}</b> ${q.w}</div><div class="les-nav"><span></span><button class="btn go" type="button" id="lx-q">${ok ? (LV.qi < l.q.length - 1 ? 'Siguiente pregunta' : 'Terminar lección') : 'Intentar otra vez'}</button></div>`; }
     }
     b.innerHTML = h; bindLearn(b);

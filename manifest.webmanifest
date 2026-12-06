@@ -7,8 +7,8 @@
   "id": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#101413",
-  "theme_color": "#101413",
+  "background_color": "#0e0e0f",
+  "theme_color": "#0e0e0f",
   "description": "Entrenador de póker No-Limit Hold'em 6-max con bots y coach.",
   "icons": [
     {
