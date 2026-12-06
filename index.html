@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#111111">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="nl2-ver" content="997be78461">
+<meta name="nl2-ver" content="0f522bf79c">
 <title>Mesa de práctica NL2</title>
 
 <style>
@@ -2718,7 +2718,7 @@ html body #toasts .toast.lvl{box-shadow:inset 2px 0 0 var(--rdl),0 14px 30px -12
 #splash.out{opacity:0;pointer-events:none}
 #splash .sp-in{display:flex;flex-direction:column;align-items:center;gap:6px}
 #splash .sp-hat{width:150px;height:150px;--hatk:#111111;animation:spIn .7s ease both}
-#splash .sp-name{font:600 30px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:.06em;color:#E8E5DF;animation:spIn .7s .12s ease both}
+#splash .sp-name{font:600 26px/1 "Cinzel",Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:.06em;color:#E8E5DF;animation:spIn .7s .12s ease both}
 #splash .sp-line{width:120px;height:1px;background:rgba(214,198,165,.22);margin-top:14px;overflow:hidden}
 #splash .sp-line i{display:block;height:100%;width:100%;background:#D6C6A5;transform-origin:left;animation:spLine .9s .1s ease both}
 @keyframes spIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -2747,6 +2747,14 @@ html body #scr .kpis .big.neg{color:#e0707f!important}
 /* etiquetas: texto champagne, sin fondo (antes quedaba blanco sobre blanco) */
 html body #scr :is(.rsub,.pnav){overflow-x:auto!important;overflow-y:hidden!important;max-width:100%}
 html body #scr .tag{background:transparent!important;color:var(--ch)!important;padding:0!important;border:0!important;font-weight:700!important}
+/* ===== Ronda 14: Cinzel (títulos y cifras de identidad) + Lato (texto y datos) ===== */
+:root{--body:"Lato","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;--cond:"Lato","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;--serif:"Cinzel",Georgia,"Times New Roman",serif}
+html body #scr h2,html body #scr .lx-title h2,html body #scr .rinfo h2,html body #scr #p-name{font-size:24px!important;letter-spacing:.02em!important;line-height:1.15!important}
+html body #scr :is(#view-calc,#view-train) .card-p>h2:first-child{font-size:19px!important}
+html body #scr #lobby .lx-bank b{font-size:32px!important}
+html body #scr .bankchip b,html body #scr #bank{font-family:var(--serif)!important;font-weight:700!important;letter-spacing:.01em}
+html body #scr .rring b{font-family:var(--serif)!important;font-weight:700!important}
+@media (max-width:640px){html body #scr h2,html body #scr .lx-title h2,html body #scr .rinfo h2,html body #scr #p-name{font-size:22px!important}}
 </style>
 </head>
 <body>
