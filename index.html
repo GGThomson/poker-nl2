@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="nl2-ver" content="8c5bed98a7">
+<meta name="nl2-ver" content="7ee276eb5f">
 <title>Mesa de práctica NL2</title>
 
 <style>
@@ -2856,6 +2856,18 @@ html body .gpop i{font-style:normal;display:inline-grid;place-items:center;min-w
 html body .gpop b{color:var(--gc)!important}
 html body .gpop span{color:#ef8a8f;font-weight:700;margin-left:2px}
 @media (max-width:640px){html body .gpop{top:6px;right:6px;font-size:12px}}
+/* ===== Ronda 21: solo el aviso chico mientras juegas en celular; botón Escuchar ===== */
+@media (max-width:759px){html body #mode-table:not(.full) .fbwrap.live{display:none!important}}
+html body #mode-table.full .fbwrap.live #fbs,html body #mode-table.full .fbwrap.live aside.coach{display:none!important}
+html body .cbb .cbv{display:inline-flex;align-items:center;gap:6px}
+html body .recap{position:relative}
+html body .recap .rcv{position:absolute;top:10px;right:10px;font:700 12px var(--body);padding:6px 10px;border-radius:8px;border:1px solid #3c3c43;background:#27272c;color:#f2f2f2;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:32px}
+html body .recap h3{padding-right:110px}
+html body .xp.vzb{left:44px}
+html body .xp.vzb.off{opacity:.55}
+html body .xp.vzb.off svg path:last-child{display:none}
+html body .xp.vzb.off::after{content:"";position:absolute;width:18px;height:2px;background:currentColor;transform:rotate(-45deg)}
+#mode-table.full .tbar>#tb-vz{display:grid}
 </style>
 </head>
 <body>
@@ -2922,7 +2934,7 @@ html body .gpop span{color:#ef8a8f;font-weight:700;margin-left:2px}
       <div class="tcol">
         <div class="thud" id="thud" hidden></div>
         <div class="mtiles" id="mtiles" hidden></div>
-        <div class="tfloor"><div class="demobadge" id="demobadge"><span>Mesa en vivo · $25 / $50</span><button type="button" id="specbtn" class="specbtn" aria-pressed="false">Ver cartas</button></div><button class="chatb" id="chatbtn" type="button" title="Hablar en la mesa" aria-label="Hablar en la mesa">💬</button><div class="chatp" id="chatp" hidden></div><button class="xp" id="tb-full" type="button" title="Expandir mesa" aria-label="Expandir mesa">⛶</button><div class="oppcard" id="oppcard" hidden></div><div class="floordeco" aria-hidden="true"><i class="fx fz0"></i><i class="fx fz1"></i><i class="fx fz2"></i></div><div class="felt" id="felt" aria-label="Mesa de 6 jugadores"><i class="weave"></i><div class="saylayer" id="saylayer" aria-hidden="true"></div><div class="case" id="case" hidden aria-hidden="true"><svg class="c" viewBox="0 0 120 84"><defs><linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9bec4"/><stop offset=".5" stop-color="#868c93"/><stop offset="1" stop-color="#5a6067"/></linearGradient><pattern id="kn" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0M-1 1L1 -1M3 5L5 3" stroke="#0000004a" stroke-width=".8"/><path d="M0 0L4 4M-1 3L1 5M3 -1L5 1" stroke="#ffffff30" stroke-width=".6"/></pattern></defs><ellipse cx="60" cy="80" rx="52" ry="3.5" fill="#0008"/><path d="M42 20 q0-9 18-9 t18 9" fill="none" stroke="#2b2f33" stroke-width="5" stroke-linecap="round"/><path d="M42 20 q0-9 18-9 t18 9" fill="none" stroke="#8f959b" stroke-width="2" stroke-linecap="round"/><rect x="6" y="20" width="108" height="56" rx="6" fill="url(#cg1)" stroke="#2b2f33" stroke-width="2"/><rect x="6" y="20" width="108" height="56" rx="6" fill="url(#kn)"/><rect x="6" y="46" width="108" height="3" fill="#2b2f33"/><rect x="6" y="46" width="108" height="1" fill="#ffffff40"/><g fill="#cfd3d8" stroke="#2b2f33" stroke-width="1.2"><path d="M6 26 q0-6 6-6 h8 v8 h-8 v-2 z"/><path d="M114 26 q0-6-6-6 h-8 v8 h8 v-2 z"/><path d="M6 70 q0 6 6 6 h8 v-8 h-8 v2 z"/><path d="M114 70 q0 6-6 6 h-8 v-8 h8 v2 z"/></g><g fill="#e0bb55" stroke="#4a3510" stroke-width="1.2"><rect x="26" y="42" width="12" height="11" rx="2"/><rect x="82" y="42" width="12" height="11" rx="2"/></g><g fill="#2b2f33"><rect x="30" y="46" width="4" height="3"/><rect x="86" y="46" width="4" height="3"/></g><text x="60" y="38" text-anchor="middle" font-size="13" fill="#2b2f33" font-family="Georgia,serif">♠</text></svg><svg class="o" viewBox="0 0 120 84"><defs><linearGradient id="cg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9aeb4"/><stop offset="1" stop-color="#666c73"/></linearGradient><pattern id="kn2" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0M-1 1L1 -1M3 5L5 3" stroke="#0000004a" stroke-width=".8"/><path d="M0 0L4 4M-1 3L1 5M3 -1L5 1" stroke="#ffffff30" stroke-width=".6"/></pattern></defs><ellipse cx="60" cy="80" rx="52" ry="3.5" fill="#0008"/><path d="M14 34 L22 4 h76 L106 34 z" fill="url(#cg2)" stroke="#2b2f33" stroke-width="2"/><path d="M14 34 L22 4 h76 L106 34 z" fill="url(#kn2)"/><path d="M24 31 L29 9 h62 L96 31 z" fill="#5a1818" stroke="#2b1010" stroke-width="1"/><rect x="6" y="34" width="108" height="42" rx="6" fill="url(#cg2)" stroke="#2b2f33" stroke-width="2"/><rect x="12" y="39" width="96" height="32" rx="3" fill="#4a1414" stroke="#2b1010"/><g stroke="#2b1010" stroke-width=".8"><rect x="16" y="43" width="14" height="10" rx="1" fill="#e9dfc4"/><rect x="33" y="43" width="14" height="10" rx="1" fill="#e9dfc4"/><circle cx="58" cy="48" r="5" fill="#c33"/><circle cx="68" cy="48" r="5" fill="#2f6aa8"/><circle cx="78" cy="48" r="5" fill="#3d8a4f"/><circle cx="88" cy="48" r="5" fill="#222"/><circle cx="98" cy="48" r="5" fill="#d2a94f"/><circle cx="58" cy="60" r="5" fill="#2f6aa8"/><circle cx="68" cy="60" r="5" fill="#c33"/><circle cx="78" cy="60" r="5" fill="#222"/><circle cx="88" cy="60" r="5" fill="#d2a94f"/><circle cx="98" cy="60" r="5" fill="#3d8a4f"/><rect x="16" y="57" width="31" height="10" rx="1" fill="#f3ead2"/></g></svg></div><div class="railfx" aria-hidden="true"><i class="rs" style="left:calc(50% + (50% - var(--rb)/2)*-0.7071);top:calc(50% + (50% - var(--rb)/2)*-0.7071)">♠</i><i class="rs" style="left:calc(50% + (50% - var(--rb)/2)*0.7071);top:calc(50% + (50% - var(--rb)/2)*-0.7071)">♥</i><i class="rs" style="left:calc(50% + (50% - var(--rb)/2)*-0.7071);top:calc(50% + (50% - var(--rb)/2)*0.7071)">♦</i><i class="rs" style="left:calc(50% + (50% - var(--rb)/2)*0.7071);top:calc(50% + (50% - var(--rb)/2)*0.7071)">♣</i><i class="plate2" style="left:calc(50% + (50% - var(--rb)/2)*-0.0);top:calc(50% + (50% - var(--rb)/2)*-1.0)">Texas Hold'em</i></div></div></div>
+        <div class="tfloor"><div class="demobadge" id="demobadge"><span>Mesa en vivo · $25 / $50</span><button type="button" id="specbtn" class="specbtn" aria-pressed="false">Ver cartas</button></div><button class="chatb" id="chatbtn" type="button" title="Hablar en la mesa" aria-label="Hablar en la mesa">💬</button><div class="chatp" id="chatp" hidden></div><button class="xp" id="tb-full" type="button" title="Expandir mesa" aria-label="Expandir mesa">⛶</button><button class="xp vzb" id="tb-vz" type="button" hidden title="Voz de Don Ernesto" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 010 7M18.6 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="oppcard" id="oppcard" hidden></div><div class="floordeco" aria-hidden="true"><i class="fx fz0"></i><i class="fx fz1"></i><i class="fx fz2"></i></div><div class="felt" id="felt" aria-label="Mesa de 6 jugadores"><i class="weave"></i><div class="saylayer" id="saylayer" aria-hidden="true"></div><div class="case" id="case" hidden aria-hidden="true"><svg class="c" viewBox="0 0 120 84"><defs><linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9bec4"/><stop offset=".5" stop-color="#868c93"/><stop offset="1" stop-color="#5a6067"/></linearGradient><pattern id="kn" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0M-1 1L1 -1M3 5L5 3" stroke="#0000004a" stroke-width=".8"/><path d="M0 0L4 4M-1 3L1 5M3 -1L5 1" stroke="#ffffff30" stroke-width=".6"/></pattern></defs><ellipse cx="60" cy="80" rx="52" ry="3.5" fill="#0008"/><path d="M42 20 q0-9 18-9 t18 9" fill="none" stroke="#2b2f33" stroke-width="5" stroke-linecap="round"/><path d="M42 20 q0-9 18-9 t18 9" fill="none" stroke="#8f959b" stroke-width="2" stroke-linecap="round"/><rect x="6" y="20" width="108" height="56" rx="6" fill="url(#cg1)" stroke="#2b2f33" stroke-width="2"/><rect x="6" y="20" width="108" height="56" rx="6" fill="url(#kn)"/><rect x="6" y="46" width="108" height="3" fill="#2b2f33"/><rect x="6" y="46" width="108" height="1" fill="#ffffff40"/><g fill="#cfd3d8" stroke="#2b2f33" stroke-width="1.2"><path d="M6 26 q0-6 6-6 h8 v8 h-8 v-2 z"/><path d="M114 26 q0-6-6-6 h-8 v8 h8 v-2 z"/><path d="M6 70 q0 6 6 6 h8 v-8 h-8 v2 z"/><path d="M114 70 q0 6-6 6 h-8 v-8 h8 v2 z"/></g><g fill="#e0bb55" stroke="#4a3510" stroke-width="1.2"><rect x="26" y="42" width="12" height="11" rx="2"/><rect x="82" y="42" width="12" height="11" rx="2"/></g><g fill="#2b2f33"><rect x="30" y="46" width="4" height="3"/><rect x="86" y="46" width="4" height="3"/></g><text x="60" y="38" text-anchor="middle" font-size="13" fill="#2b2f33" font-family="Georgia,serif">♠</text></svg><svg class="o" viewBox="0 0 120 84"><defs><linearGradient id="cg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9aeb4"/><stop offset="1" stop-color="#666c73"/></linearGradient><pattern id="kn2" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0M-1 1L1 -1M3 5L5 3" stroke="#0000004a" stroke-width=".8"/><path d="M0 0L4 4M-1 3L1 5M3 -1L5 1" stroke="#ffffff30" stroke-width=".6"/></pattern></defs><ellipse cx="60" cy="80" rx="52" ry="3.5" fill="#0008"/><path d="M14 34 L22 4 h76 L106 34 z" fill="url(#cg2)" stroke="#2b2f33" stroke-width="2"/><path d="M14 34 L22 4 h76 L106 34 z" fill="url(#kn2)"/><path d="M24 31 L29 9 h62 L96 31 z" fill="#5a1818" stroke="#2b1010" stroke-width="1"/><rect x="6" y="34" width="108" height="42" rx="6" fill="url(#cg2)" stroke="#2b2f33" stroke-width="2"/><rect x="12" y="39" width="96" height="32" rx="3" fill="#4a1414" stroke="#2b1010"/><g stroke="#2b1010" stroke-width=".8"><rect x="16" y="43" width="14" height="10" rx="1" fill="#e9dfc4"/><rect x="33" y="43" width="14" height="10" rx="1" fill="#e9dfc4"/><circle cx="58" cy="48" r="5" fill="#c33"/><circle cx="68" cy="48" r="5" fill="#2f6aa8"/><circle cx="78" cy="48" r="5" fill="#3d8a4f"/><circle cx="88" cy="48" r="5" fill="#222"/><circle cx="98" cy="48" r="5" fill="#d2a94f"/><circle cx="58" cy="60" r="5" fill="#2f6aa8"/><circle cx="68" cy="60" r="5" fill="#c33"/><circle cx="78" cy="60" r="5" fill="#222"/><circle cx="88" cy="60" r="5" fill="#d2a94f"/><circle cx="98" cy="60" r="5" fill="#3d8a4f"/><rect x="16" y="57" width="31" height="10" rx="1" fill="#f3ead2"/></g></svg></div><div class="railfx" aria-hidden="true"><i class="rs" style="left:calc(50% + (50% - var(--rb)/2)*-0.7071);top:calc(50% + (50% - var(--rb)/2)*-0.7071)">♠</i><i class="rs" style="left:calc(50% + (50% - var(--rb)/2)*0.7071);top:calc(50% + (50% - var(--rb)/2)*-0.7071)">♥</i><i class="rs" style="left:calc(50% + (50% - var(--rb)/2)*-0.7071);top:calc(50% + (50% - var(--rb)/2)*0.7071)">♦</i><i class="rs" style="left:calc(50% + (50% - var(--rb)/2)*0.7071);top:calc(50% + (50% - var(--rb)/2)*0.7071)">♣</i><i class="plate2" style="left:calc(50% + (50% - var(--rb)/2)*-0.0);top:calc(50% + (50% - var(--rb)/2)*-1.0)">Texas Hold'em</i></div></div></div>
         <div class="stknote" id="stknote" hidden></div>
         <div class="actbar" id="actbar"></div>
         <div class="actbar rpbar" id="rpbar" hidden></div>
@@ -3920,8 +3932,8 @@ function coachEV(r, st, s, x) {
     if (best === 'r') ev.r = Math.max(ev.r, ev.c + .05 * pot);
   } else if (x.street > 0) {
     const cl = classify(p.hole, st.vis), strong = cl.tier >= 4, val = cl.tier === 3;
-    if (best === 'r') { ev.r = strong ? .3 * pot : val ? .12 * pot : .05 * pot; ev.c = 0; }
-    else { ev.c = 0; ev.r = r.marg ? -.03 * pot : -.18 * pot; }
+    if (best === 'r') { ev.r = Math.min(3.5, strong ? .12 * pot : val ? .07 * pot : .04 * pot); ev.c = 0; }
+    else { ev.c = 0; ev.r = -Math.min(3, r.marg ? .03 * pot : .12 * pot); }
   } else {
     // antes del flop: la distancia (en % de manos) al umbral correcto, por lo que cuesta la decisión
     const stake = Math.max(1, tc > 0 ? Math.min(tc + 1.5, 12) : 2.5), pct = p.pct, thr = r.thr != null ? r.thr : null;
@@ -6832,7 +6844,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
     const x = `<div class="cbx">${g !== 'top' && d.best ? `<p><b>Mejor jugada:</b> ${d.best}</p>` : ''}<p><b>Por qué:</b> ${sui(d.why)}</p>${d.stk ? `<p><b>Tus fichas:</b> ${d.stk}</p>` : ''}${d.prob ? `<p class="cbp"><b>Probabilidades:</b> ${d.prob}</p>` : ''}</div>`;
     return `<div class="fb cb ${d.k}${now ? ' now' : ''}${old ? ' old' : ''}"><div class="cbh">${gChip(g)}${loss}<span class="cbst">${d.st}${old && d.mine ? ' · ' + sui(d.mine) : ''}</span></div>` +
       `<div class="cbbody">${now ? '<span class="cbn">Don Ernesto</span>' : ''}<p class="cbs">${sui(coachLine(d))}</p>${d.tip ? `<p class="cbt">${sui(d.tip)}</p>` : ''}${sz}${x}` +
-      `<div class="cbb"><button type="button" data-cb="x" data-l="${lbl}">${lbl}</button>${d.rep && i != null ? `<button type="button" data-cb="r" data-i="${i}">Repetir</button>` : ''}</div></div></div>`;
+      `<div class="cbb"><button type="button" class="cbv" data-cb="v" aria-label="Escuchar a Don Ernesto"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 010 7M18.6 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Escuchar</button><button type="button" data-cb="x" data-l="${lbl}">${lbl}</button>${d.rep && i != null ? `<button type="button" data-cb="r" data-i="${i}">Repetir</button>` : ''}</div></div></div>`;
   }
   // voz de Don Ernesto: la voz en español del sistema, más grave y pausada
   const VOZ = (() => {
@@ -6842,25 +6854,30 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
       const SUITN = { '♠': ' de picas', '♥': ' de corazones', '♦': ' de diamantes', '♣': ' de tréboles' };
       const cleanN = t => String(t || '').replace(/<[^>]+>/g, '').replace(/([2-9TJQKA]|10)([♠♥♦♣])/g, (m, r, u) => ({ T: '10', J: 'jota', Q: 'reina', K: 'rey', A: 'as' }[r] || r) + SUITN[u]).replace(/≈\s?/g, 'cerca de ').replace(/(\d+(?:[.,]\d+)?)\s?%/g, '$1 por ciento').replace(/\bBB\/100\b/g, 'ciegas grandes cada cien manos').replace(/\bBB\b/g, 'ciegas grandes').replace(/\bvs\.?\b/gi, 'contra').replace(/·/g, ',').replace(/\s+/g, ' ').trim();
       // voces de Google: en es-US "esd" es de hombre; en es-ES "eed"/"eef"
-      let nv = { i: undefined, name: 'Español', lang: 'es-US', male: false };
-      try {
-        NT.getSupportedVoices().then(r => {
-          const L = (r && r.voices || []).map((x, i) => ({ x, i })).filter(o => /^es/i.test(o.x.lang || ''));
-          if (!L.length) { nv = null; voiceInfo(); return; }
-          const id = o => (o.x.voiceURI || '') + ' ' + (o.x.name || '');
-          const sc = o => (/-(esd|eed|eef)-|male|hombre/i.test(id(o)) ? 8 : 0) + (/es[-_](US|MX|419)/i.test(o.x.lang) ? 3 : 0) + (/local/i.test(id(o)) ? 1 : 0);
-          const b = L.sort((a, c) => sc(c) - sc(a))[0];
-          nv = { i: b.i, name: /-(esd|eed|eef)-|male/i.test(id(b)) ? 'Google (hombre)' : 'Google', lang: b.x.lang, male: /-(esd|eed|eef)-|male/i.test(id(b)) };
-          voiceInfo();
-        }).catch(() => { nv = null; voiceInfo(); });
-      } catch (e) { }
+      let nv = { i: undefined, name: 'Español', lang: 'es-US', male: false }, nErr = '', tries = 0, got = false;
+      const load = () => {
+        if (got || tries > 12) return; tries++;
+        try {
+          NT.getSupportedVoices().then(r => {
+            const L = (r && r.voices || []).map((x, i) => ({ x, i })).filter(o => /^es/i.test(o.x.lang || ''));
+            if (!L.length) { setTimeout(load, 1500); return; }
+            got = true;
+            const id = o => (o.x.voiceURI || '') + ' ' + (o.x.name || '');
+            const sc = o => (/-(esd|eed|eef)-|male|hombre/i.test(id(o)) ? 8 : 0) + (/es[-_](US|MX|419)/i.test(o.x.lang) ? 3 : 0) + (o.x.localService ? 1 : 0);
+            const b = L.sort((a, c) => sc(c) - sc(a))[0], m = /-(esd|eed|eef)-|male/i.test(id(b));
+            nv = { i: b.i, name: m ? 'Google (hombre)' : 'Google', lang: b.x.lang, male: m }; nErr = ''; voiceInfo();
+          }, () => setTimeout(load, 1500));
+        } catch (e) { }
+      };
+      setTimeout(load, 600);
       let busy = 0;
       return {
         get voice() { return nv ? { name: nv.name, lang: nv.lang } : null; },
+        get err() { return nErr; },
         say(t, queue) {
           if (!nv || !t) return; const c = $('coach'), my = ++busy;
-          const o = { text: cleanN(t), lang: nv.lang, rate: .93, pitch: nv.male ? .85 : .6, volume: Math.max(.1, Math.min(1, (prefs.vol || 60) / 100 + .2)), category: 'ambient', queueStrategy: queue ? 1 : 0 }; if (nv.i != null) o.voice = nv.i;
-          const go = () => { if (c) c.classList.add('talk'); return NT.speak(o).then(() => { if (c && my === busy) c.classList.remove('talk'); }, () => { if (c) c.classList.remove('talk'); }); };
+          load(); const o = { text: cleanN(t), lang: nv.lang, rate: .93, pitch: nv.male ? .85 : .6, volume: Math.max(.1, Math.min(1, (prefs.vol || 60) / 100 + .2)), category: 'ambient', queueStrategy: queue ? 1 : 0 }; if (nv.i != null) o.voice = nv.i;
+          let k = 0; const go = () => { if (c) c.classList.add('talk'); return NT.speak(o).then(() => { nErr = ''; if (c && my === busy) c.classList.remove('talk'); }, er => { if (c) c.classList.remove('talk'); const msg = String(er && er.message || er || ''); if (k++ < 2 && my === busy) { if (/language/i.test(msg)) { o.lang = k === 1 ? 'es-ES' : 'es'; delete o.voice; } setTimeout(go, 900); return; } nErr = msg || 'sin respuesta'; voiceInfo(); }); };
           const go0 = () => { return NT.speak({ text: cleanN(t), lang: nv.lang, voice: nv.i, rate: .93, pitch: nv.male ? .85 : .6, volume: Math.max(.1, Math.min(1, (prefs.vol || 60) / 100 + .2)), category: 'ambient', queueStrategy: queue ? 1 : 0 }).then(() => { if (c && my === busy) c.classList.remove('talk'); }, () => { if (c) c.classList.remove('talk'); }); };
           try { go(); } catch (e) { }
         },
@@ -6893,12 +6910,14 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
   function voiceInfo() {
     const row = $('voice-row'), n = $('voice-n'); if (!row || !n) return;
     row.hidden = !VOZ; n.hidden = !VOZ; if (!VOZ) return;
-    const v = VOZ.voice; n.textContent = v ? `Voz: ${v.name.replace(/^Microsoft\s+|\s+-\s+.*$/g, '')} (${v.lang})` : (/Windows/.test(navigator.userAgent) ? 'Windows no tiene voces en español instaladas. Agrégalas en Configuración > Hora e idioma > Voz > Agregar voces (Español, México).' : 'Este dispositivo no tiene voces en español.');
+    const v = VOZ.voice; if (VOZ.err) { n.textContent = 'La voz no sonó (' + VOZ.err + '). Revisa en Android: Ajustes > Sistema > Idioma > Salida de texto a voz, que el motor sea Google y tenga español.'; return; } n.textContent = v ? `Voz: ${v.name.replace(/^Microsoft\s+|\s+-\s+.*$/g, '')} (${v.lang})` : (/Windows/.test(navigator.userAgent) ? 'Windows no tiene voces en español instaladas. Agrégalas en Configuración > Hora e idioma > Voz > Agregar voces (Español, México).' : 'Este dispositivo no tiene voces en español.');
   }
   const coachSay = (t, queue) => { if (!VOZ || !prefs.snd || prefs.voice === false || DEMO || document.hidden || !tblSeen()) return; VOZ.say(t, queue); };
   let recapSay = '';
-  $('tb-voice').checked = prefs.voice !== false; voiceInfo();
-  $('tb-voice').onchange = e => { prefs.voice = e.target.checked; psave(); if (!prefs.voice && VOZ) VOZ.stop(); };
+  const vzSync = () => { const b = $('tb-vz'); if (!b) return; b.hidden = !VOZ; const on = prefs.voice !== false; b.classList.toggle('off', !on); b.setAttribute('aria-pressed', String(on)); b.title = on ? 'Callar a Don Ernesto' : 'Que hable Don Ernesto'; b.setAttribute('aria-label', b.title); };
+  $('tb-voice').checked = prefs.voice !== false; voiceInfo(); vzSync();
+  $('tb-voice').onchange = e => { prefs.voice = e.target.checked; psave(); if (!prefs.voice && VOZ) VOZ.stop(); vzSync(); };
+  $('tb-vz').onclick = () => { $('tb-voice').checked = prefs.voice === false; $('tb-voice').onchange({ target: $('tb-voice') }); if (prefs.voice !== false && VOZ) { if (!prefs.snd) { $('tb-snd').checked = true; $('tb-snd').onchange({ target: $('tb-snd') }); } VOZ.say('Aquí estoy.'); } };
   $('tb-voice-t').onclick = () => { if (!VOZ) return; if (!prefs.snd) { $('tb-snd').checked = true; $('tb-snd').onchange({ target: $('tb-snd') }); } VOZ.say('Buenas. Soy Don Ernesto. Juega tranquilo, que yo te voy diciendo.'); };
   // repetir: la misma situación en una ventana aparte (no toca la mano real, ni la banca ni las estadísticas)
   function repOpen(d) {
@@ -6929,6 +6948,11 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
       e.stopImmediatePropagation();
       if (b.dataset.cb === 'x') { const o = card.classList.toggle('xo'); b.textContent = o ? 'Ocultar' : b.dataset.l; }
       else if (b.dataset.cb === 'r') repOpen(handDecs[+b.dataset.i]);
+      else if (b.dataset.cb === 'v' || b.dataset.cb === 'rv') {
+        if (!VOZ) return; const box = b.dataset.cb === 'rv' ? b.closest('.recap') : card; if (!box) return;
+        const txt = [...box.querySelectorAll(b.dataset.cb === 'rv' ? 'h3, .acc, p' : '.cbs, .cbt, .cbx p, .szl')].map(e => e.textContent.trim()).filter(Boolean).join('. ').replace(/\.\s*\./g, '.');
+        VOZ.say(txt);
+      }
       return;
     }
     if (card && card.classList.contains('old')) { e.stopImmediatePropagation(); card.classList.toggle('open'); }
@@ -6936,7 +6960,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
   let recap = '';
   function renderFbs() {
     const list = handDecs.slice().reverse(); const allv = fullOn && ended && handDecs.length > 0; const shown = fullOn ? (allv ? handDecs.slice() : list.slice(0, 2)) : list;
-    $('fbs').classList.toggle('all', allv); $('fbs').scrollTop = 0;
+    $('fbs').classList.toggle('all', allv); $('fbs').scrollTop = 0; $('fbwrap').classList.toggle('live', !ended);
     const lastD = handDecs[handDecs.length - 1];
     $('fbs').innerHTML = recap + shown.map(d => decHTML(d, handDecs.indexOf(d), d === lastD)).join('');
     coachReact();
@@ -6967,7 +6991,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
       if (v) body += `<p><b>Resultado frente a decisión:</b> ${v}</p>`;
     }
     if (rebuyNow) body += `<p><b>Recompra:</b> tu stack bajó de 20 BB. Pagaste ${usd(rebuyCost)} de tu bolsillo para volver a 100 BB.</p>`;
-    return `<div class="recap"><h3>Resumen de la mano: ${net > 0.005 ? 'ganas' : net < -0.005 ? 'pierdes' : 'empate'} ${bb(Math.abs(net))} BB</h3>${body}</div>`;
+    return `<div class="recap"><button type="button" class="cbv rcv" data-cb="rv" aria-label="Escuchar el resumen"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 010 7M18.6 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Escuchar</button><h3>Resumen de la mano: ${net > 0.005 ? 'ganas' : net < -0.005 ? 'pierdes' : 'empate'} ${bb(Math.abs(net))} BB</h3>${body}</div>`;
   }
   function finishHand(r) {
     if (DEMO) { ended = true; lastAsk = null; clearTimeout(demoTm); demoTm = setTimeout(demoNext, 7500); return; }
@@ -7171,7 +7195,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
         if (o.street === 3) { P.st.river++; bump('river'); } if (o.allin) P.st.allin++; if (o.sizeOk) { P.st.sizing++; bump('sizing'); }
         const m = 1 + Math.min(P.combo.cur - 1, 10) * 0.05; xp = (o.marg ? 3 : 6) * m + o.street; if (P.combo.cur >= 3) extra = 'Combo ×' + m.toFixed(2).replace(/\.?0+$/, '');
         if (P.combo.cur % 10 === 0) { coin(2); toast('info', 'Combo de ' + P.combo.cur, '+2 pepitas'); }
-      } else { if (P.combo.cur >= 5) toast('info', 'Combo roto', 'Llevabas ' + P.combo.cur + ' aciertos seguidos'); P.combo.cur = 0; }
+      } else { P.combo.cur = 0; }
       const n = addXP(xp); floatXP(n, extra); after();
     }
     function hand(o) {
