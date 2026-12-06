@@ -2374,6 +2374,12 @@ html body .lbt .lbr>em{grid-column:3;grid-row:1;font-size:15px}
 html body .lbt .lbr>small{grid-column:3;grid-row:2;font-size:11px}
 html body .lbt .lbr .n{overflow:visible!important;white-space:normal!important;overflow-wrap:anywhere}
 }
+/* ===== Ronda 5 ===== */
+/* en la sala sobran Lobby/Levantarme: la sala ya tiene "Volver a la mesa" */
+html body #mode-table.inlobby :is(#tb-lobby,#tb-leave){display:none!important}
+html body #tb-leave.arm{background:#3a2a06!important;border-color:#f0b429!important;color:#ffd98a!important;box-shadow:0 3px 0 #000!important}
+/* celular: "Tu perfil en vivo" repite la pestaña Perfil */
+@media (max-width:640px){html body #livep{display:none!important}}
 </style>
 </head>
 <body>
@@ -2399,7 +2405,7 @@ html body .lbt .lbr .n{overflow:visible!important;white-space:normal!important;o
 <div class="lhint" id="learn-hint" hidden><div><b>¿Nunca jugaste póker?</b><span>Aprende las reglas en 10 minutos, con preguntas para practicar.</span></div><button class="btn go" id="lh-go" type="button">Empezar</button><button class="lh-x" id="lh-x" type="button" aria-label="Cerrar aviso">×</button></div>
 <div id="mode-table">
     <div class="tbar">
-      <button class="pbtn" id="tb-lobby"><b aria-hidden="true">☰</b> Lobby</button>
+      <button class="pbtn" id="tb-lobby"><b aria-hidden="true">☰</b> Sala</button>
       <button class="pbtn leave" id="tb-leave" type="button"><b aria-hidden="true">⇥</b> <span>Levantarme</span></button>
       <div class="hud" id="hud" title="Ver recompensas"></div>
       <div class="mini" id="tb-mini"></div>
@@ -4689,7 +4695,9 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     $('actbar').innerHTML = ''; showLobby(true); bankUI();
   }
   function updLeave() {
-    if (leaveArm) return; const b = $('tb-leave'), sp = b.querySelector('span'), inT = tour && tour.bought && !tour.over, seated = curMode === 'cash' && !tour && (sat || SLOT.some(s => s.sat));
+    if (leaveArm) return; const b = $('tb-leave'), sp = b.querySelector('span');
+    if (leaveGone) { b.classList.add('arm'); b.classList.remove('sit'); b.title = 'Te levantas al terminar esta mano'; if (sp.textContent !== 'Saliendo…') sp.textContent = 'Saliendo…'; return; }
+    b.classList.remove('arm'); const inT = tour && tour.bought && !tour.over, seated = curMode === 'cash' && !tour && (sat || SLOT.some(s => s.sat));
     const lab = inT ? 'Abandonar torneo' : seated ? 'Levantarme' : 'Sentarme'; if (sp.textContent !== lab) sp.textContent = lab; b.firstElementChild.textContent = lab === 'Sentarme' ? '⇤' : '⇥'; b.classList.toggle('sit', lab === 'Sentarme');
   }
   function sitBest() {
@@ -4701,9 +4709,10 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   $('tb-leave').onclick = () => {
     const b = $('tb-leave'), inT = tour && tour.bought && !tour.over, seated = curMode === 'cash' && !tour && (sat || SLOT.some(s => s.sat));
     if (!inT && !seated) { showLobby(true); const g = document.querySelector('#lobby .lb-g'); if (g) { g.scrollIntoView({ behavior: 'smooth', block: 'center' }); g.classList.remove('pulse'); void g.offsetWidth; g.classList.add('pulse'); } return; }
-    if (!leaveArm) { leaveArm = 1; b.classList.add('arm'); b.querySelector('span').textContent = inT ? 'Perderás la entrada · confirmar' : 'Confirmar'; setTimeout(() => { leaveArm = 0; b.classList.remove('arm'); updLeave(); }, 4000); return; }
+    if (leaveGone) return;
+    if (inT && !leaveArm) { leaveArm = 1; b.classList.add('arm'); b.querySelector('span').textContent = inT ? 'Perderás la entrada · confirmar' : 'Confirmar'; setTimeout(() => { leaveArm = 0; b.classList.remove('arm'); updLeave(); }, 4000); return; }
     leaveArm = 0; b.classList.remove('arm'); updLeave();
-    leaveReq = true; leaveGone = true;
+    leaveReq = true; leaveGone = true; updLeave();
     if (lastAsk && !ended) { const ev = lastAsk; respond(ev.toCall > 0 ? { t: 'f' } : { t: 'c' }, ev, true); } else if (ended || !gen) finalizeLeave();
   };
   $('tb-lobby').onclick = () => { const inL = $('mode-table').classList.contains('inlobby'), seated = sat || SLOT.some(s => s.sat) || (tour && tour.bought && !tour.over); showLobby(!inL || !seated); };
