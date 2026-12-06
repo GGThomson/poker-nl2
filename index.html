@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="nl2-ver" content="70b21486ff">
+<meta name="nl2-ver" content="a732e82746">
 <title>Mesa de práctica NL2</title>
 
 <style>
@@ -2775,6 +2775,60 @@ html body #scr .lx-note{margin:12px 0 0!important}
 html body #scr .hsb.chg u,html body .hsb.chg u{background:#3ecf6e!important}
 html body #scr .tab i .ic{width:17px;height:17px}
 @media (max-width:640px){html body #scr header.nav .tab i .ic{width:22px;height:22px}}
+/* ===== Ronda 17: coach Don Ernesto ===== */
+html body .fbwrap{display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:10px!important}
+html body .fbwrap .fbs{flex:1 1 auto;min-width:0}
+html body .fbwrap aside.coach{display:flex!important;flex-direction:column;align-items:center;order:-1;flex:0 0 68px!important;width:68px!important;position:sticky;top:8px;margin:0!important;transform:none!important;--arm:0deg;align-self:flex-start!important}
+html body .fbwrap:has(#fbs:empty) aside.coach{display:none!important}
+html body aside.coach .cc-svg{width:68px!important;height:auto!important;filter:none!important;background:linear-gradient(#2c2c33,#19191d);border:1px solid #36363d;border-radius:12px}
+html body aside.coach .cplate{display:none!important}
+html body .cc-arm{transform-box:view-box;transform-origin:52px 76px}
+html body .coach[data-mood=happy] .cc-hat{animation:ccHat 1.8s ease-in-out infinite!important}
+@keyframes ccHat{0%,100%{translate:0 0}50%{translate:0 -1.2px}}
+html body #fbs .cb{position:relative;display:block;background:#1d1d21!important;border:1px solid #2e2e34!important;border-radius:12px!important;padding:10px 12px!important;margin:0 0 8px!important;color:#e8e8ea!important;box-shadow:none!important}
+html body #fbs .cb.now::before{content:"";position:absolute;left:-7px;top:20px;width:12px;height:12px;background:#1d1d21;border-left:1px solid #2e2e34;border-bottom:1px solid #2e2e34;transform:rotate(45deg)}
+html body .cbh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+html body .gchip{display:inline-flex;align-items:center;gap:6px;font:800 14px/1 var(--body);padding:3px 10px 3px 3px;border-radius:999px;background:color-mix(in srgb,var(--gc) 16%,transparent);color:var(--gc)}
+html body .gchip i,html body .gdot i{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:var(--gc);color:#121214;font:900 11px/1 var(--body)}
+html body .g-top{--gc:#3ecf6e}html body .g-ok{--gc:#a3cf6a}html body .g-inac{--gc:#f0b429}html body .g-err{--gc:#f5873d}html body .g-blun{--gc:#ef4b55}
+html body .cbl{font:700 13px var(--body);color:#ef8a8f}
+html body .cbst{margin-left:auto;font:600 12px var(--body);color:#9a9aa2}
+html body .cbn{display:block;margin:8px 0 0;font:700 11px var(--body);letter-spacing:.06em;text-transform:uppercase;color:#cdb682}
+html body #fbs .cb p,html body #repmodal .cb p{margin:4px 0 0!important;font-size:15px!important;line-height:1.45!important;color:#d9d9dd!important}
+html body #fbs .cb p.cbs,html body #repmodal .cb p.cbs{color:#fff!important;font-weight:700}
+html body #fbs .cb b{color:#fff!important}
+html body .cb:not(.xo) .cbx{display:none}
+html body .cbx{margin-top:8px;padding-top:6px;border-top:1px solid #2e2e34}
+html body .cbb{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+html body .cbb button{font:700 13px var(--body);padding:8px 12px;border-radius:8px;border:1px solid #3c3c43;background:#27272c;color:#f2f2f2;cursor:pointer;min-height:36px}
+html body .cbb button:hover{border-color:#62626b;background:#2e2e34}
+html body #fbs .cb.old{padding:7px 12px!important;cursor:pointer}
+html body #fbs .cb.old .cbbody{display:none}
+html body #fbs .cb.old.open .cbbody{display:block}
+html body #fbs .cb.old .gchip{font-size:12px}
+html body .rcp{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 6px}
+html body .rcp .acc{font:600 13px var(--body);color:#b9b9c0}html body .rcp .acc b{font:800 24px/1 var(--body);color:#fff!important;margin-right:4px}
+html body .rcd{display:flex;gap:6px;flex-wrap:wrap}
+html body .gdot{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
+html body .gdot small{font:600 10px var(--body);color:#9a9aa2}
+html body #repmodal .modal-box{background:#17171a!important;border:1px solid #2e2e34!important;max-width:440px}
+html body #repmodal .cb{background:#1d1d21!important;border:1px solid #2e2e34!important;border-radius:12px!important;padding:10px 12px!important;margin:12px 0 0!important}
+html body .rep-s{margin:0 0 10px;color:#c9c9cf}
+html body .rep-c{display:flex;gap:20px;flex-wrap:wrap}
+html body .rep-c small{display:block;font:700 11px var(--body);letter-spacing:.06em;text-transform:uppercase;color:#9a9aa2;margin-bottom:4px}
+html body .rep-h .cd{font:800 20px/1 var(--body)!important;padding:7px 8px!important;border-radius:5px!important;margin-right:3px;display:inline-block}
+html body .rep-q{margin:14px 0 0;font-weight:700}
+html body .rep-o button{flex:1 1 0;font-size:15px}
+#mode-table.full .fbs.min .cb .cbbody{display:none}
+html body #mode-table.full .fbwrap{display:contents!important}html body #mode-table.full .fbwrap aside.coach{display:none!important}html body #mode-table.full #fbs .cb.now::before{display:none}
+@media (max-width:640px){
+html body .fbwrap aside.coach{flex-basis:52px!important;width:52px!important}
+html body aside.coach .cc-svg{width:52px!important;border-radius:10px}
+html body aside.coach .cplate{display:none}
+html body #fbs .cb p,html body #repmodal .cb p{font-size:14px!important}
+html body #fbs .cb.now::before{top:16px}
+}
+html body #repmodal .rep-h .cd,html body #repmodal .rep-h .cd:not(.red){color:#15181a!important;background:#fff!important}html body #repmodal .rep-h .cd.red{color:#c8102e!important}
 </style>
 </head>
 <body>
@@ -2848,7 +2902,37 @@ html body #scr .tab i .ic{width:17px;height:17px}
         <details class="theory" id="theory" open hidden></details>
         <div class="fbwrap" id="fbwrap">
           <div class="fbs" id="fbs" aria-live="polite"></div>
-          <aside class="coach" id="coach" data-mood="idle" aria-hidden="true"><svg class="cc-svg" viewBox="0 0 52 54" shape-rendering="crispEdges" aria-hidden="true"><ellipse cx="32" cy="53" rx="20" ry="1.2" fill="#0007"/><g class="cc-all"><g class="cc-body"><rect x="30" y="13" width="4" height="1" fill="#120a05"/><rect x="27" y="14" width="3" height="1" fill="#120a05"/><rect x="30" y="14" width="4" height="1" fill="#ecbf95"/><rect x="34" y="14" width="3" height="1" fill="#120a05"/><rect x="26" y="15" width="1" height="1" fill="#120a05"/><rect x="27" y="15" width="10" height="1" fill="#ecbf95"/><rect x="37" y="15" width="1" height="1" fill="#120a05"/><rect x="25" y="16" width="1" height="1" fill="#120a05"/><rect x="26" y="16" width="12" height="1" fill="#ecbf95"/><rect x="38" y="16" width="1" height="1" fill="#120a05"/><rect x="24" y="17" width="1" height="1" fill="#120a05"/><rect x="25" y="17" width="14" height="1" fill="#ecbf95"/><rect x="39" y="17" width="1" height="1" fill="#120a05"/><rect x="23" y="18" width="1" height="1" fill="#120a05"/><rect x="24" y="18" width="15" height="1" fill="#ecbf95"/><rect x="39" y="18" width="1" height="1" fill="#c98f66"/><rect x="40" y="18" width="1" height="1" fill="#120a05"/><rect x="23" y="19" width="1" height="1" fill="#120a05"/><rect x="24" y="19" width="15" height="1" fill="#ecbf95"/><rect x="39" y="19" width="1" height="1" fill="#c98f66"/><rect x="40" y="19" width="1" height="1" fill="#120a05"/><rect x="22" y="20" width="1" height="1" fill="#120a05"/><rect x="23" y="20" width="16" height="1" fill="#ecbf95"/><rect x="39" y="20" width="2" height="1" fill="#c98f66"/><rect x="41" y="20" width="1" height="1" fill="#120a05"/><rect x="22" y="21" width="1" height="1" fill="#120a05"/><rect x="23" y="21" width="16" height="1" fill="#ecbf95"/><rect x="39" y="21" width="2" height="1" fill="#c98f66"/><rect x="41" y="21" width="1" height="1" fill="#120a05"/><rect x="21" y="22" width="2" height="1" fill="#120a05"/><rect x="23" y="22" width="16" height="1" fill="#ecbf95"/><rect x="39" y="22" width="2" height="1" fill="#c98f66"/><rect x="41" y="22" width="3" height="1" fill="#120a05"/><rect x="20" y="23" width="1" height="1" fill="#120a05"/><rect x="21" y="23" width="18" height="1" fill="#ecbf95"/><rect x="39" y="23" width="5" height="1" fill="#c98f66"/><rect x="44" y="23" width="1" height="1" fill="#120a05"/><rect x="20" y="24" width="1" height="1" fill="#120a05"/><rect x="21" y="24" width="18" height="1" fill="#ecbf95"/><rect x="39" y="24" width="5" height="1" fill="#c98f66"/><rect x="44" y="24" width="1" height="1" fill="#120a05"/><rect x="20" y="25" width="1" height="1" fill="#120a05"/><rect x="21" y="25" width="1" height="1" fill="#ecbf95"/><rect x="22" y="25" width="1" height="1" fill="#c98f66"/><rect x="23" y="25" width="8" height="1" fill="#ecbf95"/><rect x="31" y="25" width="2" height="1" fill="#f4d3b0"/><rect x="33" y="25" width="1" height="1" fill="#c98f66"/><rect x="34" y="25" width="5" height="1" fill="#ecbf95"/><rect x="39" y="25" width="5" height="1" fill="#c98f66"/><rect x="44" y="25" width="1" height="1" fill="#120a05"/><rect x="20" y="26" width="1" height="1" fill="#120a05"/><rect x="21" y="26" width="10" height="1" fill="#ecbf95"/><rect x="31" y="26" width="3" height="1" fill="#c98f66"/><rect x="34" y="26" width="5" height="1" fill="#ecbf95"/><rect x="39" y="26" width="5" height="1" fill="#c98f66"/><rect x="44" y="26" width="1" height="1" fill="#120a05"/><rect x="20" y="27" width="1" height="1" fill="#120a05"/><rect x="21" y="27" width="10" height="1" fill="#ecbf95"/><rect x="31" y="27" width="3" height="1" fill="#c98f66"/><rect x="34" y="27" width="5" height="1" fill="#ecbf95"/><rect x="39" y="27" width="2" height="1" fill="#c98f66"/><rect x="41" y="27" width="1" height="1" fill="#120a05"/><rect x="42" y="27" width="2" height="1" fill="#c98f66"/><rect x="44" y="27" width="1" height="1" fill="#120a05"/><rect x="21" y="28" width="2" height="1" fill="#120a05"/><rect x="23" y="28" width="3" height="1" fill="#ecbf95"/><rect x="26" y="28" width="2" height="1" fill="#f4d3b0"/><rect x="28" y="28" width="3" height="1" fill="#ecbf95"/><rect x="31" y="28" width="3" height="1" fill="#c98f66"/><rect x="34" y="28" width="5" height="1" fill="#ecbf95"/><rect x="39" y="28" width="2" height="1" fill="#c98f66"/><rect x="41" y="28" width="3" height="1" fill="#120a05"/><rect x="22" y="29" width="1" height="1" fill="#120a05"/><rect x="23" y="29" width="16" height="1" fill="#ecbf95"/><rect x="39" y="29" width="2" height="1" fill="#c98f66"/><rect x="41" y="29" width="1" height="1" fill="#120a05"/><rect x="23" y="30" width="1" height="1" fill="#120a05"/><rect x="24" y="30" width="15" height="1" fill="#ecbf95"/><rect x="39" y="30" width="1" height="1" fill="#c98f66"/><rect x="40" y="30" width="1" height="1" fill="#120a05"/><rect x="23" y="31" width="1" height="1" fill="#120a05"/><rect x="24" y="31" width="15" height="1" fill="#ecbf95"/><rect x="39" y="31" width="1" height="1" fill="#c98f66"/><rect x="40" y="31" width="1" height="1" fill="#120a05"/><rect x="24" y="32" width="1" height="1" fill="#120a05"/><rect x="25" y="32" width="14" height="1" fill="#ecbf95"/><rect x="39" y="32" width="1" height="1" fill="#120a05"/><rect x="25" y="33" width="1" height="1" fill="#120a05"/><rect x="26" y="33" width="12" height="1" fill="#ecbf95"/><rect x="38" y="33" width="1" height="1" fill="#120a05"/><rect x="26" y="34" width="1" height="1" fill="#120a05"/><rect x="27" y="34" width="10" height="1" fill="#ecbf95"/><rect x="37" y="34" width="1" height="1" fill="#120a05"/><rect x="22" y="35" width="6" height="1" fill="#120a05"/><rect x="28" y="35" width="2" height="1" fill="#c98f66"/><rect x="30" y="35" width="4" height="1" fill="#ecbf95"/><rect x="34" y="35" width="3" height="1" fill="#c98f66"/><rect x="37" y="35" width="6" height="1" fill="#120a05"/><rect x="21" y="36" width="1" height="1" fill="#120a05"/><rect x="22" y="36" width="6" height="1" fill="#b9442f"/><rect x="28" y="36" width="1" height="1" fill="#f1e6cb"/><rect x="29" y="36" width="12" height="1" fill="#b9442f"/><rect x="41" y="36" width="2" height="1" fill="#7e2418"/><rect x="43" y="36" width="1" height="1" fill="#120a05"/><rect x="22" y="37" width="2" height="1" fill="#120a05"/><rect x="24" y="37" width="9" height="1" fill="#b9442f"/><rect x="33" y="37" width="1" height="1" fill="#f1e6cb"/><rect x="34" y="37" width="5" height="1" fill="#b9442f"/><rect x="39" y="37" width="2" height="1" fill="#7e2418"/><rect x="41" y="37" width="2" height="1" fill="#120a05"/><rect x="24" y="38" width="1" height="1" fill="#120a05"/><rect x="25" y="38" width="1" height="1" fill="#b9442f"/><rect x="26" y="38" width="1" height="1" fill="#f1e6cb"/><rect x="27" y="38" width="9" height="1" fill="#b9442f"/><rect x="36" y="38" width="1" height="1" fill="#f1e6cb"/><rect x="37" y="38" width="1" height="1" fill="#b9442f"/><rect x="38" y="38" width="2" height="1" fill="#7e2418"/><rect x="40" y="38" width="1" height="1" fill="#120a05"/><rect x="22" y="39" width="2" height="1" fill="#120a05"/><rect x="24" y="39" width="2" height="1" fill="#8e2f25"/><rect x="26" y="39" width="11" height="1" fill="#b9442f"/><rect x="37" y="39" width="2" height="1" fill="#7e2418"/><rect x="39" y="39" width="1" height="1" fill="#8e2f25"/><rect x="40" y="39" width="2" height="1" fill="#120a05"/><rect x="15" y="40" width="2" height="1" fill="#120a05"/><rect x="21" y="40" width="1" height="1" fill="#120a05"/><rect x="22" y="40" width="4" height="1" fill="#8e2f25"/><rect x="26" y="40" width="1" height="1" fill="#c9b98f"/><rect x="27" y="40" width="3" height="1" fill="#b9442f"/><rect x="30" y="40" width="1" height="1" fill="#f1e6cb"/><rect x="31" y="40" width="5" height="1" fill="#b9442f"/><rect x="36" y="40" width="2" height="1" fill="#7e2418"/><rect x="38" y="40" width="1" height="1" fill="#f1e6cb"/><rect x="39" y="40" width="3" height="1" fill="#8e2f25"/><rect x="42" y="40" width="1" height="1" fill="#120a05"/><rect x="48" y="40" width="2" height="1" fill="#120a05"/><rect x="14" y="41" width="1" height="1" fill="#120a05"/><rect x="15" y="41" width="2" height="1" fill="#5c1b15"/><rect x="17" y="41" width="1" height="1" fill="#120a05"/><rect x="19" y="41" width="2" height="1" fill="#120a05"/><rect x="21" y="41" width="6" height="1" fill="#8e2f25"/><rect x="27" y="41" width="1" height="1" fill="#c9b98f"/><rect x="28" y="41" width="7" height="1" fill="#b9442f"/><rect x="35" y="41" width="2" height="1" fill="#7e2418"/><rect x="37" y="41" width="1" height="1" fill="#f1e6cb"/><rect x="38" y="41" width="5" height="1" fill="#8e2f25"/><rect x="43" y="41" width="2" height="1" fill="#120a05"/><rect x="47" y="41" width="1" height="1" fill="#120a05"/><rect x="48" y="41" width="2" height="1" fill="#5c1b15"/><rect x="50" y="41" width="1" height="1" fill="#120a05"/><rect x="14" y="42" width="1" height="1" fill="#120a05"/><rect x="15" y="42" width="2" height="1" fill="#5c1b15"/><rect x="17" y="42" width="2" height="1" fill="#120a05"/><rect x="19" y="42" width="8" height="1" fill="#8e2f25"/><rect x="27" y="42" width="1" height="1" fill="#c9b98f"/><rect x="28" y="42" width="1" height="1" fill="#f1e6cb"/><rect x="29" y="42" width="5" height="1" fill="#b9442f"/><rect x="34" y="42" width="2" height="1" fill="#7e2418"/><rect x="36" y="42" width="2" height="1" fill="#f1e6cb"/><rect x="38" y="42" width="7" height="1" fill="#8e2f25"/><rect x="45" y="42" width="1" height="1" fill="#120a05"/><rect x="47" y="42" width="1" height="1" fill="#120a05"/><rect x="48" y="42" width="2" height="1" fill="#5c1b15"/><rect x="50" y="42" width="1" height="1" fill="#120a05"/><rect x="14" y="43" width="1" height="1" fill="#120a05"/><rect x="15" y="43" width="2" height="1" fill="#5c1b15"/><rect x="17" y="43" width="1" height="1" fill="#120a05"/><rect x="18" y="43" width="9" height="1" fill="#8e2f25"/><rect x="27" y="43" width="1" height="1" fill="#c9b98f"/><rect x="28" y="43" width="3" height="1" fill="#f1e6cb"/><rect x="31" y="43" width="3" height="1" fill="#7e2418"/><rect x="34" y="43" width="4" height="1" fill="#f1e6cb"/><rect x="38" y="43" width="7" height="1" fill="#8e2f25"/><rect x="45" y="43" width="1" height="1" fill="#e0bb62"/><rect x="46" y="43" width="2" height="1" fill="#120a05"/><rect x="48" y="43" width="2" height="1" fill="#5c1b15"/><rect x="50" y="43" width="1" height="1" fill="#120a05"/><rect x="14" y="44" width="1" height="1" fill="#120a05"/><rect x="15" y="44" width="2" height="1" fill="#5c1b15"/><rect x="17" y="44" width="11" height="1" fill="#8e2f25"/><rect x="28" y="44" width="1" height="1" fill="#c9b98f"/><rect x="29" y="44" width="2" height="1" fill="#f1e6cb"/><rect x="31" y="44" width="3" height="1" fill="#7e2418"/><rect x="34" y="44" width="3" height="1" fill="#f1e6cb"/><rect x="37" y="44" width="6" height="1" fill="#8e2f25"/><rect x="43" y="44" width="2" height="1" fill="#e0bb62"/><rect x="45" y="44" width="1" height="1" fill="#f8e08a"/><rect x="46" y="44" width="2" height="1" fill="#e0bb62"/><rect x="48" y="44" width="2" height="1" fill="#5c1b15"/><rect x="50" y="44" width="1" height="1" fill="#120a05"/><rect x="13" y="45" width="2" height="1" fill="#120a05"/><rect x="15" y="45" width="2" height="1" fill="#5c1b15"/><rect x="17" y="45" width="11" height="1" fill="#8e2f25"/><rect x="28" y="45" width="1" height="1" fill="#c9b98f"/><rect x="29" y="45" width="2" height="1" fill="#f1e6cb"/><rect x="31" y="45" width="3" height="1" fill="#7e2418"/><rect x="34" y="45" width="3" height="1" fill="#f1e6cb"/><rect x="37" y="45" width="7" height="1" fill="#8e2f25"/><rect x="44" y="45" width="3" height="1" fill="#e0bb62"/><rect x="47" y="45" width="1" height="1" fill="#120a05"/><rect x="48" y="45" width="2" height="1" fill="#5c1b15"/><rect x="50" y="45" width="1" height="1" fill="#120a05"/><rect x="12" y="46" width="1" height="1" fill="#120a05"/><rect x="13" y="46" width="2" height="1" fill="#8e2f25"/><rect x="15" y="46" width="2" height="1" fill="#5c1b15"/><rect x="17" y="46" width="11" height="1" fill="#8e2f25"/><rect x="28" y="46" width="1" height="1" fill="#c9b98f"/><rect x="29" y="46" width="8" height="1" fill="#f1e6cb"/><rect x="37" y="46" width="7" height="1" fill="#8e2f25"/><rect x="44" y="46" width="1" height="1" fill="#e0bb62"/><rect x="45" y="46" width="1" height="1" fill="#8e2f25"/><rect x="46" y="46" width="1" height="1" fill="#e0bb62"/><rect x="47" y="46" width="1" height="1" fill="#8e2f25"/><rect x="48" y="46" width="2" height="1" fill="#5c1b15"/><rect x="50" y="46" width="1" height="1" fill="#8e2f25"/><rect x="51" y="46" width="1" height="1" fill="#120a05"/><rect x="12" y="47" width="1" height="1" fill="#120a05"/><rect x="13" y="47" width="2" height="1" fill="#8e2f25"/><rect x="15" y="47" width="2" height="1" fill="#5c1b15"/><rect x="17" y="47" width="12" height="1" fill="#8e2f25"/><rect x="29" y="47" width="1" height="1" fill="#c9b98f"/><rect x="30" y="47" width="1" height="1" fill="#f1e6cb"/><rect x="31" y="47" width="2" height="1" fill="#e0bb62"/><rect x="33" y="47" width="3" height="1" fill="#f1e6cb"/><rect x="36" y="47" width="12" height="1" fill="#8e2f25"/><rect x="48" y="47" width="2" height="1" fill="#5c1b15"/><rect x="50" y="47" width="1" height="1" fill="#8e2f25"/><rect x="51" y="47" width="1" height="1" fill="#120a05"/><rect x="12" y="48" width="1" height="1" fill="#120a05"/><rect x="13" y="48" width="2" height="1" fill="#8e2f25"/><rect x="15" y="48" width="2" height="1" fill="#5c1b15"/><rect x="17" y="48" width="11" height="1" fill="#8e2f25"/><rect x="28" y="48" width="1" height="1" fill="#c9b98f"/><rect x="29" y="48" width="2" height="1" fill="#f1e6cb"/><rect x="31" y="48" width="2" height="1" fill="#e0bb62"/><rect x="33" y="48" width="4" height="1" fill="#f1e6cb"/><rect x="37" y="48" width="11" height="1" fill="#8e2f25"/><rect x="48" y="48" width="2" height="1" fill="#5c1b15"/><rect x="50" y="48" width="1" height="1" fill="#8e2f25"/><rect x="51" y="48" width="1" height="1" fill="#120a05"/><rect x="12" y="49" width="1" height="1" fill="#120a05"/><rect x="13" y="49" width="2" height="1" fill="#8e2f25"/><rect x="15" y="49" width="2" height="1" fill="#5c1b15"/><rect x="17" y="49" width="11" height="1" fill="#8e2f25"/><rect x="28" y="49" width="1" height="1" fill="#c9b98f"/><rect x="29" y="49" width="8" height="1" fill="#f1e6cb"/><rect x="37" y="49" width="11" height="1" fill="#8e2f25"/><rect x="48" y="49" width="2" height="1" fill="#5c1b15"/><rect x="50" y="49" width="1" height="1" fill="#8e2f25"/><rect x="51" y="49" width="1" height="1" fill="#120a05"/><rect x="12" y="50" width="1" height="1" fill="#120a05"/><rect x="13" y="50" width="2" height="1" fill="#8e2f25"/><rect x="15" y="50" width="2" height="1" fill="#5c1b15"/><rect x="17" y="50" width="11" height="1" fill="#8e2f25"/><rect x="28" y="50" width="1" height="1" fill="#c9b98f"/><rect x="29" y="50" width="8" height="1" fill="#f1e6cb"/><rect x="37" y="50" width="11" height="1" fill="#8e2f25"/><rect x="48" y="50" width="2" height="1" fill="#5c1b15"/><rect x="50" y="50" width="1" height="1" fill="#8e2f25"/><rect x="51" y="50" width="1" height="1" fill="#120a05"/><rect x="12" y="51" width="1" height="1" fill="#120a05"/><rect x="13" y="51" width="2" height="1" fill="#8e2f25"/><rect x="15" y="51" width="2" height="1" fill="#5c1b15"/><rect x="17" y="51" width="11" height="1" fill="#8e2f25"/><rect x="28" y="51" width="1" height="1" fill="#c9b98f"/><rect x="29" y="51" width="2" height="1" fill="#f1e6cb"/><rect x="31" y="51" width="2" height="1" fill="#e0bb62"/><rect x="33" y="51" width="4" height="1" fill="#f1e6cb"/><rect x="37" y="51" width="11" height="1" fill="#8e2f25"/><rect x="48" y="51" width="2" height="1" fill="#5c1b15"/><rect x="50" y="51" width="1" height="1" fill="#8e2f25"/><rect x="51" y="51" width="1" height="1" fill="#120a05"/><rect x="12" y="52" width="1" height="1" fill="#120a05"/><rect x="13" y="52" width="1" height="1" fill="#8e2f25"/><rect x="14" y="52" width="14" height="1" fill="#5c1b15"/><rect x="28" y="52" width="1" height="1" fill="#c9b98f"/><rect x="29" y="52" width="2" height="1" fill="#f1e6cb"/><rect x="31" y="52" width="2" height="1" fill="#e0bb62"/><rect x="33" y="52" width="4" height="1" fill="#f1e6cb"/><rect x="37" y="52" width="14" height="1" fill="#5c1b15"/><rect x="51" y="52" width="1" height="1" fill="#120a05"/><rect x="12" y="53" width="1" height="1" fill="#120a05"/><rect x="13" y="53" width="1" height="1" fill="#8e2f25"/><rect x="14" y="53" width="14" height="1" fill="#5c1b15"/><rect x="28" y="53" width="1" height="1" fill="#c9b98f"/><rect x="29" y="53" width="8" height="1" fill="#f1e6cb"/><rect x="37" y="53" width="14" height="1" fill="#5c1b15"/><rect x="51" y="53" width="1" height="1" fill="#120a05"/></g><g class="cc-eyes"><rect x="26" y="21" width="3" height="1" fill="#120a05"/><rect x="35" y="21" width="3" height="1" fill="#120a05"/><rect x="25" y="22" width="1" height="1" fill="#120a05"/><rect x="26" y="22" width="1" height="1" fill="#ffffff"/><rect x="27" y="22" width="1" height="1" fill="#120a05"/><rect x="28" y="22" width="1" height="1" fill="#ffffff"/><rect x="29" y="22" width="1" height="1" fill="#120a05"/><rect x="34" y="22" width="1" height="1" fill="#120a05"/><rect x="35" y="22" width="1" height="1" fill="#ffffff"/><rect x="36" y="22" width="1" height="1" fill="#120a05"/><rect x="37" y="22" width="1" height="1" fill="#ffffff"/><rect x="38" y="22" width="1" height="1" fill="#120a05"/><rect x="25" y="23" width="1" height="1" fill="#120a05"/><rect x="26" y="23" width="2" height="1" fill="#120a05"/><rect x="28" y="23" width="1" height="1" fill="#ffffff"/><rect x="29" y="23" width="1" height="1" fill="#120a05"/><rect x="34" y="23" width="1" height="1" fill="#120a05"/><rect x="35" y="23" width="2" height="1" fill="#120a05"/><rect x="37" y="23" width="1" height="1" fill="#ffffff"/><rect x="38" y="23" width="1" height="1" fill="#120a05"/><rect x="25" y="24" width="1" height="1" fill="#120a05"/><rect x="26" y="24" width="2" height="1" fill="#120a05"/><rect x="28" y="24" width="1" height="1" fill="#ffffff"/><rect x="29" y="24" width="1" height="1" fill="#120a05"/><rect x="34" y="24" width="1" height="1" fill="#120a05"/><rect x="35" y="24" width="2" height="1" fill="#120a05"/><rect x="37" y="24" width="1" height="1" fill="#ffffff"/><rect x="38" y="24" width="1" height="1" fill="#120a05"/><rect x="26" y="25" width="3" height="1" fill="#120a05"/><rect x="35" y="25" width="3" height="1" fill="#120a05"/></g><g class="cc-br cc-br0"><rect x="24" y="20" width="6" height="1" fill="#a59c86"/><rect x="35" y="20" width="6" height="1" fill="#a59c86"/><rect x="24" y="21" width="5" height="1" fill="#d9d0bb"/><rect x="36" y="21" width="5" height="1" fill="#d9d0bb"/></g><g class="cc-br cc-br1"><rect x="28" y="19" width="2" height="1" fill="#a59c86"/><rect x="35" y="19" width="2" height="1" fill="#a59c86"/><rect x="26" y="20" width="2" height="1" fill="#a59c86"/><rect x="28" y="20" width="2" height="1" fill="#d9d0bb"/><rect x="35" y="20" width="2" height="1" fill="#d9d0bb"/><rect x="37" y="20" width="2" height="1" fill="#a59c86"/><rect x="24" y="21" width="2" height="1" fill="#a59c86"/><rect x="26" y="21" width="2" height="1" fill="#d9d0bb"/><rect x="37" y="21" width="2" height="1" fill="#d9d0bb"/><rect x="39" y="21" width="2" height="1" fill="#a59c86"/><rect x="24" y="22" width="2" height="1" fill="#d9d0bb"/><rect x="39" y="22" width="2" height="1" fill="#d9d0bb"/></g><g class="cc-mo cc-mo0"><rect x="29" y="33" width="7" height="1" fill="#120a05"/></g><g class="cc-mo cc-mo1"><rect x="28" y="32" width="1" height="1" fill="#120a05"/><rect x="36" y="32" width="1" height="1" fill="#120a05"/><rect x="29" y="33" width="1" height="1" fill="#120a05"/><rect x="30" y="33" width="5" height="1" fill="#ff6a4a"/><rect x="35" y="33" width="1" height="1" fill="#120a05"/><rect x="30" y="34" width="5" height="1" fill="#120a05"/></g><g class="cc-mo cc-mo2"><rect x="30" y="32" width="5" height="1" fill="#c98f66"/><rect x="29" y="33" width="7" height="1" fill="#120a05"/><rect x="28" y="34" width="1" height="1" fill="#120a05"/><rect x="36" y="34" width="1" height="1" fill="#120a05"/></g><g class="cc-must"><rect x="23" y="27" width="1" height="1" fill="#120a05"/><rect x="41" y="27" width="1" height="1" fill="#120a05"/><rect x="22" y="28" width="1" height="1" fill="#120a05"/><rect x="23" y="28" width="1" height="1" fill="#d9d0bb"/><rect x="24" y="28" width="17" height="1" fill="#120a05"/><rect x="41" y="28" width="1" height="1" fill="#d9d0bb"/><rect x="42" y="28" width="1" height="1" fill="#120a05"/><rect x="22" y="29" width="1" height="1" fill="#120a05"/><rect x="23" y="29" width="1" height="1" fill="#d9d0bb"/><rect x="24" y="29" width="1" height="1" fill="#120a05"/><rect x="25" y="29" width="15" height="1" fill="#d9d0bb"/><rect x="40" y="29" width="1" height="1" fill="#120a05"/><rect x="41" y="29" width="1" height="1" fill="#d9d0bb"/><rect x="42" y="29" width="1" height="1" fill="#120a05"/><rect x="22" y="30" width="1" height="1" fill="#120a05"/><rect x="23" y="30" width="3" height="1" fill="#d9d0bb"/><rect x="26" y="30" width="1" height="1" fill="#a59c86"/><rect x="27" y="30" width="2" height="1" fill="#d9d0bb"/><rect x="29" y="30" width="1" height="1" fill="#a59c86"/><rect x="30" y="30" width="2" height="1" fill="#d9d0bb"/><rect x="32" y="30" width="1" height="1" fill="#a59c86"/><rect x="33" y="30" width="2" height="1" fill="#d9d0bb"/><rect x="35" y="30" width="1" height="1" fill="#a59c86"/><rect x="36" y="30" width="2" height="1" fill="#d9d0bb"/><rect x="38" y="30" width="1" height="1" fill="#a59c86"/><rect x="39" y="30" width="3" height="1" fill="#d9d0bb"/><rect x="42" y="30" width="1" height="1" fill="#120a05"/><rect x="23" y="31" width="1" height="1" fill="#120a05"/><rect x="24" y="31" width="7" height="1" fill="#a59c86"/><rect x="31" y="31" width="3" height="1" fill="#120a05"/><rect x="34" y="31" width="7" height="1" fill="#a59c86"/><rect x="41" y="31" width="1" height="1" fill="#120a05"/><rect x="24" y="32" width="7" height="1" fill="#120a05"/><rect x="34" y="32" width="7" height="1" fill="#120a05"/></g><g class="cc-hat"><rect x="23" y="2" width="19" height="1" fill="#120a05"/><rect x="22" y="3" width="1" height="1" fill="#120a05"/><rect x="23" y="3" width="17" height="1" fill="#8a5a2b"/><rect x="40" y="3" width="2" height="1" fill="#5e3a18"/><rect x="42" y="3" width="1" height="1" fill="#120a05"/><rect x="23" y="4" width="1" height="1" fill="#120a05"/><rect x="24" y="4" width="7" height="1" fill="#8a5a2b"/><rect x="31" y="4" width="2" height="1" fill="#5e3a18"/><rect x="33" y="4" width="7" height="1" fill="#8a5a2b"/><rect x="40" y="4" width="2" height="1" fill="#5e3a18"/><rect x="42" y="4" width="1" height="1" fill="#120a05"/><rect x="22" y="5" width="1" height="1" fill="#120a05"/><rect x="23" y="5" width="8" height="1" fill="#8a5a2b"/><rect x="31" y="5" width="2" height="1" fill="#5e3a18"/><rect x="33" y="5" width="7" height="1" fill="#8a5a2b"/><rect x="40" y="5" width="2" height="1" fill="#5e3a18"/><rect x="42" y="5" width="1" height="1" fill="#120a05"/><rect x="22" y="6" width="1" height="1" fill="#120a05"/><rect x="23" y="6" width="8" height="1" fill="#8a5a2b"/><rect x="31" y="6" width="2" height="1" fill="#5e3a18"/><rect x="33" y="6" width="7" height="1" fill="#8a5a2b"/><rect x="40" y="6" width="2" height="1" fill="#5e3a18"/><rect x="42" y="6" width="1" height="1" fill="#120a05"/><rect x="22" y="7" width="1" height="1" fill="#120a05"/><rect x="23" y="7" width="8" height="1" fill="#8a5a2b"/><rect x="31" y="7" width="2" height="1" fill="#5e3a18"/><rect x="33" y="7" width="7" height="1" fill="#8a5a2b"/><rect x="40" y="7" width="2" height="1" fill="#5e3a18"/><rect x="42" y="7" width="1" height="1" fill="#120a05"/><rect x="22" y="8" width="1" height="1" fill="#120a05"/><rect x="23" y="8" width="17" height="1" fill="#8a5a2b"/><rect x="40" y="8" width="2" height="1" fill="#5e3a18"/><rect x="42" y="8" width="1" height="1" fill="#120a05"/><rect x="22" y="9" width="1" height="1" fill="#120a05"/><rect x="23" y="9" width="17" height="1" fill="#8a5a2b"/><rect x="40" y="9" width="2" height="1" fill="#5e3a18"/><rect x="42" y="9" width="1" height="1" fill="#120a05"/><rect x="20" y="10" width="3" height="1" fill="#120a05"/><rect x="23" y="10" width="8" height="1" fill="#e0bb62"/><rect x="31" y="10" width="3" height="1" fill="#e0bb62"/><rect x="34" y="10" width="8" height="1" fill="#e0bb62"/><rect x="42" y="10" width="2" height="1" fill="#120a05"/><rect x="16" y="11" width="4" height="1" fill="#120a05"/><rect x="20" y="11" width="3" height="1" fill="#8a5a2b"/><rect x="23" y="11" width="8" height="1" fill="#e0bb62"/><rect x="31" y="11" width="1" height="1" fill="#e0bb62"/><rect x="32" y="11" width="1" height="1" fill="#120a05"/><rect x="33" y="11" width="1" height="1" fill="#e0bb62"/><rect x="34" y="11" width="8" height="1" fill="#e0bb62"/><rect x="42" y="11" width="2" height="1" fill="#8a5a2b"/><rect x="44" y="11" width="4" height="1" fill="#120a05"/><rect x="15" y="12" width="1" height="1" fill="#120a05"/><rect x="16" y="12" width="7" height="1" fill="#8a5a2b"/><rect x="23" y="12" width="8" height="1" fill="#a27a3a"/><rect x="31" y="12" width="3" height="1" fill="#e0bb62"/><rect x="34" y="12" width="8" height="1" fill="#a27a3a"/><rect x="42" y="12" width="6" height="1" fill="#8a5a2b"/><rect x="48" y="12" width="1" height="1" fill="#120a05"/><rect x="14" y="13" width="1" height="1" fill="#120a05"/><rect x="15" y="13" width="25" height="1" fill="#8a5a2b"/><rect x="40" y="13" width="2" height="1" fill="#5e3a18"/><rect x="42" y="13" width="7" height="1" fill="#8a5a2b"/><rect x="49" y="13" width="1" height="1" fill="#120a05"/><rect x="14" y="14" width="1" height="1" fill="#120a05"/><rect x="15" y="14" width="22" height="1" fill="#8a5a2b"/><rect x="37" y="14" width="10" height="1" fill="#5e3a18"/><rect x="47" y="14" width="2" height="1" fill="#8a5a2b"/><rect x="49" y="14" width="1" height="1" fill="#120a05"/><rect x="15" y="15" width="1" height="1" fill="#120a05"/><rect x="16" y="15" width="32" height="1" fill="#8a5a2b"/><rect x="48" y="15" width="1" height="1" fill="#120a05"/><rect x="16" y="16" width="4" height="1" fill="#120a05"/><rect x="20" y="16" width="24" height="1" fill="#5e3a18"/><rect x="44" y="16" width="4" height="1" fill="#120a05"/><rect x="20" y="17" width="24" height="1" fill="#120a05"/></g><g class="cc-arm"><rect x="12" y="41" width="11" height="1" fill="#120a05"/><rect x="9" y="42" width="3" height="1" fill="#120a05"/><rect x="12" y="42" width="11" height="1" fill="#8e2f25"/><rect x="23" y="42" width="1" height="1" fill="#120a05"/><rect x="1" y="43" width="8" height="1" fill="#120a05"/><rect x="9" y="43" width="3" height="1" fill="#f1e6cb"/><rect x="12" y="43" width="11" height="1" fill="#8e2f25"/><rect x="23" y="43" width="1" height="1" fill="#120a05"/><rect x="0" y="44" width="1" height="1" fill="#120a05"/><rect x="1" y="44" width="1" height="1" fill="#ecbf95"/><rect x="2" y="44" width="1" height="1" fill="#f4d3b0"/><rect x="3" y="44" width="6" height="1" fill="#ecbf95"/><rect x="9" y="44" width="3" height="1" fill="#f1e6cb"/><rect x="12" y="44" width="11" height="1" fill="#8e2f25"/><rect x="23" y="44" width="1" height="1" fill="#120a05"/><rect x="0" y="45" width="1" height="1" fill="#120a05"/><rect x="1" y="45" width="1" height="1" fill="#c98f66"/><rect x="2" y="45" width="7" height="1" fill="#ecbf95"/><rect x="9" y="45" width="3" height="1" fill="#f1e6cb"/><rect x="12" y="45" width="11" height="1" fill="#8e2f25"/><rect x="23" y="45" width="1" height="1" fill="#120a05"/><rect x="1" y="46" width="4" height="1" fill="#120a05"/><rect x="5" y="46" width="1" height="1" fill="#c98f66"/><rect x="6" y="46" width="3" height="1" fill="#ecbf95"/><rect x="9" y="46" width="3" height="1" fill="#f1e6cb"/><rect x="12" y="46" width="11" height="1" fill="#8e2f25"/><rect x="23" y="46" width="1" height="1" fill="#120a05"/><rect x="4" y="47" width="1" height="1" fill="#120a05"/><rect x="5" y="47" width="1" height="1" fill="#ecbf95"/><rect x="6" y="47" width="1" height="1" fill="#c98f66"/><rect x="7" y="47" width="2" height="1" fill="#ecbf95"/><rect x="9" y="47" width="3" height="1" fill="#f1e6cb"/><rect x="12" y="47" width="11" height="1" fill="#8e2f25"/><rect x="23" y="47" width="1" height="1" fill="#120a05"/><rect x="4" y="48" width="1" height="1" fill="#120a05"/><rect x="5" y="48" width="4" height="1" fill="#c98f66"/><rect x="9" y="48" width="3" height="1" fill="#c9b98f"/><rect x="12" y="48" width="11" height="1" fill="#5c1b15"/><rect x="23" y="48" width="1" height="1" fill="#120a05"/><rect x="4" y="49" width="1" height="1" fill="#120a05"/><rect x="5" y="49" width="4" height="1" fill="#c98f66"/><rect x="9" y="49" width="3" height="1" fill="#c9b98f"/><rect x="12" y="49" width="11" height="1" fill="#5c1b15"/><rect x="23" y="49" width="1" height="1" fill="#120a05"/><rect x="5" y="50" width="18" height="1" fill="#120a05"/></g></g><g class="cc-sweat"><rect x="45" y="18" width="1" height="1" fill="#120a05"/><rect x="44" y="19" width="1" height="1" fill="#120a05"/><rect x="45" y="19" width="1" height="1" fill="#6fc3ff"/><rect x="46" y="19" width="1" height="1" fill="#120a05"/><rect x="44" y="20" width="1" height="1" fill="#120a05"/><rect x="45" y="20" width="1" height="1" fill="#6fc3ff"/><rect x="46" y="20" width="1" height="1" fill="#120a05"/><rect x="43" y="21" width="1" height="1" fill="#120a05"/><rect x="44" y="21" width="3" height="1" fill="#6fc3ff"/><rect x="47" y="21" width="1" height="1" fill="#120a05"/><rect x="44" y="22" width="1" height="1" fill="#120a05"/><rect x="45" y="22" width="1" height="1" fill="#6fc3ff"/><rect x="46" y="22" width="1" height="1" fill="#120a05"/><rect x="45" y="23" width="1" height="1" fill="#120a05"/></g><g class="cc-spark"><rect x="46" y="7" width="1" height="1" fill="#f8e08a"/><rect x="45" y="8" width="1" height="1" fill="#f8e08a"/><rect x="46" y="8" width="1" height="1" fill="#ffffff"/><rect x="47" y="8" width="1" height="1" fill="#f8e08a"/><rect x="15" y="9" width="1" height="1" fill="#f8e08a"/><rect x="46" y="9" width="1" height="1" fill="#f8e08a"/><rect x="14" y="10" width="1" height="1" fill="#f8e08a"/><rect x="15" y="10" width="1" height="1" fill="#ffffff"/><rect x="16" y="10" width="1" height="1" fill="#f8e08a"/><rect x="15" y="11" width="1" height="1" fill="#f8e08a"/><rect x="48" y="21" width="1" height="1" fill="#f8e08a"/><rect x="47" y="22" width="1" height="1" fill="#f8e08a"/><rect x="48" y="22" width="1" height="1" fill="#ffffff"/><rect x="49" y="22" width="1" height="1" fill="#f8e08a"/><rect x="48" y="23" width="1" height="1" fill="#f8e08a"/></g><g class="cc-bang"><rect x="48" y="3" width="2" height="1" fill="#120a05"/><rect x="47" y="4" width="1" height="1" fill="#120a05"/><rect x="48" y="4" width="2" height="1" fill="#ff6a4a"/><rect x="50" y="4" width="1" height="1" fill="#120a05"/><rect x="47" y="5" width="1" height="1" fill="#120a05"/><rect x="48" y="5" width="2" height="1" fill="#ff6a4a"/><rect x="50" y="5" width="1" height="1" fill="#120a05"/><rect x="47" y="6" width="1" height="1" fill="#120a05"/><rect x="48" y="6" width="2" height="1" fill="#ff6a4a"/><rect x="50" y="6" width="1" height="1" fill="#120a05"/><rect x="47" y="7" width="1" height="1" fill="#120a05"/><rect x="48" y="7" width="2" height="1" fill="#ff6a4a"/><rect x="50" y="7" width="1" height="1" fill="#120a05"/><rect x="47" y="8" width="1" height="1" fill="#120a05"/><rect x="48" y="8" width="2" height="1" fill="#ff6a4a"/><rect x="50" y="8" width="1" height="1" fill="#120a05"/><rect x="47" y="9" width="1" height="1" fill="#120a05"/><rect x="48" y="9" width="2" height="1" fill="#ff6a4a"/><rect x="50" y="9" width="1" height="1" fill="#120a05"/><rect x="47" y="10" width="1" height="1" fill="#120a05"/><rect x="48" y="10" width="2" height="1" fill="#ff6a4a"/><rect x="50" y="10" width="1" height="1" fill="#120a05"/><rect x="48" y="11" width="2" height="1" fill="#120a05"/><rect x="47" y="12" width="1" height="1" fill="#120a05"/><rect x="48" y="12" width="2" height="1" fill="#ff6a4a"/><rect x="50" y="12" width="1" height="1" fill="#120a05"/><rect x="47" y="13" width="1" height="1" fill="#120a05"/><rect x="48" y="13" width="2" height="1" fill="#ff6a4a"/><rect x="50" y="13" width="1" height="1" fill="#120a05"/><rect x="48" y="14" width="2" height="1" fill="#120a05"/></g></svg><span class="cplate">COACH</span></aside>
+          <aside class="coach" id="coach" data-mood="idle" aria-hidden="true"><svg class="cc-svg" viewBox="0 0 64 76" aria-hidden="true"><g class="cc-all">
+<g class="cc-body">
+<path d="M6 77C6 60 15 51.5 32 50.5 49 51.5 58 60 58 77z" fill="#1f2127"/>
+<path d="M23 51.6 32 60l9-8.4 2.4 25.4H20.6z" fill="#7a1f2c"/>
+<path d="M23 51.6 32 60l-6 17h-5.4zM41 51.6 32 60l6 17h5.4z" fill="#15161a" opacity=".55"/>
+<path d="M27 48.6h10L32 57z" fill="#f2efe7"/>
+<circle cx="32" cy="64" r=".9" fill="#d4ad55"/><circle cx="32" cy="68.5" r=".9" fill="#d4ad55"/><circle cx="32" cy="73" r=".9" fill="#d4ad55"/>
+<path d="M33 66.5c3 2.6 6.4 2.6 8.6.6" fill="none" stroke="#d4ad55" stroke-width=".7"/>
+<path d="M32 51.2l-5.2-2.8v5.6zM32 51.2l5.2-2.8v5.6z" fill="#141416"/><circle cx="32" cy="51.2" r="1.2" fill="#2a2a2e"/>
+<ellipse cx="20.6" cy="35" rx="2.3" ry="3.4" fill="#e2b089"/><ellipse cx="43.4" cy="35" rx="2.3" ry="3.4" fill="#e2b089"/>
+<ellipse cx="32" cy="34.5" rx="11.4" ry="13" fill="#efc7a3"/>
+<path d="M20.4 22.5c-1.8 3-2 7.2-.8 10.6l2.6-2.4c-.4-2.6-.2-5.4.8-8.2zM43.6 22.5c1.8 3 2 7.2.8 10.6l-2.6-2.4c.4-2.6.2-5.4-.8-8.2z" fill="#f1eee8"/>
+<ellipse cx="25.4" cy="38.6" rx="2.2" ry="1.3" fill="#e79b86" opacity=".45"/><ellipse cx="38.6" cy="38.6" rx="2.2" ry="1.3" fill="#e79b86" opacity=".45"/>
+<path d="M32 33.2c-1.4 0-2.4 2.3-2.4 3.6 0 1.1 1.1 1.7 2.4 1.7s2.4-.6 2.4-1.7c0-1.3-1-3.6-2.4-3.6z" fill="#dd9f7a"/>
+</g>
+<g class="cc-eyes"><circle cx="27.4" cy="32.4" r="1.35" fill="#2a1c12"/><circle cx="36.6" cy="32.4" r="1.35" fill="#2a1c12"/></g>
+<g fill="#ffffff14" stroke="#c9a04a" stroke-width=".8"><circle cx="27.4" cy="32.4" r="3.5"/><circle cx="36.6" cy="32.4" r="3.5"/></g>
+<path d="M30.9 32.2c.7-.7 1.5-.7 2.2 0" fill="none" stroke="#c9a04a" stroke-width=".8"/>
+<g class="cc-br cc-br0" fill="#f4f1ea" stroke="#cdc8bc" stroke-width=".35"><path d="M22.8 28.4c1.8-2.6 5.6-3.2 8.4-1.3l-.7 1.7c-2.3-1.1-5-.9-7.2.7z"/><path d="M41.2 28.4c-1.8-2.6-5.6-3.2-8.4-1.3l.7 1.7c2.3-1.1 5-.9 7.2.7z"/></g>
+<g class="cc-br cc-br1" fill="#f4f1ea" stroke="#cdc8bc" stroke-width=".35"><path d="M23.2 28c2.3-.2 5.5-1.5 7.7-3.6l.8 1.6c-2.3 1.9-5.5 3.3-8.2 3.6z"/><path d="M40.8 28c-2.3-.2-5.5-1.5-7.7-3.6l-.8 1.6c2.3 1.9 5.5 3.3 8.2 3.6z"/></g>
+<g class="cc-mo cc-mo0"><path d="M29.8 44.2h4.4" stroke="#8c4b3b" stroke-width="1" stroke-linecap="round"/></g>
+<g class="cc-mo cc-mo1"><path d="M29.2 43.4c1.8 1.9 3.8 1.9 5.6 0" fill="none" stroke="#8c4b3b" stroke-width="1.1" stroke-linecap="round"/></g>
+<g class="cc-mo cc-mo2"><path d="M29.4 45.2c1.7-1.5 3.5-1.5 5.2 0" fill="none" stroke="#8c4b3b" stroke-width="1.1" stroke-linecap="round"/></g>
+<g class="cc-must"><path d="M32 38.8c-2.3-1-5.8-1.1-8.4.6-1.7 1.1-2.5 3.2-2 4.8.9-1.4 2.3-2 3.7-1.8 2.1.3 4.5.1 6.7-1.5 2.2 1.6 4.6 1.8 6.7 1.5 1.4-.2 2.8.4 3.7 1.8.5-1.6-.3-3.7-2-4.8-2.6-1.7-6.1-1.6-8.4-.6z" fill="#f4f1ea" stroke="#d2cdc1" stroke-width=".35"/></g>
+<g class="cc-hat"><path d="M20.6 4.2C25 2.6 39 2.6 43.4 4.2L42 20.5H22z" fill="#18181b"/><path d="M22.9 6.4l-.6 12" stroke="#3a3a40" stroke-width="1.2" stroke-linecap="round"/><path d="M21.7 16h20.6l-.3 4.5H22z" fill="#7a1f2c"/><ellipse cx="32" cy="21.2" rx="18.4" ry="3.3" fill="#0f0f11"/><path d="M15 21.6c4.6 1.6 29.4 1.6 34 0" fill="none" stroke="#2c2c31" stroke-width=".7"/></g>
+<g class="cc-arm"><path d="M46.6 77l1.8-15.6h6.8L56.4 77z" fill="#1f2127"/><rect x="47.8" y="59.4" width="8" height="2.6" rx=".6" fill="#f2efe7"/><rect x="48.2" y="52.6" width="7.2" height="7.4" rx="2.6" fill="#f7f5ef" stroke="#cfcabe" stroke-width=".4"/><rect x="49" y="45.6" width="2.4" height="8.4" rx="1.2" fill="#f7f5ef" stroke="#cfcabe" stroke-width=".4"/></g>
+</g>
+<g class="cc-sweat"><path d="M45.6 25.4c1.5 2.2 1.6 3.6 0 3.9-1.6-.3-1.5-1.7 0-3.9z" fill="#8fd0f5"/></g>
+<g class="cc-spark" fill="#f0c44c"><path d="M53 6l.9 2.2 2.2.9-2.2.9L53 12.2l-.9-2.2-2.2-.9 2.2-.9z"/><path d="M10 13l.6 1.5 1.5.6-1.5.6L10 17.2l-.6-1.5-1.5-.6 1.5-.6z"/></g>
+<g class="cc-bang"><text x="51" y="20" font-size="11" font-weight="800" fill="#f0b429" font-family="Georgia,serif">?</text></g>
+</svg><span class="cplate">Don Ernesto</span></aside>
         </div>
       </div>
       <div class="sidecol">
@@ -3029,6 +3113,9 @@ html body #scr .tab i .ic{width:17px;height:17px}
     <h4 class="avlh">Tu mesa</h4><div id="av-look" class="avrows avlook"></div>
     <p style="margin:12px 0 0"><button class="pbtn" id="av-rnd" type="button">Aleatorio</button></p>
   </div>
+</div>
+<div class="modal" id="repmodal" role="dialog" aria-modal="true" aria-labelledby="rep-t" hidden>
+  <div class="modal-box rep-box"><div class="mh"><h3 id="rep-t">Repetir la jugada</h3><button class="pbtn" id="rep-x" type="button">Cerrar</button></div><div id="rep-b"></div></div>
 </div>
 <div class="modal" id="lesmodal" role="dialog" aria-modal="true" aria-labelledby="les-t" hidden>
   <div class="modal-box" style="max-width:680px"><div class="mh"><h3 id="les-t"></h3><button class="pbtn" id="les-x" type="button">Cerrar</button></div><div class="les" id="les-b"></div></div>
@@ -3663,7 +3750,7 @@ function pfCoach(st, s, x, a) {
   const p = st.P[s], pct = p.pct, pos = p.pos, PN = POSN[pos], e = Math.round(a.eff), th = Math.round(a.thr), pc = pct.toFixed(0), n = st.nAct || 6;
   const name = (() => { const h = p.hole.slice().sort((u, v) => (v >> 2) - (u >> 2) || (v & 3) - (u & 3)); return cardStr(h[0]) + ' ' + cardStr(h[1]); })();
   const bub = (st.bubble || 1) > 1 ? ' Estás cerca del premio: cada ficha que pierdes duele más que la que ganas, así que paga con menos manos.' : '';
-  const base = { lesson: 'stack', pf: true, marg: Math.abs(pct - a.thr) <= 2.5 };
+  const base = { lesson: 'stack', pf: true, thr: a.thr, marg: Math.abs(pct - a.thr) <= 2.5 };
   if (a.kind === 'bb') return Object.assign(base, { best: 'c', marg: true, hint: `${name}: con ${e} BB y nadie subió, pasa y mira el flop gratis.`, why: 'Ya pusiste la ciega grande y nadie subió: ver el flop no te cuesta nada.', tip: 'Con pocas ciegas, solo vale la pena subir (all-in) con manos muy fuertes o contra limpers.' });
   if (a.kind === 'push') return Object.assign(base, { best: a.best,
     hint: `${name} está entre el ${pc}% mejor. Con ${e} BB desde ${PN} conviene empujar all-in con el ${th}% mejor (${n === 2 ? 'cara a cara' : n + ' jugadores'}).`,
@@ -3681,8 +3768,11 @@ function coachFor(st, s, x) {
   const c = stackCtx(st, s, x), f = STK_F(c.eff), save = { open: REC.open, call: REC.call, threeBet: REC.threeBet, fourBet: REC.fourBet };
   REC.open = save.open.map(v => Math.min(70, v * f.o)); REC.call = {}; for (const k in save.call) REC.call[k] = save.call[k] * f.c; REC.threeBet = save.threeBet * f.t; REC.fourBet = save.fourBet * f.f;
   CTX = c; let r;
-  if (x.street === 0 && c.eff <= PF_MAX && x.raises <= 1 && st.P[s].pos !== 2 || (x.street === 0 && c.eff <= PF_MAX && x.raises === 1)) r = pfCoach(st, s, x, pfAdvice(st, s, x));
-  else try { r = coachCore(st, s, x); } finally { REC.open = save.open; REC.call = save.call; REC.threeBet = save.threeBet; REC.fourBet = save.fourBet; }
+  try {
+    if (x.street === 0 && c.eff <= PF_MAX && x.raises <= 1 && st.P[s].pos !== 2 || (x.street === 0 && c.eff <= PF_MAX && x.raises === 1)) r = pfCoach(st, s, x, pfAdvice(st, s, x));
+    else r = coachCore(st, s, x);
+  } finally { REC.open = save.open; REC.call = save.call; REC.threeBet = save.threeBet; REC.fourBet = save.fourBet; }
+  try { coachEV(r, st, s, x); } catch (err) { r.ev = null; }
   const e = Math.round(c.eff);
   r.eff = e;
   try {
@@ -3713,7 +3803,7 @@ function coachCore(st, s, x) {
         why: `Ya pusiste la ciega grande y nadie subió. Pasa (check) y mira el flop gratis.`,
         tip: 'Solo sube con manos muy fuertes si hay jugadores que entraron pagando. Con el resto, pasa.' };
       const thr = REC.open[pos], best = pct <= thr ? 'r' : 'f', pf = CTX.eff <= 15;
-      return { lesson: pf ? 'stack' : 'rfi', best, marg: Math.abs(pct - thr) <= 2.5,
+      return { lesson: pf ? 'stack' : 'rfi', best, thr, marg: Math.abs(pct - thr) <= 2.5,
         hint: `${name} está entre el ${pc}% mejor. Desde ${PN} conviene abrir con el ${f1(thr)}% mejor.`,
         why: best === 'r' ? `${name} entra en lo que se abre desde ${PN}. Al subir tomas la iniciativa y puedes ganar el bote sin ver el flop.` : `${name} es floja para abrir desde ${PN}. Con manos así pierdes dinero a la larga: te las dominan o juegas sin posición.`,
         tip: best === 'r' ? (pf ? 'Con 15 BB o menos, ve all-in.' : 'Sube siempre a 2.5 BB, más 1 BB por cada jugador que entró pagando. No entres solo pagando: sube o tira.') : 'Tirar manos flojas, sobre todo desde las primeras posiciones, es lo que más dinero te ahorra en NL2.' };
@@ -3731,7 +3821,7 @@ function coachCore(st, s, x) {
           hint: `${name} es una pareja de bolsillo. Contra ${POSN[op]} puedes pagar y buscar un trío (set): te quedan ${Math.round(rem0 / x.toCall)} veces lo que pagas, y necesitas 15 o más.`,
           why: `${name} no es una mano para pagar normalmente, pero una pareja de bolsillo saca un set 1 de cada 8 veces y entonces ganas un bote grande. Pagas ${bbf(x.toCall)} BB y te quedan ${Math.round(rem0)} BB: sale a cuenta.`,
           tip: 'Paga con parejas pequeñas solo si te quedan 15 veces lo que pagas y hay pocos rivales. Si no sale el set en el flop, abandona.' }; }
-      return { lesson: 'vsopen', best, marg: Math.abs(pct - t3) <= 1 || Math.abs(pct - tc) <= 2,
+      return { lesson: 'vsopen', best, thr: best === 'r' ? t3 : tc, marg: Math.abs(pct - t3) <= 1 || Math.abs(pct - tc) <= 2,
         hint: `${name} está entre el ${pc}% mejor. Contra ${POSN[op]}: re-sube (3-bet) con el ${f1(t3)}% mejor, paga hasta el ${f1(tc)}% y tira el resto.` + ctxTxt,
         why: best === 'r' ? `${name} es de las mejores manos. Re-sube (3-bet) para jugar un bote grande con ventaja.` : best === 'c' ? `${name} no alcanza para re-subir, pero sí para pagar contra ${POSN[op]}.` : `${name} es floja contra ${POSN[op]}. Si la pagas y conectas a medias, casi siempre pierdes contra una mano mejor.`,
         tip: best === 'r' ? 'Re-sube a unas 3 veces la apuesta si tienes posición, y 4 veces desde las ciegas.' : best === 'c' ? 'Paga con parejas, manos del mismo palo o conectadas. Recuerda que el otro lleva la iniciativa.' : 'Tirar no es de cobardes: es dinero que ahorras. Las manos medianas son las que más pierden aquí.' };
@@ -3759,15 +3849,20 @@ function coachCore(st, s, x) {
   }
   const c = classify(p.hole, st.vis), desc = handDesc(p.hole, st.vis), outTxt = c.outs ? ` · ${c.outs} outs` : '';
   if (x.toCall > 0) {
-    const fr = x.toCall / Math.max(1, x.pot - x.toCall); let rng = x.raises >= 2 ? 12 : fr <= .4 ? 45 : fr <= .6 ? 35 : fr <= .9 ? 28 : fr <= 1.2 ? 22 : 15;
-    if (CTX.short && CTX.jam) rng = Math.min(60, rng + 12); else if (CTX.deep && fr > .5) rng = Math.max(8, Math.round(rng * .8));
+    const fr = x.toCall / Math.max(1, x.pot - x.toCall);
     const bq = st.lastAgg >= 0 && st.lastAgg !== s ? st.P[st.lastAgg] : null, bk = bq && bq.prof && bq.prof.kind;
+    let rng = bq ? rangeOf(st, bq.s, {}) * (x.raises >= 2 ? .6 : 1) : 30;
     let styTxt = '';
-    if (bk === 'fish' || bk === 'station' || bk === 'nit') { rng = Math.max(6, Math.round(rng * .8)); styTxt = ' Este rival casi nunca farolea: cuando apuesta suele tener algo, así que exige más.'; }
-    else if (bk === 'lag' || bk === 'shark') { rng = Math.min(70, Math.round(rng * 1.25)); styTxt = ' Este rival es agresivo y farolea a menudo: puedes pagar con algo menos.'; }
-    const eq = equity(p.hole, st.vis, rng, 400, Math.random), need = x.toCall / (x.pot + x.toCall), best = eq >= need ? 'c' : 'f';
+    if (bk === 'fish' || bk === 'station' || bk === 'nit') styTxt = ' Este rival casi nunca farolea: cuando apuesta suele tener algo, así que exige más.';
+    else if (bk === 'lag' || bk === 'shark') styTxt = ' Este rival es agresivo y farolea más que el resto: puedes pagar con algo menos.';
+    const BR = betRange(x.street, fr, bk, bq ? (st.aggN || {})[bq.s] > 1 : false, null);
+    if (x.raises >= 2) { BR.mt = Math.max(BR.mt, 3); BR.bl *= .5; }
+    if (CTX.short && CTX.jam) BR.bl *= 1.3;
+    const eq = equityVs(p.hole, st.vis, Math.min(90, Math.max(6, rng)), 500, Math.random, BR), need = x.toCall / (x.pot + x.toCall);
+    const impl = CTX.jam ? 0 : x.street === 1 ? (c.outs >= 8 ? .05 : c.outs >= 4 ? .02 : 0) : x.street === 2 ? (c.outs >= 8 ? .025 : 0) : 0;
+    const best = eq + impl >= need ? 'c' : 'f';
     if (eq >= .8) return { lesson: 'post_call', best: 'r', ok: ['r', 'c'], marg: false, eq, need, hint: `${desc}. Ganas ≈${(eq * 100).toFixed(0)}% de las veces: mano muy fuerte.`, why: `Tienes ${desc}. Ganas ≈${(eq * 100).toFixed(0)}% de las veces contra sus mejores manos. Quieres que se ponga más dinero: sube, o paga y deja que siga apostando.`, tip: 'Contra quien paga mucho, sube fuerte. Contra quien tira rápido, paga y deja que siga apostando.' };
-    return { lesson: 'post_call', best, marg: Math.abs(eq - need) <= .04, eq, need,
+    return { lesson: 'post_call', best, marg: Math.abs(eq + impl - need) <= .03, eq, need, impl,
       hint: `${desc}${outTxt}. Pagas ${bbf(x.toCall)} para ganar ${bbf(x.pot + x.toCall)}: necesitas ganar ${(need * 100).toFixed(0)}% de las veces.`,
       why: `Tienes ${desc}. Ganas ≈${(eq * 100).toFixed(0)}% de las veces y necesitas ${(need * 100).toFixed(0)}%. ` + (best === 'c' ? 'Te sale a cuenta pagar.' : 'No alcanza: tira.') + styTxt + (c.outs >= 8 && x.street === 1 && !CTX.jam ? ' Con un proyecto fuerte en el flop, además, si ligas cobras más en las siguientes calles (odds implícitas).' : ''),
       tip: best === 'c' ? 'Pagar está bien. Si en la siguiente carta te apuestan más, vuelve a calcular.' : 'No pagues solo porque ya pusiste dinero. Si ganas menos de lo que necesitas, tirar te ahorra dinero.' };
@@ -3776,11 +3871,52 @@ function coachCore(st, s, x) {
   if (c.tier >= 4) return { lesson: 'post_bet', best: 'r', marg: false, hint: `${desc}. Mano fuerte: quieres que te paguen.`, why: `Tienes ${desc}. Apuesta para que te paguen manos peores.` + (wetB ? ' El tablero tiene muchos proyectos: cóbrales caro por ver la siguiente carta.' : ''), tip: wetB ? 'Tablero con proyectos: apuesta grande, 2/3 o 3/4 del bote, para que los proyectos paguen mal precio.' : 'Tablero seco: con 1/3 o 1/2 del bote te pagan más manos peores. En el river, con manos muy fuertes, apuesta grande.' };
   if (c.tier === 3 && CTX.deep) return { lesson: 'stack', best: 'c', marg: true, hint: `${desc}. Con tanto stack, una sola pareja vale poco.`, why: `Tienes ${desc} y hay ${Math.round(CTX.eff)} BB en juego. Una pareja sola pierde mucho contra apuestas grandes: es más seguro apostar poco o pasar.`, tip: 'Con una sola pareja apuesta poco o pasa. Guarda las apuestas grandes para doble pareja o mejor.' };
   if (c.tier === 3) return { lesson: 'post_bet', best: 'r', marg: true, hint: `${desc}. Buena mano para apostar.`, why: `Tienes ${desc}. Apostar es bueno; pasar para no inflar el bote también vale.`, tip: 'Con pareja alta apuesta entre un tercio y dos tercios del bote. En NL2 pagan con mucho y suele salir rentable.' };
+  if (x.street === 1 && !multi && st.lastAgg === s && c.tier <= 2) return { lesson: 'post_bet', best: 'r', marg: c.tier === 2, hint: `${desc}${outTxt}. Subiste antes del flop y estás contra un solo rival.`, why: `Tienes ${desc}${outTxt}. Como subiste antes del flop, tu rival espera que tengas algo: una apuesta pequeña (1/3 del bote) gana el bote muchas veces aunque no hayas ligado. Es la apuesta de continuación (c-bet).`, tip: 'Contra un solo rival, apuesta 1/3 del bote en el flop casi siempre que subiste antes. Contra varios rivales, solo con mano o buen proyecto.' };
   if (c.outs >= 8 && multi) return { lesson: 'post_bet', best: 'c', marg: true, hint: `${desc}${outTxt}. Varios rivales: mejor ver la carta barato.`, why: `Tienes ${desc}${outTxt}. Con varios rivales es difícil que todos tiren, así que el semi-farol pierde valor: pasa y busca tu carta.`, tip: 'Los faroles y semi-faroles funcionan contra un solo rival. Contra varios, apuesta casi solo por valor.' };
   if (c.outs >= 8) return { lesson: 'post_bet', best: 'r', marg: true, hint: `${desc}${outTxt}. Puedes ganar de dos formas.`, why: `Tienes ${desc}${outTxt}. Apostar (semi-farol) es válido; pasar también.`, tip: 'El semi-farol gana si el rival tira o si completas tu proyecto. Úsalo contra rivales que tiran, con apuestas pequeñas o medianas.' };
   if (c.tier === 2 && CTX.spr < 2) return { lesson: 'stack', best: 'r', marg: true, hint: `${desc}. Te queda poco dinero: ya estás casi dentro.`, why: `Tienes ${desc} y el stack es corto frente al bote (SPR ${CTX.spr.toFixed(1)}). Una pareja media suele jugarse hasta el final: apostar, o pasar y pagar, valen.`, tip: 'Con stack corto decide pronto si vas all-in. No regales el bote por miedo.' };
   if (c.tier === 2) return { lesson: 'post_bet', best: 'c', marg: true, hint: `${desc}. Mano mediana.`, why: `Tienes ${desc}. Lo normal es pasar y ver la siguiente carta; apostar poco también vale.`, tip: 'Con pareja media intenta llegar al final barato: pasa o apuesta poco, sin inflar el bote.' };
   return { lesson: 'post_bet', best: 'c', marg: true, hint: `${desc}. Mano débil.`, why: `Tienes ${desc}. Lo normal es pasar; un farol de vez en cuando vale si el rival suele tirar.`, tip: 'Farolea solo con una razón: que el tablero te favorezca y que el rival pueda tirar. Contra quien paga mucho, no farolees.' };
+}
+
+/* ---- coach: cuánto vale cada opción (en BB) ----
+   Pagar/tirar: con la equity contra el rango real del rival. Antes del flop y cuando nadie apostó, una estimación
+   según lo lejos que está tu mano del rango correcto y cuánto hay en juego. */
+function coachEV(r, st, s, x) {
+  const p = st.P[s], pot = x.pot, tc = x.toCall, ev = { f: 0, c: 0, r: 0 }, best = r.best;
+  if (x.street > 0 && tc > 0 && r.eq != null) {
+    ev.c = (r.eq + (r.impl || 0)) * (pot + tc) - tc;
+    ev.f = 0;
+    ev.r = r.eq >= .8 ? ev.c + .3 * (pot + tc) : r.eq >= .6 ? ev.c - .05 * pot : Math.min(ev.c, 0) - .35 * (pot + tc);
+    if (best === 'r') ev.r = Math.max(ev.r, ev.c + .05 * pot);
+  } else if (x.street > 0) {
+    const cl = classify(p.hole, st.vis), strong = cl.tier >= 4, val = cl.tier === 3;
+    if (best === 'r') { ev.r = strong ? .3 * pot : val ? .12 * pot : .05 * pot; ev.c = 0; }
+    else { ev.c = 0; ev.r = r.marg ? -.03 * pot : -.18 * pot; }
+  } else {
+    // antes del flop: la distancia (en % de manos) al umbral correcto, por lo que cuesta la decisión
+    const stake = Math.max(1, tc > 0 ? Math.min(tc + 1.5, 12) : 2.5), pct = p.pct, thr = r.thr != null ? r.thr : null;
+    const far = thr != null ? Math.min(1, Math.abs(pct - thr) / Math.max(4, thr)) : (r.marg ? .1 : .5);
+    const k = Math.min(stake * (.08 + .7 * far), Math.max(1.5, tc * .85));
+    ['f', 'c', 'r'].forEach(o => { ev[o] = o === best ? 0 : -(r.marg ? Math.min(.3, k * .3) : k); });
+    if (pct <= 3 && best === 'r') { ev.c = -Math.max(.4, k * .4); ev.f = -Math.max(3, stake * 2); }
+    if (tc <= 0) ev.f = ev.c;
+  }
+  if (tc <= 0) ev.f = ev.c;
+  r.ev = ev;
+}
+const GRADES = [
+  { k: 'top', t: 'Excelente', max: .05 }, { k: 'ok', t: 'Buena', max: .5 }, { k: 'inac', t: 'Imprecisión', max: 1.5 },
+  { k: 'err', t: 'Error', max: 4 }, { k: 'blun', t: 'Error grave', max: 1e9 }];
+function gradeOf(c, act) {
+  if (act === c.best) return { g: GRADES[0], loss: 0 };
+  const ev = c && c.ev; if (!ev) return { g: c.marg ? GRADES[1] : GRADES[3], loss: null };
+  const ref = ev[c.best] == null ? Math.max(ev.f, ev.c, ev.r) : ev[c.best], mine = ev[act] == null ? ref : ev[act];
+  const loss = Math.max(0, Math.round((ref - mine) * 10) / 10);
+  let g = GRADES.find(G => loss <= G.max);
+  if (g.k === 'top') g = GRADES[1];
+  if (c.marg && (g.k === 'inac' || g.k === 'err') && loss < 2) g = GRADES[1];
+  return { g, loss };
 }
 
 /* ---- comprobación del tamaño elegido ---- */
@@ -3934,7 +4070,7 @@ function genSpot(kinds, R) {
     why: `Tu mano: ${handDesc(hole, board)}. Contra el ${rng}% mejor de sus manos tienes ≈${(eq * 100).toFixed(0)}% de equity y necesitas ${(need * 100).toFixed(0)}% (pagar ${B} para ganar ${(P0 + 2 * B).toFixed(1)} → ${B}/${(P0 + 2 * B).toFixed(1)}). ` + (ok === 'c' ? 'Es un pago rentable.' : 'No alcanza: fold.') };
 }
 
-if (typeof module !== 'undefined') module.exports = { humanTable, effTable, learnTable, sizeCheck, handGen, BOT_INFO, SEAT_NAMES, coachFor, evalCards, handPct, classify, playHand, newAcc, accAdd, summarize, makeTable, heroProfile, PRESETS, genSpot, mulberry32, shuffled, handDesc, equity, cardStr, holeName, POSN, REC };
+if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeOf, GRADES, humanTable, effTable, learnTable, sizeCheck, handGen, BOT_INFO, SEAT_NAMES, coachFor, evalCards, handPct, classify, playHand, newAcc, accAdd, summarize, makeTable, heroProfile, PRESETS, genSpot, mulberry32, shuffled, handDesc, equity, cardStr, holeName, POSN, REC };
 
 </script>
 <script>
@@ -6613,14 +6749,16 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   const LBL = (b, ev) => b === 'f' ? 'Fold' : b === 'c' ? (ev.toCall > 0 ? 'Pagar' : 'Pasar') : (ev.street > 0 && ev.cur === 0 ? 'Apostar' : 'Subir');
   function respond(a, ev, timedOut) {
     if (!lastAsk || lastAsk !== ev) return; clearTimer(); lastAsk = null;
-    const c = ev.coach, act = a.t === 'f' && ev.toCall <= 0 ? 'c' : a.t, good = c.marg || act === c.best;
+    const c = ev.coach, act = a.t === 'f' && ev.toCall <= 0 ? 'c' : a.t, G = gradeOf(c, act), gk = G.g.k, good = gk === 'top' || gk === 'ok', kk = good ? 'ok' : gk === 'inac' ? 'mid' : 'bad';
     T.dec++; T.st[ev.street].n++; if (good) { T.ok++; T.st[ev.street].ok++; }
     tSnd(good ? 'good' : 'bad');
     const mine = a.t === 'r' && a.to >= ev.maxTo - 0.01 ? 'All-in' : LBL(act, ev);
     if (!good) { T.errs.unshift(`${STN[ev.street]}: ${mine} (mejor: ${LBL(c.best, ev)})`); T.errs = T.errs.slice(0, 8); }
     const sz = a.t === 'r' && !c.pf ? sizeCheck(ev, a.to) : null;
-    if (H) H.decs.push({ fi: H.fr ? H.fr.length : -1, k: c.marg ? 'mid' : good ? 'ok' : 'bad', head: (timedOut ? 'Se acabó el tiempo. ' : '') + (c.marg ? `Dudosa: ${mine} también vale` : good ? `Bien hecho: ${mine}` : `Lo mejor era ${LBL(c.best, ev)} (hiciste ${mine})`), tip: c.tip, stk: c.stk, szo: sz ? { ok: sz.ok, msg: sz.msg } : null, st: STN[ev.street], les: c.lesson, mine: mine + (a.t === 'r' ? ' ' + bb(a.to) : ''), best: LBL(c.best, ev), good, marg: !!c.marg, sz: sz ? sz.msg : '', pot: bb(ev.pot), toCall: bb(ev.toCall), why: c.why });
-    handDecs.push({ stk: c.stk, k: c.marg ? 'mid' : good ? 'ok' : 'bad', good, st: STN[ev.street], tip: c.tip, prob: c.prob, why: c.why, sz,
+    const sn0 = ev.snap || lastSn, me0 = sn0 && sn0.players && sn0.players[0];
+    const rep = me0 && me0.hole ? { hole: me0.hole.slice(), board: (sn0.board || []).slice(), pot: ev.pot, toCall: ev.toCall, cur: ev.cur, street: ev.street, canR: ev.maxTo > ev.cur + .01, c } : null;
+    if (H) H.decs.push({ g: gk, loss: G.loss, to: !!timedOut, fi: H.fr ? H.fr.length : -1, k: kk, head: (timedOut ? 'Se acabó el tiempo. ' : '') + (c.marg ? `Dudosa: ${mine} también vale` : good ? `Bien hecho: ${mine}` : `Lo mejor era ${LBL(c.best, ev)} (hiciste ${mine})`), tip: c.tip, stk: c.stk, szo: sz ? { ok: sz.ok, msg: sz.msg } : null, st: STN[ev.street], les: c.lesson, mine: mine + (a.t === 'r' ? ' ' + bb(a.to) : ''), best: LBL(c.best, ev), good, marg: !!c.marg, sz: sz ? sz.msg : '', pot: bb(ev.pot), toCall: bb(ev.toCall), why: c.why });
+    handDecs.push({ g: gk, loss: G.loss, to: !!timedOut, mine, best: LBL(c.best, ev), marg: !!c.marg, rep, stk: c.stk, k: kk, good, st: STN[ev.street], tip: c.tip, prob: c.prob, why: c.why, sz,
       head: (timedOut ? 'Se acabó el tiempo. ' : '') + (c.marg ? `Dudosa: ${mine} también vale` : good ? `Bien hecho: ${mine}` : `Lo mejor era ${LBL(c.best, ev)} (hiciste ${mine})`) });
     PROG.dec({ cash: !tour, stake: curStake, good, marg: !!c.marg, street: ev.street, act, allin: a.t === 'r' && a.to >= ev.maxTo - 0.01, sizeOk: !!(sz && sz.ok) });
     renderFbs(); tsave(); renderT();
@@ -6629,21 +6767,73 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     step(a);
     if (SLOT.length > 1) schedAF(450);
   }
-  function decHTML(d) {
-    return `<div class="fb ${d.k}"><div class="fbh"><span class="badge">${d.st}</span><strong>${sui(d.head)}</strong></div><p><b>Por qué</b> ${sui(d.why)}</p>${d.stk ? `<p class="stk2"><b>Tus fichas</b> ${d.stk}</p>` : ''}<p class="tip2"><b>Consejo</b> ${sui(d.tip)}</p>${d.prob ? `<p class="prob2"><b>Probabilidades</b> ${d.prob}</p>` : ''}` +
-      (d.sz ? `<p class="szl ${d.sz.ok ? 'good' : 'badz'}"><b>Tamaño:</b> ${d.sz.msg}</p>` : '') + '</div>';
+  const GI = { top: '★', ok: '✓', inac: '?!', err: '?', blun: '??' }, GT = { top: 'Excelente', ok: 'Buena', inac: 'Imprecisión', err: 'Error', blun: 'Error grave' };
+  const GS = { top: 100, ok: 88, inac: 62, err: 30, blun: 8 };
+  const gKey = d => d.g || (d.k === 'bad' ? 'err' : d.k === 'mid' ? 'ok' : 'top');
+  const gChip = g => `<span class="gchip g-${g}"><i>${GI[g]}</i>${GT[g]}</span>`;
+  // lo que dice Don Ernesto, en primera persona
+  function coachLine(d) {
+    const g = gKey(d), m = String(d.mine || '').replace(/ [\d.]+$/, ''), b = d.best || '', t = d.to ? 'Se te acabó el tiempo. ' : '';
+    if (!m) return t + (d.head || '');
+    if (g === 'top') return t + (d.marg ? `${m} es lo que yo haría, aunque es una decisión ajustada.` : `${m} es la mejor jugada. Así se juega.`);
+    if (g === 'ok') return t + (b && b !== m ? `${m} está bien. ${b} era un poco mejor.` : `${m} es una buena jugada.`);
+    if (g === 'inac') return t + `${m} no es lo ideal: pierdes un poco. Yo habría elegido ${b}.`;
+    if (g === 'err') return t + `Aquí no. Lo correcto era ${b}, no ${m}.`;
+    return t + `Cuidado: ${m} aquí cuesta caro. Lo correcto era ${b}.`;
   }
+  function decHTML(d, i, now) {
+    const g = gKey(d), old = i != null && !now, lbl = g === 'top' ? 'Ver por qué' : 'Ver mejor jugada';
+    const loss = d.loss > .05 ? `<span class="cbl">−${d.loss} BB</span>` : '';
+    const sz = d.sz ? `<p class="szl ${d.sz.ok ? 'good' : 'badz'}"><b>Tamaño:</b> ${d.sz.msg}</p>` : '';
+    const x = `<div class="cbx">${g !== 'top' && d.best ? `<p><b>Mejor jugada:</b> ${d.best}</p>` : ''}<p><b>Por qué:</b> ${sui(d.why)}</p>${d.stk ? `<p><b>Tus fichas:</b> ${d.stk}</p>` : ''}${d.prob ? `<p class="cbp"><b>Probabilidades:</b> ${d.prob}</p>` : ''}</div>`;
+    return `<div class="fb cb ${d.k}${now ? ' now' : ''}${old ? ' old' : ''}"><div class="cbh">${gChip(g)}${loss}<span class="cbst">${d.st}${old && d.mine ? ' · ' + sui(d.mine) : ''}</span></div>` +
+      `<div class="cbbody">${now ? '<span class="cbn">Don Ernesto</span>' : ''}<p class="cbs">${sui(coachLine(d))}</p>${d.tip ? `<p class="cbt">${sui(d.tip)}</p>` : ''}${sz}${x}` +
+      `<div class="cbb"><button type="button" data-cb="x" data-l="${lbl}">${lbl}</button>${d.rep && i != null ? `<button type="button" data-cb="r" data-i="${i}">Repetir</button>` : ''}</div></div></div>`;
+  }
+  // repetir: la misma situación en una ventana aparte (no toca la mano real, ni la banca ni las estadísticas)
+  function repOpen(d) {
+    const R0 = d && d.rep; if (!R0) return; const evL = { toCall: R0.toCall, street: R0.street, cur: R0.cur };
+    const opts = (R0.toCall > 0 ? ['f', 'c'] : ['c']).concat(R0.canR ? ['r'] : []);
+    const cards = a => a.map(c => sui(cs(c))).join(' ');
+    const draw = o => {
+      let h = `<p class="rep-s"><b>${STN[R0.street]}</b> · Bote ${bb(R0.pot)} BB${R0.toCall > 0 ? ` · Te toca pagar ${bb(R0.toCall)} BB` : ''}</p>` +
+        `<div class="rep-c"><div><small>Tu mano</small><div class="rep-h">${cards(R0.hole)}</div></div>${R0.board.length ? `<div><small>Mesa</small><div class="rep-h">${cards(R0.board)}</div></div>` : ''}</div>`;
+      if (!o) h += `<p class="rep-q">¿Qué haces?</p><div class="cbb rep-o">${opts.map(k => `<button type="button" data-o="${k}">${LBL(k, evL)}</button>`).join('')}</div>`;
+      else {
+        const G = gradeOf(R0.c, o), dd = { g: G.g.k, loss: G.loss, mine: LBL(o, evL), best: LBL(R0.c.best, evL), marg: !!R0.c.marg };
+        h += `<div class="fb cb now rep-r"><div class="cbh">${gChip(dd.g)}${dd.loss > .05 ? `<span class="cbl">−${dd.loss} BB</span>` : ''}</div><div class="cbbody"><p class="cbs">${sui(coachLine(dd))}</p><p class="cbt">${sui(R0.c.why || '')}</p></div></div>` +
+          `<div class="cbb"><button type="button" data-o="">Probar otra vez</button></div>`;
+      }
+      $('rep-b').innerHTML = h;
+    };
+    $('rep-b').onclick = e => { const b = e.target.closest('button[data-o]'); if (b) { draw(b.dataset.o || null); SFX.play('chip'); } };
+    draw(null); $('repmodal').hidden = false; clearTimer();
+  }
+  $('rep-x').onclick = () => { $('repmodal').hidden = true; resumeTimer(); };
+  $('repmodal').addEventListener('click', e => { if (e.target === $('repmodal')) { $('repmodal').hidden = true; resumeTimer(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('repmodal').hidden) { $('repmodal').hidden = true; resumeTimer(); } });
+  $('fbs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-cb]'), card = e.target.closest('.cb');
+    if (b) {
+      e.stopImmediatePropagation();
+      if (b.dataset.cb === 'x') { const o = card.classList.toggle('xo'); b.textContent = o ? 'Ocultar' : b.dataset.l; }
+      else if (b.dataset.cb === 'r') repOpen(handDecs[+b.dataset.i]);
+      return;
+    }
+    if (card && card.classList.contains('old')) { e.stopImmediatePropagation(); card.classList.toggle('open'); }
+  });
   let recap = '';
   function renderFbs() {
     const list = handDecs.slice().reverse(); const allv = fullOn && ended && handDecs.length > 0; const shown = fullOn ? (allv ? handDecs.slice() : list.slice(0, 2)) : list;
     $('fbs').classList.toggle('all', allv); $('fbs').scrollTop = 0;
-    $('fbs').innerHTML = recap + shown.map(decHTML).join('');
+    const lastD = handDecs[handDecs.length - 1];
+    $('fbs').innerHTML = recap + shown.map(d => decHTML(d, handDecs.indexOf(d), d === lastD)).join('');
     coachReact();
   }
   function coachReact() {
     const c = $('coach'); if (!c) return;
     const has = $('fbs').children.length > 0, last = handDecs[handDecs.length - 1];
-    c.dataset.mood = !last ? 'idle' : last.k === 'ok' ? 'happy' : last.k === 'bad' ? 'worry' : 'think';
+    c.dataset.mood = !last ? 'idle' : ended && recap ? (handDecs.every(d => d.good) ? 'happy' : 'think') : last.k === 'ok' ? 'happy' : last.k === 'bad' ? 'worry' : 'think';
     const w = $('fbwrap'); w.classList.remove('pop'); if (has) { void w.offsetWidth; w.classList.add('pop'); }
   }
   function recapHTML(r) {
@@ -6651,8 +6841,11 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     let body = '';
     if (!n) body = '<p>Todos foldearon hasta ti: ganas las ciegas sin tomar decisiones.</p>';
     else {
-      body = `<p><b>Decisiones bien:</b> ${good} de ${n}.</p>`;
-      body += bad ? `<p><b>Para mejorar:</b> ${bad.tip}</p>` : '<p><b>Muy bien:</b> todas tus decisiones fueron buenas. Repite este tipo de jugadas una y otra vez.</p>';
+      const acc = Math.round(handDecs.reduce((a, d) => a + GS[gKey(d)], 0) / n), lost = Math.round(handDecs.reduce((a, d) => a + (d.loss || 0), 0) * 10) / 10;
+      const worst = handDecs.filter(d => !d.good).sort((a, b) => (b.loss || 0) - (a.loss || 0))[0] || bad;
+      body = `<div class="rcp"><span class="acc"><b>${acc}%</b> precisión</span><span class="rcd">${handDecs.map(d => `<span class="gdot g-${gKey(d)}" title="${d.st}: ${GT[gKey(d)]}"><i>${GI[gKey(d)]}</i><small>${d.st}</small></span>`).join('')}</span></div>`;
+      if (lost > .05) body += `<p><b>Te costaron:</b> ${lost} BB tus decisiones en esta mano.</p>`;
+      body += worst ? `<p><b>Para mejorar:</b> ${sui(worst.tip)}</p>` : '<p><b>Muy bien:</b> todas tus decisiones fueron buenas. Repite este tipo de jugadas una y otra vez.</p>';
       let v = '';
       if (net < -0.05 && !bad) v = 'Perdiste la mano pero decidiste bien: eso es varianza. A largo plazo estas jugadas ganan dinero.';
       else if (net > 0.05 && bad) v = 'Ganaste la mano pero hubo errores. No te fíes del resultado: fíjate en las decisiones.';
@@ -7132,7 +7325,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   try { if (window.innerWidth < 860) { const d = document.querySelector('details.cfgwrap'); if (d) d.open = false; } } catch (e) { }
 </script>
 <script>(function(){try{var f=document.querySelector('.tfloor'),g=document.querySelector('.tgrid');if(!f||!g||!window.ResizeObserver)return;var last=0;new ResizeObserver(function(){var h=Math.round(f.getBoundingClientRect().height);if(h&&Math.abs(h-last)>1){last=h;g.style.setProperty('--tfh',h+'px');}}).observe(f);}catch(e){}})();</script>
-<script>(function(){var f=document.getElementById('fbs');if(!f)return;var tm=0;f.addEventListener('click',function(e){var b=e.target.closest('.fb');if(b){clearTimeout(tm);f.classList.toggle('min');}});
+<script>(function(){var f=document.getElementById('fbs');if(!f)return;var tm=0;f.addEventListener('click',function(e){var b=e.target.closest('.fb');if(b&&!e.target.closest('button')){clearTimeout(tm);f.classList.toggle('min');}});
 if(window.MutationObserver)new MutationObserver(function(){if(innerWidth>=760||!f.querySelector('.fb')||f.classList.contains('all'))return;f.classList.remove('min');clearTimeout(tm);tm=setTimeout(function(){f.classList.add('min');},5000);}).observe(f,{childList:true});})();</script>
 <script>(function(){document.addEventListener('keydown',function(e){var bar=document.getElementById('rpbar');if(!bar||bar.hidden)return;var tg=e.target&&e.target.tagName;if(tg==='INPUT'&&e.target.type!=='range'||tg==='SELECT'||tg==='TEXTAREA')return;var id=null;
 if(e.key==='ArrowRight')id='rp-next';else if(e.key==='ArrowLeft')id='rp-back';else if(e.key===' '||e.code==='Space')id='rp-play';else if(e.key==='Home')id='rp-first';else if(e.key==='End')id='rp-last';else if(e.key==='Escape')id='rp-x';
