@@ -2569,8 +2569,8 @@ html body #felt[data-chips="5"] .tw{--cc:#0c0c10;--ins:12%;box-shadow:0 0 .7cqw 
       <h3>Tus datos</h3>
       <p class="small" id="p-acct" style="margin:0 0 8px;color:#e8c977">Tu progreso se guarda en este dispositivo. Para pasarlo a otro, toca «Guardar copia» aquí abajo y, en el otro, «Restaurar» con ese archivo.</p><p class="muted small" id="p-info" style="margin:0 0 14px"></p>
       <div class="expb">
-        <button class="btn go" id="p-save" type="button">Guardar copia</button>
-        <button class="btn" id="p-load" type="button">Restaurar</button>
+        <button class="btn go" id="p-save" type="button">Exportar progreso</button>
+        <button class="btn" id="p-load" type="button">Importar progreso</button>
         <input type="file" id="p-file" accept=".json,application/json" hidden>
       </div>
       <p class="small muted" id="p-msg" style="margin:10px 0 0"></p>
@@ -6556,7 +6556,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     (T.errs || []).slice(0, 2).forEach(e => w.push('Último error: ' + String(typeof e === 'string' ? e : (e.t || e.msg || '')).replace(/</g, '&lt;')));
     $('p-weak').innerHTML = w.map(x => `<li>${x}</li>`).join('') || '<li class="muted">Juega y practica un poco más para ver tus puntos flojos.</li>';
     $('p-calc').innerHTML = CALCK.map(k => { const c = C.cat[k], p = c.n ? Math.round(c.ok / c.n * 100) : null; return `<div class="pci${p != null && c.n >= 5 && p < 70 ? ' low' : ''}"><span>${CALC[k].name}</span><b>${p == null ? '·' : p + '%'}</b></div>`; }).join('') + `<p class="muted small pcn">${C.n} preguntas · mejor racha ${C.best}</p>`;
-    $('p-info').textContent = `${SY && SY.ok && !SY.dead ? 'Guardado en tu cuenta' : 'Guardado en este navegador'}: ${LOG.length} manos en el registro, ${HIST.length} con repetición (las repeticiones se quedan en este equipo), estrategia ${stratName === 'custom' ? 'personalizada' : 'recomendada'}.${SY && SY.ok && !SY.dead ? '' : ' Guarda una copia para no perderlo.'}`;
+    $('p-info').textContent = `${SY && SY.ok && !SY.dead ? 'Guardado en tu cuenta' : 'Guardado en este navegador'}: ${LOG.length} manos en el registro, ${HIST.length} con repetición (las repeticiones se quedan en este equipo), estrategia ${stratName === 'custom' ? 'personalizada' : 'recomendada'}.${SY && SY.ok && !SY.dead ? '' : ' Exporta tu progreso para no perderlo.'}`;
   }
   const pmsg = t => $('p-msg').textContent = t;
   $('p-save').onclick = async () => {
