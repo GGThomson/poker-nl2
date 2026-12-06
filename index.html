@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="nl2-ver" content="ba4517a7a1">
+<meta name="nl2-ver" content="70b21486ff">
 <title>Mesa de práctica NL2</title>
 
 <style>
@@ -3230,8 +3230,8 @@ function openArr(pfr) { return [1.5, 1.1, 0, .7, .85, 1.15].map(m => Math.min(60
 /* perfiles calibrados con miles de manos simuladas para que sus números se parezcan a los de jugadores reales de micro límites.
    open = % de manos con las que abre por posición [BTN, SB, BB, UTG, HJ, CO] */
 const BOTS = {
-  fish: () => mkBot({ open: [18, 14, 0, 7, 8, 11], limp: 36, callPct: 78, threeBet: 3, foldTo3b: .6, cbet: .45, probe: .22, barrel: .25, river: .14, valueBet: .6, tpBet: .5, semi: .25, wkBet: .25, callTier: 2, bigTier: 3, callAir: .18, raiseP: .25 }),
-  station: () => mkBot({ open: [12, 10, 0, 4, 5, 7], limp: 34, callPct: 72, threeBet: 1.5, foldTo3b: .5, cbet: .35, probe: .14, barrel: .2, river: .1, valueBet: .55, tpBet: .45, semi: .15, callTier: 2, bigTier: 2, callAir: .24, raiseP: .15, bluffRaise: .01 }),
+  fish: () => mkBot({ open: [18, 14, 0, 7, 8, 11], limp: 36, callPct: 78, threeBet: 3, foldTo3b: .6, cbet: .45, probe: .22, barrel: .25, river: .14, valueBet: .6, tpBet: .5, semi: .25, wkBet: .25, callTier: 2, bigTier: 3, callAir: .11, raiseP: .25 }),
+  station: () => mkBot({ open: [12, 10, 0, 4, 5, 7], limp: 34, callPct: 72, threeBet: 1.5, foldTo3b: .5, cbet: .35, probe: .14, barrel: .2, river: .1, valueBet: .55, tpBet: .45, semi: .15, callTier: 2, bigTier: 3, callAir: .15, raiseP: .15, bluffRaise: .01 }),
   tag: () => mkBot({ open: [45, 40, 0, 15, 19, 27], callPct: 20, threeBet: 7, foldTo3b: .55, cbet: .65, probe: .2, barrel: .4, river: .15, valueBet: .85, tpBet: .7, semi: .5, wkBet: .2, callTier: 3, bigTier: 4, callAir: .1, raiseP: .4 }),
   lag: () => mkBot({ open: [65, 55, 0, 22, 28, 40], callPct: 28, threeBet: 9, foldTo3b: .4, cbet: .8, probe: .3, barrel: .55, river: .28, valueBet: .85, tpBet: .75, semi: .6, wkBet: .3, callTier: 2, bigTier: 4, callAir: .2, raiseP: .45 }),
   nit: () => mkBot({ open: [28, 22, 0, 9, 11, 16], callPct: 9, threeBet: 4, foldTo3b: .7, cbet: .5, probe: .1, barrel: .25, river: .05, valueBet: .9, tpBet: .65, semi: .35, callTier: 3, bigTier: 4, callAir: .05, raiseP: .4 }),
@@ -3283,14 +3283,14 @@ const nlFix = s => typeof s !== 'string' ? s : s.replace(/NL2/g, STAKES[STK].n)
   .replace(/En NL\d+ un 4-bet casi siempre es premium\./, () => STK >= 2 ? `En ${STAKES[STK].n} un 4-bet sigue siendo muy fuerte, aunque los regulares también lo usan de farol.` : `En ${STAKES[STK].n} un 4-bet casi siempre es premium.`)
   .replace(/En NL\d+ pagan con mucho y suele salir rentable\./, () => STK >= 2 ? `En ${STAKES[STK].n} hay menos pagadores: apuesta por valor, pero ya no todos pagan con cualquier cosa.` : `En ${STAKES[STK].n} pagan con mucho y suele salir rentable.`);
 
-const BOT_INFO = { // vpip/pfr medidos en NL2 con 120.000 manos simuladas
+const BOT_INFO = { // vpip/pfr medidos en NL2 (dificultad Real) con 30.000 manos simuladas
   fish: { name: 'Fish', vpip: 46, pfr: 8, tip: 'Entra en casi la mitad de las manos, hace limp y paga subidas con manos flojas. Sácale valor; no lo farolees.' },
-  station: { name: 'Pagador', vpip: 41, pfr: 5, tip: 'Paga apuestas hasta el final con cualquier pareja o proyecto. Apuesta fuerte tus manos buenas y nunca lo farolees.' },
+  station: { name: 'Pagador', vpip: 41, pfr: 6, tip: 'Paga apuestas hasta el final con cualquier pareja o proyecto. Apuesta fuerte tus manos buenas y nunca lo farolees.' },
   tag: { name: 'Sólido', vpip: 21, pfr: 18, tip: 'Juega pocas manos y casi siempre subiendo. Si apuesta fuerte en turn y river, suele tener mano.' },
-  lag: { name: 'Agresivo', vpip: 28, pfr: 26, tip: 'Abre muchas manos y hace 3-bet a menudo. Paga con más manos medias y deja que se equivoque apostando.' },
-  reg: { name: 'Regular', vpip: 23, pfr: 20, tip: 'Juega como un profesional de micro límites: sólido, con 3-bets y c-bets frecuentes. Si sube fuerte, respétalo.' },
-  shark: { name: 'Tiburón', vpip: 23, pfr: 21, tip: 'Regular que decide casi siempre con cálculo de equity y se adapta a ti. Evita los botes grandes sin una buena mano.' },
-  nit: { name: 'Nit', vpip: 13, pfr: 11, tip: 'Muy cerrado. Si apuesta o sube, casi siempre tiene mano fuerte. Róbale las ciegas.' },
+  lag: { name: 'Agresivo', vpip: 29, pfr: 26, tip: 'Abre muchas manos y hace 3-bet a menudo. Paga con más manos medias y deja que se equivoque apostando.' },
+  reg: { name: 'Regular', vpip: 22, pfr: 20, tip: 'Juega como un profesional de micro límites: sólido, con 3-bets y c-bets frecuentes. Si sube fuerte, respétalo.' },
+  shark: { name: 'Tiburón', vpip: 22, pfr: 20, tip: 'Regular que decide casi siempre con cálculo de equity y se adapta a ti. Evita los botes grandes sin una buena mano.' },
+  nit: { name: 'Nit', vpip: 12, pfr: 9, tip: 'Muy cerrado. Si apuesta o sube, casi siempre tiene mano fuerte. Róbale las ciegas.' },
 };
 
 /* ---- bots con memoria y personalidad (solo modo mesa; el simulador sigue siendo determinista) ---- */
@@ -3449,10 +3449,11 @@ function smartPost(st, s, x, R) {
   if (toCall > 0) {
     const q = st.lastAgg >= 0 && st.lastAgg !== s ? st.lastAgg : opps[0].s, fr = toCall / Math.max(1, pot - toCall);
     let rng = rangeOf(st, q, F) * (fr <= .4 ? .8 : fr <= .7 ? .62 : fr <= 1.05 ? .52 : .42) * (raises >= 2 ? .5 : 1) * (street === 3 ? .9 : 1);
-    const ob = q === 0 ? heroObs(F) : null;
-    if (ob && ob.bets + ob.calls >= 8) { const agg = ob.bets / (ob.bets + ob.calls); rng *= 1 + Math.max(0, agg - .42) * 2.4; }
-    rng = Math.max(4, rng);
-    const eq = equity(p.hole, st.vis, rng, 320, R), need = toCall / (pot + toCall), allin = toCall >= rem - .01;
+    const ob = q === 0 ? heroObs(F) : null; let oAgg = null;
+    if (ob && ob.bets + ob.calls >= 8) { oAgg = ob.bets / (ob.bets + ob.calls); rng *= 1 + Math.max(0, oAgg - .42) * 2.4; }
+    rng = Math.max(6, rangeOf(st, q, F) * (raises >= 2 ? .6 : 1) * (oAgg != null ? 1 + Math.max(0, oAgg - .42) * 2.4 : 1));
+    const qk = q === 0 ? null : st.P[q].prof && st.P[q].prof.kind;
+    const eq = equityVs(p.hole, st.vis, Math.min(90, rng), 260, R, betRange(street, fr, qk, (st.aggN || {})[q] > 1, oAgg)), need = toCall / (pot + toCall), allin = toCall >= rem - .01;
     const implied = allin ? 0 : street === 1 ? (outs >= 8 ? .06 : outs >= 4 ? .025 : 0) : street === 2 ? (outs >= 8 ? .03 : 0) : 0;
     if (!allin && raises < 2) {
       if (eq >= .74 && R() < .55 + F.raiseP * .5) return { t: 'r', to: Math.min(p.sb + rem, r05(cur * (2.6 + R() * .8))) };
@@ -3460,7 +3461,7 @@ function smartPost(st, s, x, R) {
     }
     if (eq + implied >= need) return { t: 'c' };
     // no ser explotable: contra apuestas grandes a veces se paga con la mejor parte de lo que se tiraría
-    if (eq + implied >= need * .86 && R() < .3) return { t: 'c' };
+    if (street < 3 && fr > .8 && eq + implied >= need * .86 && R() < .25) return { t: 'c' };
     return { t: 'f' };
   }
   // nadie apostó: ¿apostar por valor, farolear o pasar?
@@ -3479,7 +3480,8 @@ function smartPost(st, s, x, R) {
     if (R() < bf) return betTo();
   }
   if (eq < .45 && nOpp >= 2 && R() < bluffRatio * (init ? .9 : .45) * (outs >= 8 ? 1.6 : 1)) return betTo();
-  if (init && street === 1 && nOpp === 1 && R() < .35) { let to = Math.max(1, r05(.33 * pot)); return { t: 'r', to }; }
+  if (init && street === 1 && nOpp === 1 && R() < .6) { let to = Math.max(1, r05((wet ? .5 : .33) * pot)); return { t: 'r', to }; }
+  if (init && street === 2 && nOpp === 1 && (outs >= 8 || eq >= .45) && R() < .45) return betTo();
   return { t: 'c' };
 }
 function smartPre(st, s, x, R) {
@@ -3531,7 +3533,10 @@ function postDecide(st, s, x, R) {
     return { t: 'c' };
   }
   const ratio = toCall / Math.max(1, pot - toCall), allin = toCall >= rem - 0.01, big = allin || ratio > 0.8 || raises >= 2;
-  const need = big ? F.bigTier : F.callTier, price = toCall / (pot + toCall);
+  const loose = F.kind === 'fish' || F.kind === 'station';
+  let need = big ? F.bigTier : F.callTier, price = toCall / (pot + toCall);
+  if (!loose && street === 1 && ratio <= .5 && raises < 2) need = Math.max(2, need - 1);   // contra c-bets pequeñas un regular sigue con parejas
+  if (street === 3 && big && !(F.kind === 'station')) need = Math.min(5, need + (loose ? 0 : 1)); // apuestas grandes en el river: solo manos hechas fuertes
   const dEq = outs ? (street === 1 ? Math.min(.55, outs * .037) : Math.min(.42, outs * .02)) : 0;
   if (t >= need) {
     if (!allin && raises < 2) { const rp = t >= 5 ? F.raiseP : (t === 4 ? F.raiseP * .5 : 0); if (R() < rp) return { t: 'r', to: Math.min(p.sb + rem, r05(cur * 2.7)) }; }
@@ -3594,7 +3599,7 @@ function* handGen(cfg, hi, hero, table, seed, inter) {
         emit({ t: 'act', s, kind: toCall > 0 ? 'call' : 'check', amt, allin: p.allin, street });
         continue;
       }
-      const amt = a.to - p.sb, wasBet = cur === 0; put(p, amt); lastSize = Math.max(a.to - cur, 1); cur = a.to; raises++; st.lastAgg = s;
+      const amt = a.to - p.sb, wasBet = cur === 0; put(p, amt); if (street > 0) { st.aggN = st.aggN || {}; st.aggN[s] = (st.aggN[s] || 0) + 1; } lastSize = Math.max(a.to - cur, 1); cur = a.to; raises++; st.lastAgg = s;
       emit({ t: 'act', s, kind: street > 0 && wasBet ? 'bet' : 'raise', to: a.to, allin: p.allin, street });
       if (street === 0) { if (raises === 1) { st.opener = s; st.openTo = a.to; st.cold = 0; } }
       const idx = order.indexOf(s); queue = [];
@@ -3830,6 +3835,37 @@ function summarize(a) {
 }
 
 /* ---- equity Monte Carlo y entrenador ---- */
+/* rango de quien apuesta: de sus manos de preflop se quedan las que tienen algo (pareja o mejor desde 'mt'),
+   los proyectos (si quedan cartas) y una parte 'bl' de las que no tienen nada (sus faroles). */
+const BLUFF_K = { fish: .45, station: .3, tag: .75, lag: 1.1, nit: .3, reg: .85, shark: 1 };
+function betRange(street, fr, kind, prevAgg, obsAgg) {
+  const k = kind ? (BLUFF_K[kind] || .8) : (obsAgg == null ? .8 : Math.max(.3, Math.min(1.4, obsAgg / .42)));
+  const big = fr > .8;
+  let mt = street === 3 ? (big ? 3 : 2) : big ? 3 : 2, bl = (street === 1 ? .32 : street === 2 ? .22 : .16) * k * (big ? .7 : 1);
+  if (prevAgg) bl *= .8;
+  return { mt, bl: Math.min(.6, bl), dr: street < 3 };
+}
+function equityVs(hole, board, oppMax, iters, R, B) {
+  if (!B || board.length < 3) return equity(hole, board, oppMax, iters, R);
+  const used = new Set(hole.concat(board)), rest = []; for (let c = 0; c < 52; c++) if (!used.has(c)) rest.push(c);
+  let w = 0, tie = 0, done = 0;
+  for (let it = 0; it < iters; it++) {
+    let a, b, ok = false;
+    for (let tries = 0; tries < 300 && !ok; tries++) {
+      a = rest[Math.floor(R() * rest.length)]; b = rest[Math.floor(R() * rest.length)];
+      if (a === b || handPct(a, b) > oppMax) continue;
+      const c = classify([a, b], board);
+      ok = c.tier >= B.mt || (B.dr && c.outs >= 8) || (c.tier >= 2 && R() < .35) || R() < B.bl;
+    }
+    if (!ok) continue;
+    const bd = board.slice();
+    while (bd.length < 5) { const c = rest[Math.floor(R() * rest.length)]; if (c !== a && c !== b && bd.indexOf(c) < 0) bd.push(c); }
+    const hs = evalCards(hole.concat(bd)), vs = evalCards([a, b].concat(bd));
+    if (hs > vs) w++; else if (hs === vs) tie++;
+    done++;
+  }
+  return done ? (w + tie / 2) / done : 0.5;
+}
 function equity(hole, board, oppMax, iters, R) {
   const used = new Set(hole.concat(board)), rest = []; for (let c = 0; c < 52; c++) if (!used.has(c)) rest.push(c);
   let w = 0, tie = 0, done = 0;
