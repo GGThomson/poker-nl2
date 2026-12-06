@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#111111">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0e0e0f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="nl2-ver" content="3fd27a5943">
+<meta name="nl2-ver" content="9f4445662a">
 <title>Mesa de práctica NL2</title>
 
 <style>
@@ -2834,6 +2834,20 @@ html body .coach.talk .cc-must{animation:ccTalk .24s ease-in-out infinite!import
 html body .coach.talk .cc-mo{translate:0 .6px}
 @keyframes ccTalk{0%,100%{translate:0 0}50%{translate:0 .8px}}
 html body #voice-row{display:flex;align-items:center;gap:8px}html body #voice-row[hidden]{display:none}
+/* ===== Ronda 19: vuelta al negro y rojo del boceto D, una sola letra (Public Sans) ===== */
+:root{--body:"Public Sans","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;--cond:"Public Sans","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;--serif:"Public Sans","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
+--z0:#0e0e0f;--z1:#151517;--z2:#1c1c1f;--z3:#26262a;--zl:#232327;--zl2:#303036;--tx:#ececea;--tx2:#9d9da4;--tx3:#6f6f76;
+--rd:#d7192d;--rdh:#e8283c;--rdl:#e8283c;--ch:#ececea;--red:#d7192d;--red2:#8f0f1d;--hatk:#0e0e0f}
+html body{background:#0e0e0f!important}
+html body #scr{background:#0e0e0f}
+html body #scr header.nav{background:rgba(14,14,15,.94)!important;border-bottom-color:#232327!important}
+html body #scr h2,html body #scr .lx-title h2,html body #scr .rinfo h2,html body #scr #p-name{font-family:var(--body)!important;font-weight:800!important;font-size:22px!important;letter-spacing:-.015em!important;line-height:1.15!important}
+html body #scr #lobby .lx-bank b{font-weight:800!important;font-size:34px!important;letter-spacing:-.02em!important}
+html body #scr .bankchip b,html body #scr #bank,html body #scr .rring b,html body #toasts .toast.lvl b{font-weight:800!important;letter-spacing:-.01em!important}
+html body #scr :is(#view-learn,#view-rew,#view-prof,#view-sim) .card-p>h3:first-child,html body #scr :is(#view-rew,#view-prof) .rsec>h3:first-child,html body #scr #lobby .lx-hd{color:var(--tx2)!important;opacity:1!important}
+html body #scr .tag{color:var(--rdh)!important}
+html body .cbn{color:var(--rdh)!important}
+#splash .sp-name{font:800 26px/1 "Public Sans","Segoe UI",Arial,sans-serif!important;letter-spacing:-.01em!important;color:#ececea!important}
 </style>
 </head>
 <body>
@@ -3894,7 +3908,7 @@ function coachEV(r, st, s, x) {
   if (x.street > 0 && tc > 0 && r.eq != null) {
     ev.c = (r.eq + (r.impl || 0)) * (pot + tc) - tc;
     ev.f = 0;
-    ev.r = r.eq >= .8 ? ev.c + .3 * (pot + tc) : r.eq >= .6 ? ev.c - .05 * pot : Math.min(ev.c, 0) - .35 * (pot + tc);
+    ev.r = r.eq >= .8 ? ev.c + .08 * (pot + tc) : r.eq >= .6 ? ev.c - .05 * pot : Math.min(ev.c, 0) - .35 * (pot + tc);
     if (best === 'r') ev.r = Math.max(ev.r, ev.c + .05 * pot);
   } else if (x.street > 0) {
     const cl = classify(p.hole, st.vis), strong = cl.tier >= 4, val = cl.tier === 3;
@@ -4995,6 +5009,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
     $('fbs').classList.toggle('all', rpAll); $('fbs').scrollTop = 0;
     $('fbs').innerHTML = rpAll ? h.decs.map(rpd).join('') : d ? rpd(d) : '';
     rpSound(f, d);
+    if (d && !rpAll) { try { coachSay(`${coachLine(d)} ${d.why || ''} ${d.tip || ''}`); } catch (e) { } }
   }
   function rpSound(f, d) {
     try {
@@ -6800,6 +6815,34 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
   }
   // voz de Don Ernesto: la voz en español del sistema, más grave y pausada
   const VOZ = (() => {
+    const CP = window.Capacitor, NT = CP && CP.isNativePlatform && CP.isNativePlatform() && CP.Plugins && CP.Plugins.TextToSpeech;
+    if (NT) {
+      const SUITN = { '♠': ' de picas', '♥': ' de corazones', '♦': ' de diamantes', '♣': ' de tréboles' };
+      const cleanN = t => String(t || '').replace(/<[^>]+>/g, '').replace(/([2-9TJQKA]|10)([♠♥♦♣])/g, (m, r, u) => ({ T: '10', J: 'jota', Q: 'reina', K: 'rey', A: 'as' }[r] || r) + SUITN[u]).replace(/≈\s?/g, 'cerca de ').replace(/(\d+(?:[.,]\d+)?)\s?%/g, '$1 por ciento').replace(/\bBB\/100\b/g, 'ciegas grandes cada cien manos').replace(/\bBB\b/g, 'ciegas grandes').replace(/\bvs\.?\b/gi, 'contra').replace(/·/g, ',').replace(/\s+/g, ' ').trim();
+      // voces de Google: en es-US "esd" es de hombre; en es-ES "eed"/"eef"
+      let nv = { i: undefined, name: 'Español', lang: 'es-US', male: false };
+      try {
+        NT.getSupportedVoices().then(r => {
+          const L = (r && r.voices || []).map((x, i) => ({ x, i })).filter(o => /^es/i.test(o.x.lang || ''));
+          if (!L.length) { nv = null; voiceInfo(); return; }
+          const id = o => (o.x.voiceURI || '') + ' ' + (o.x.name || '');
+          const sc = o => (/-(esd|eed|eef)-|male|hombre/i.test(id(o)) ? 8 : 0) + (/es[-_](US|MX|419)/i.test(o.x.lang) ? 3 : 0) + (/local/i.test(id(o)) ? 1 : 0);
+          const b = L.sort((a, c) => sc(c) - sc(a))[0];
+          nv = { i: b.i, name: /-(esd|eed|eef)-|male/i.test(id(b)) ? 'Google (hombre)' : 'Google', lang: b.x.lang, male: /-(esd|eed|eef)-|male/i.test(id(b)) };
+          voiceInfo();
+        }).catch(() => { });
+      } catch (e) { }
+      let busy = 0;
+      return {
+        get voice() { return nv ? { name: nv.name, lang: nv.lang } : null; },
+        say(t, queue) {
+          if (!nv || !t) return; const c = $('coach'), my = ++busy;
+          const go = () => { if (c) c.classList.add('talk'); return NT.speak({ text: cleanN(t), lang: nv.lang, voice: nv.i, rate: .93, pitch: nv.male ? .85 : .6, volume: Math.max(.1, Math.min(1, (prefs.vol || 60) / 100 + .2)), category: 'ambient', queueStrategy: queue ? 1 : 0 }).then(() => { if (c && my === busy) c.classList.remove('talk'); }, () => { if (c) c.classList.remove('talk'); }); };
+          try { go(); } catch (e) { }
+        },
+        stop() { try { NT.stop(); } catch (e) { } const c = $('coach'); if (c) c.classList.remove('talk'); }
+      };
+    }
     const ss = window.speechSynthesis; if (!ss || !window.SpeechSynthesisUtterance) return null;
     let v = null;
     const MALE = /pablo|ra[uú]l|jorge|diego|carlos|enrique|juan|andr[eé]s|[aá]lvaro|gonzalo|tom[aá]s|jos[eé]|alonso|mateo|federico|lorenzo|gerardo|emilio|male|hombre/i;
@@ -6811,7 +6854,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
     const ready = () => { v = pick(); setTimeout(() => { try { voiceInfo(); } catch (e) { } }, 0); };
     ready(); if (ss.addEventListener) ss.addEventListener('voiceschanged', ready); else ss.onvoiceschanged = ready;
     const SUITW = { '♠': ' de picas', '♥': ' de corazones', '♦': ' de diamantes', '♣': ' de tréboles' };
-    const clean = t => String(t || '').replace(/<[^>]+>/g, '').replace(/([2-9TJQKA]|10)([♠♥♦♣])/g, (m, r, u) => ({ T: '10', J: 'jota', Q: 'reina', K: 'rey', A: 'as' }[r] || r) + SUITW[u]).replace(/\bBB\b/g, 'ciegas grandes').replace(/\bAll-in\b/gi, 'all in').replace(/\s+/g, ' ').trim();
+    const clean = t => String(t || '').replace(/<[^>]+>/g, '').replace(/([2-9TJQKA]|10)([♠♥♦♣])/g, (m, r, u) => ({ T: '10', J: 'jota', Q: 'reina', K: 'rey', A: 'as' }[r] || r) + SUITW[u]).replace(/≈\s?/g, 'cerca de ').replace(/(\d+(?:[.,]\d+)?)\s?%/g, '$1 por ciento').replace(/\bBB\/100\b/g, 'ciegas grandes cada cien manos').replace(/\bBB\b/g, 'ciegas grandes').replace(/\bvs\.?\b/gi, 'contra').replace(/·/g, ',').replace(/\bAll-in\b/gi, 'all in').replace(/\s+/g, ' ').trim();
     return {
       get voice() { return v; },
       say(t, queue) {
