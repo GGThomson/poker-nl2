@@ -2244,6 +2244,57 @@ html body .lrn .ms-pot{background:#00000059;color:#fff!important;font-weight:700
 html body .lrn .ms-m small{color:#d6eadf!important;font-size:11px;white-space:nowrap}
 html body .lrn ul.lbots{list-style:none;padding:0}html body .lrn ul.lbots li{padding:8px 0;border-top:1px solid #26262a}html body .lrn ul.lbots li span{color:#a2a2a8;font-size:13px}html body .lrn ul.lbots li p{margin:2px 0 0;font-size:14px}
 @media (max-width:420px){html body .lrn .ms{border-width:7px}html body .lrn .ms .lc{min-width:20px!important;height:27px!important;font-size:11px!important}html body .lrn .ms .lc.bk{min-width:16px!important;height:23px!important}html body .lrn .ms-c{height:29px}html body .lrn .ms-s.me .lc{min-width:26px!important;height:35px!important;font-size:13px!important}html body .lrn .ms-p{font-size:11px;padding:1px 5px}}
+/* ===== Celular: orden, aire y botones que resaltan ===== */
+html body #actbar .btn.go{background:var(--red)!important;color:#fff!important;border:0!important;box-shadow:0 4px 0 var(--red2)!important}
+html body #actbar .result{gap:10px!important}
+html body #actbar .result .acts{flex:1 1 100%;display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+html body #actbar #nexth{grid-column:1/-1;min-height:54px;font:800 20px var(--cond)!important;letter-spacing:.01em}
+html body #actbar #nexth:only-child{grid-column:1/-1}
+html body .pt-off{display:none!important}
+html body .pnav a[aria-current="true"]{background:#fff!important;color:#111!important}
+html body .pnav a{background:#1d1d21!important;color:#f4f4f2!important;font-weight:700!important;padding:9px 14px!important;border:0!important}
+html body .pnav{border:0!important;gap:8px!important;padding:4px 0 14px!important}
+html body details.simadv{margin:14px 0 0;border-top:1px solid #26262a;padding-top:4px}
+html body details.simadv>summary{cursor:pointer;list-style:none;padding:12px 0;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+html body details.simadv>summary::-webkit-details-marker{display:none}html body details.simadv>summary::before{content:none!important;display:none!important}html body details.simadv>summary::marker{content:""}
+html body details.simadv>summary::after{content:"＋";font-size:18px;color:#a2a2a8}html body details.simadv[open]>summary::after{content:"−"}
+html body #view-sim .acts{margin-top:14px}html body #run{min-height:50px;font-size:17px!important;flex:1}
+html body .avid{display:grid;gap:6px;margin:0 0 16px;padding:0 0 16px;border-bottom:1px solid #26262a}
+html body .avid label,html body .avgl{font-weight:700;font-size:14px}html body .avgl{margin-top:8px}
+html body #av-name{font:600 17px var(--body);padding:10px 12px;border-radius:10px;border:2px solid #3d3d44;background:#0e0e0f;color:#fff;width:100%;box-sizing:border-box}
+html body #av-name:focus{border-color:#fff;outline:0}
+html body #av-nmsg{color:#a2a2a8;font-size:12px}html body #av-nmsg.good{color:#3ccf85}html body #av-nmsg.bad{color:#ff5a66}
+html body .avg{display:flex;gap:8px;flex-wrap:wrap}html body .avg .pbtn[aria-pressed="true"]{background:#fff!important;color:#111!important;border-color:#fff!important}
+html body .rring .rg{stroke:#2c2c31!important;fill:none!important}
+html body #av-x{width:auto!important;flex:none!important;min-height:40px;padding:0 22px!important}
+html body #avmodal .mh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+@media (max-width:640px){
+html body .fbwrap{min-height:0!important}
+html body .wrap{padding:0 14px!important}
+html body .tbar #hud .hco{display:none!important}
+html body :is(.card-p,.lobby,.cfgwrap,details.theory,.revbox){padding:18px 16px!important}
+html body section>.card-p+.card-p,html body .pgrid,html body .grid{row-gap:16px!important}
+html body .pgrid>.card-p,html body section>.card-p,html body .grid>div>.card-p{margin-bottom:16px!important}
+html body .card-p p,html body .lobby p{line-height:1.55}
+html body .card-p h3{margin-top:22px!important;margin-bottom:10px!important}
+html body .card-p>h3:first-child,html body .card-p>h2:first-child{margin-top:0!important}
+html body .pfhead{gap:14px!important;margin:6px 0 16px!important;align-items:center!important}
+html body #p-line{font-size:13px;line-height:1.45;margin:4px 0 8px!important}
+html body .pkpi{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;margin-bottom:6px!important}
+html body .pkpi>div{padding:8px 10px!important;min-width:0}html body .pkpi .big{font-size:21px!important;line-height:1.05!important;overflow-wrap:anywhere}html body .pkpi .l{font-size:11px!important;white-space:nowrap}
+html body .pnav{position:sticky;top:0;z-index:5;background:#0e0e0f;margin:0 -14px 4px!important;padding:10px 14px!important}
+html body .rhead{flex-wrap:nowrap!important;gap:16px!important;align-items:center!important}
+html body .rring{width:84px!important;height:84px!important;flex:0 0 84px!important}html body .rring b{font-size:34px!important}html body .rring small{font-size:9px!important}
+html body .rinfo{min-width:0;flex:1}html body .rinfo h2{font-size:28px!important;margin:0!important}html body .rinfo p{margin:2px 0 8px!important;font-size:13px}
+html body .rstat{display:flex;flex-wrap:wrap;gap:4px 12px!important;font-size:13px;margin-top:10px}
+html body .rsub{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -14px 14px!important;padding:0 14px 4px}
+html body .rsub .pbtn{flex:none}html body .rsub .pbtn[aria-pressed="true"]{background:#fff!important;color:#111!important;outline:0!important;filter:none!important}
+html body .lrn-u{margin-top:26px}html body .lrn-l button{min-height:50px}
+html body .les-b p,html body .les-b li{line-height:1.6}html body .les-b p{margin:0 0 14px}
+html body .les-o{gap:10px!important}html body .les-o button{min-height:52px}
+html body .les-nav{margin-top:18px}html body .les-nav .btn{min-height:50px}
+html body .lrn .lrn-x{display:flex;flex-wrap:wrap;gap:8px}
+}
 </style>
 </head>
 <body>
@@ -2472,7 +2523,9 @@ html body .lrn ul.lbots{list-style:none;padding:0}html body .lrn ul.lbots li{pad
 
 <div class="modal" id="avmodal" role="dialog" aria-modal="true" aria-labelledby="av-t" hidden>
   <div class="modal-box">
-    <div class="mh"><h3 id="av-t">Mi personaje</h3><button class="pbtn" id="av-x" type="button">Listo</button></div>
+    <div class="mh"><h3 id="av-t">Mi personaje</h3><button class="btn go" id="av-x" type="button">Listo</button></div>
+    <div class="avid"><label for="av-name">Nombre en la mesa</label><input id="av-name" maxlength="14" autocomplete="off" spellcheck="false" enterkeyhint="done"><small id="av-nmsg">De 3 a 14 letras o números.</small>
+    <span class="avgl">Género</span><div class="avg" role="group" aria-label="Género"><button type="button" class="pbtn" data-g="h">Hombre</button><button type="button" class="pbtn" data-g="m">Mujer</button><button type="button" class="pbtn" data-g="x">Prefiero no decir</button></div></div>
     <div class="avedit"><div class="avprev" id="av-prev"></div><div id="av-rows" class="avrows"></div></div>
     <p style="margin:12px 0 0"><button class="pbtn" id="av-rnd" type="button">Aleatorio</button></p>
   </div>
@@ -2493,7 +2546,7 @@ html body .lrn ul.lbots{list-style:none;padding:0}html body .lrn ul.lbots li{pad
         <p class="small muted" id="pace-t" style="margin:8px 0 0"></p>
       </div>
       <div class="cfgg"><h4>Mesa</h4>
-        <div class="c2"><label class="chip" style="display:flex;margin:0"><input type="checkbox" id="tb-autodeal" checked> Repartir sola la siguiente mano</label></div>
+        <div class="c2"><label class="chip" style="display:flex;margin:0"><input type="checkbox" id="tb-autodeal"> Repartir sola la siguiente mano</label></div>
         <div class="c2"><label class="chip" style="display:flex;margin:0"><input type="checkbox" id="tb-autoj" checked> Saltar solo a la mesa que me toca</label></div>
         <p class="small muted" style="margin:0">Tiempo por decisión: 15 s en cash, 20 s en torneos. Si se acaba, haces fold (o check si es gratis).</p>
       </div>
@@ -2787,7 +2840,11 @@ function learnTable(t, res, stacks0) {
   }
   return out;
 }
-const SEAT_NAMES = ['GGThomson', 'Marco77', 'KasiaP', 'rubyX', 'PotMan', 'NikolaiG'];
+let HNAME = 'GGThomson', HGEN = 'h';
+try { HNAME = localStorage.getItem('nl2_name') || HNAME; HGEN = localStorage.getItem('nl2_gen') || HGEN; } catch (e) { }
+const GTF = { Novato: 'Novata', Jugador: 'Jugadora', Experto: 'Experta', 'Pistolero de Plata': 'Pistolera de Plata', 'Pistolero de Oro': 'Pistolera de Oro' };
+const gT = t => HGEN === 'm' && GTF[t] ? GTF[t] : t;
+const SEAT_NAMES = [HNAME, 'Marco77', 'KasiaP', 'rubyX', 'PotMan', 'NikolaiG'];
 function heroProfile(S) {
   return mkBot({
     open: [S.btn, S.sb, 0, S.utg, S.utg, S.co], limp: 0, callPct: S.callPct, threeBet: S.threeBet, foldTo3b: S.foldTo3b / 100,
@@ -3542,7 +3599,6 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     const l = LV.l, first = LRN.done.indexOf(l.id) < 0; if (first) { LRN.done.push(l.id); lrnSave(); }
     const nx = LALL.find(x => LRN.done.indexOf(x.id) < 0); LV = null;
     try { PROG.note('Lección completada', first ? (nx ? 'Siguiente: ' + nx.t : 'Terminaste el tutorial. ¡A la mesa!') : 'Repaso hecho.'); } catch (e) { }
-    if (nx && first) { LV = { l: nx, i: 0, qi: 0, ans: null }; }
     renderLearn();
   }
   function bindLearn(b) {
@@ -3856,7 +3912,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   const PK = 'nl2_table_prefs';
   let prefs = { sfx: 'plus', snd: true, vol: 60, time: 20, pace: 'tiempo', auto: false, learn: true };
   try { const j = JSON.parse(localStorage.getItem(PK)); if (j) prefs = Object.assign(prefs, j); } catch (e) { }
-  prefs.sfx = 'plus'; if (!PACE[prefs.pace]) prefs.pace = 'real'; prefs.auto = false; prefs.time = 15; if (prefs.autodeal === undefined) prefs.autodeal = true;
+  prefs.sfx = 'plus'; if (!PACE[prefs.pace]) prefs.pace = 'real'; prefs.auto = false; prefs.time = 15; if (!prefs.ad2) { prefs.autodeal = false; prefs.ad2 = 1; }
   const psave = () => { try { localStorage.setItem(PK, JSON.stringify(prefs)); } catch (e) { } };
 
   /* sonidos sintetizados (sin archivos): se activan con el primer clic o tecla */
@@ -4602,7 +4658,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     return `Entrada ${usd(E)} (incluye ${Math.round(D.fee * 100)}% de comisión). ${D.N} jugadores: premio total ${usd(pool)}. Pagan ${D.pay.length}: ${D.pay.slice(0, 3).map((q, i) => (i + 1) + '.º ' + usd(q * pool)).join(' · ')}${D.pay.length > 3 ? '…' : ''}`;
   }
   function seatBot(s, chips) {
-    const ex = new Set(tour.opp.filter(Boolean).map(o => o.id)), exN = new Set(tour.opp.filter(Boolean).map(o => o.name)); exN.add('GGThomson');
+    const ex = new Set(tour.opp.filter(Boolean).map(o => o.id)), exN = new Set(tour.opp.filter(Boolean).map(o => o.name)); exN.add(HNAME);
     const o = newSeat(tour.stk, ex, exN); tour.opp[s] = o; tour.table[s] = makeBot(o, tour.stk); tour.chips[s] = chips; tour.alive[s] = true; SEAT_NAMES[s] = o.name; if (opp === tour.opp) syncNames();
   }
   function tourAfter(r) {
@@ -5006,7 +5062,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   const HKEY = 'nl2_hero_av';
   let heroAv = { skin: 1, face: 0, hair: 2, hc: 1, beard: 0, eyes: 0, brow: 0, nose: 0, mouth: 1, glasses: 0, hat: 0, clothes: 0, sc: 1, extra: 0, bg: 0 };
   try { const j = JSON.parse(localStorage.getItem(HKEY)); if (j) heroAv = Object.assign(heroAv, j); } catch (e) { }
-  const HERO_OPP = { id: -1, name: 'GGThomson', get av() { return heroAv; }, country: 'Perú', traits: [] };
+  const HERO_OPP = { id: -1, get name() { return HNAME; }, get av() { return heroAv; }, country: 'Perú', traits: [] };
   let AVK = 0;
   function avSvg(a, fg) {
     const sk = AVC.skin[a.skin % 8], skd = mixc(sk, -.18), skl = mixc(sk, .12), hc = AVC.hair ? '' : '', H = AVC.hc[a.hc % 12], Hd = mixc(H, -.3), Hl = mixc(H, .25), sc = AVC.sc[a.sc % 12], scd = mixc(sc, -.25), bg = AVC.bg[a.bg % 8];
@@ -5101,7 +5157,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   }
 
   const UNL = { hair: [0, 0, 0, 2, 4, 6, 9, 12, 15, 18, 22, 27, 33, 40], hc: [0, 0, 0, 0, 3, 6, 10, 14, 20, 26, 32, 38], beard: [0, 0, 0, 3, 5, 8, 13, 19], eyes: [0, 0, 0, 4, 9, 16], brow: [0, 0, 0, 6], mouth: [0, 0, 0, 7, 14], glasses: [0, 2, 5, 11, 17, 24], hat: [0, 3, 6, 10, 15, 20, 28, 36], clothes: [0, 0, 4, 7, 12, 19, 30], sc: [0, 0, 0, 0, 5, 9, 13, 17, 23, 29, 35, 41], extra: [0, 5, 8, 12, 16, 21, 27, 45], bg: [0, 0, 5, 10, 15, 22, 31, 42] };
-  const unl = (k, i) => ((UNL[k] || [])[i] || 0);
+  const unl = (k, i) => (k === 'hair' && HGEN === 'm' && (i === 5 || i === 8 || i === 9)) ? 0 : ((UNL[k] || [])[i] || 0);
   const NMS = { hair: 'peinado', hc: 'color de pelo', beard: 'barba', eyes: 'ojos', brow: 'cejas', mouth: 'boca', glasses: 'lentes', hat: 'sombrero', clothes: 'ropa', sc: 'color de ropa', extra: 'extra', bg: 'fondo' };
   let lvSeen = +(localStorage.getItem('nl2_lvseen') || 0);
   function lvCheck() {
@@ -5118,7 +5174,20 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     $('av-rows').innerHTML = AVN.map(q => { const lk = (UNL[q[1]] || []).filter(v => v > L), nx = lk.length ? Math.min.apply(null, lk) : 0; return `<div class="avr"><span>${q[0]}${nx ? ` <small>· Nv ${nx} desbloquea más</small>` : ''}</span><button type="button" data-k="${q[1]}" data-d="-1" aria-label="${q[0]} anterior">◀</button><b>${(heroAv[q[1]] % q[2]) + 1}/${q[2]}</b><button type="button" data-k="${q[1]}" data-d="1" aria-label="${q[0]} siguiente">▶</button></div>`; }).join('');
     $('av-rows').querySelectorAll('button').forEach(b => b.onclick = () => { const q = AVN.find(z => z[1] === b.dataset.k), d = +b.dataset.d; let v = heroAv[q[1]]; for (let k = 0; k < q[2]; k++) { v = (v + d + q[2]) % q[2]; if (unl(q[1], v) <= L) break; } heroAv[q[1]] = v; avSave(); avRows(); });
   }
-  function avOpen() { avRows(); $('avmodal').hidden = false; $('av-x').focus(); }
+  function avIdSync() { const n = $('av-name'); if (n && document.activeElement !== n) n.value = HNAME; document.querySelectorAll('.avg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === HGEN ? 'true' : 'false')); const pn = $('p-name'); if (pn) pn.textContent = HNAME; }
+  function avName() {
+    const n = $('av-name'), m = $('av-nmsg'), v = n.value.replace(/[^\p{L}\p{N}_.\- ]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14);
+    if (v.length < 3) { m.textContent = 'Usa entre 3 y 14 letras o números.'; m.className = 'bad'; return; }
+    HNAME = v; try { localStorage.setItem('nl2_name', v); } catch (e) { }
+    if (!DEMO) SEAT_NAMES[0] = v; m.textContent = 'Guardado.'; m.className = 'good'; avIdSync(); avSave();
+  }
+  $('av-name').onchange = avName; $('av-name').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); avName(); $('av-name').blur(); } };
+  document.querySelectorAll('.avg button').forEach(b => b.onclick = () => {
+    HGEN = b.dataset.g; try { localStorage.setItem('nl2_gen', HGEN); } catch (e) { }
+    if (HGEN === 'm') { heroAv.beard = 0; if ([5, 8, 9].indexOf(heroAv.hair) < 0) heroAv.hair = 5; }
+    avIdSync(); avSave(); avRows();
+  });
+  function avOpen() { avRows(); avIdSync(); $('av-nmsg').textContent = 'De 3 a 14 letras o números.'; $('av-nmsg').className = ''; $('avmodal').hidden = false; $('av-x').focus(); }
   const DS = 5, withDS = fn => { const c = curStake; curStake = DS; try { return fn(); } finally { curStake = c; } };
   let DEMO = false, demoHero = null, demoTm = 0, demoBtn = 0, SPEC = false, revealNow = false, showMap = {}, heroShown = [], winInfo = null; const popAt = {}, talkAt = {};
   const popOn = s => popAt[s] && Date.now() - popAt[s].t < popAt[s].d, talkOn = s => talkAt[s] && Date.now() < talkAt[s];
@@ -5196,7 +5265,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   function syncNames() { if (opp) for (let s = 1; s < 6; s++) if (opp[s]) SEAT_NAMES[s] = opp[s].name; }
   function newSeat(stk, ex, exN) { const o = pickOpp(stk, ex, exN); ex.add(o.id); exN.add(o.name); SEEN[o.id] = SEEN[o.id] || 0; return Object.assign({}, o, { age: 0, life: 45 + Math.floor(Math.random() * 120), met: SEEN[o.id], st: { h: 0, vp: 0, pf: 0, ag: 0, ca: 0, net: 0, log: [] }, _v: 0, _p: 0 }); }
   function buildTable() {
-    opp = [null]; tableObj = [null]; const ex = new Set(), exN = new Set(['GGThomson']);
+    opp = [null]; tableObj = [null]; const ex = new Set(), exN = new Set([HNAME]);
     for (let s = 1; s < 6; s++) { opp[s] = newSeat(curStake, ex, exN); tableObj[s] = makeBot(opp[s], curStake); }
     syncNames(); seenSave();
   }
@@ -5213,7 +5282,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   }
   function ensureTable() { if (!tableObj || !opp || diffDirty) { diffDirty = false; buildTable(); } else rotateOpps(); return effTable(tableObj); }
   function poolTable(stk) {
-    const ex = new Set(), exN = new Set(['GGThomson']), o = [null], tb = [null];
+    const ex = new Set(), exN = new Set([HNAME]), o = [null], tb = [null];
     for (let s = 1; s < 6; s++) { o[s] = newSeat(stk, ex, exN); tb[s] = makeBot(o[s], stk); SEAT_NAMES[s] = o[s].name; }
     seenSave(); return { opp: o, table: tb };
   }
@@ -5489,7 +5558,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   function stopDemo() {
     if (!DEMO) return; DEMO = false; window.__demo = false; clearTimeout(demoTm); playTok++; queue.length = 0; gen = null; ended = true; lastAsk = null; labels = {}; playing = false;
     if (thinkRaf) { cancelAnimationFrame(thinkRaf); thinkRaf = 0; } if (thinkSeat >= 0) { seatEl[thinkSeat].classList.remove('think', 'low'); thinkSeat = -1; }
-    SEAT_NAMES[0] = 'GGThomson'; try { setStake(curStake); } catch (e) { } SPEC = false; revealNow = false; showMap = {}; heroShown = []; stacks = [100, 100, 100, 100, 100, 100]; stacks0 = null; const sl = $('saylayer'); if (sl) sl.innerHTML = ''; $('demobadge').classList.remove('on'); opp = null; tableObj = null; lastSn = null;
+    SEAT_NAMES[0] = HNAME; try { setStake(curStake); } catch (e) { } SPEC = false; revealNow = false; showMap = {}; heroShown = []; stacks = [100, 100, 100, 100, 100, 100]; stacks0 = null; const sl = $('saylayer'); if (sl) sl.innerHTML = ''; $('demobadge').classList.remove('on'); opp = null; tableObj = null; lastSn = null;
     for (let s = 0; s < 6; s++) { try { seatEl[s].style.display = 'none'; betEl[s].hidden = true; } catch (e) { } }
   }
   $('specbtn').onclick = () => { SPEC = !SPEC; const b = $('specbtn'); b.classList.toggle('on', SPEC); b.setAttribute('aria-pressed', SPEC); b.textContent = SPEC ? 'Ocultar cartas' : 'Ver cartas'; if (lastSn) render(lastSn, {}); };
@@ -5500,7 +5569,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   }
   function startDemo() {
     if (DEMO || !demoOK()) return; DEMO = true; window.__demo = true; $('demobadge').classList.add('on'); clearTimer(); clearAuto();
-    SPEC = false; $('specbtn').classList.remove('on'); $('specbtn').textContent = 'Ver cartas'; revealNow = false; showMap = {}; demoHero = withDS(() => newSeat(DS, new Set(), new Set(['GGThomson']))); SEAT_NAMES[0] = demoHero.name; opp = null; tableObj = null; withDS(buildTable); SEAT_NAMES[0] = demoHero.name;
+    SPEC = false; $('specbtn').classList.remove('on'); $('specbtn').textContent = 'Ver cartas'; revealNow = false; showMap = {}; demoHero = withDS(() => newSeat(DS, new Set(), new Set([HNAME]))); SEAT_NAMES[0] = demoHero.name; opp = null; tableObj = null; withDS(buildTable); SEAT_NAMES[0] = demoHero.name;
     clearTimeout(demoTm); demoTm = setTimeout(demoNext, 600);
   }
   function demoNext() {
@@ -5922,7 +5991,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     /* ---- niveles ---- */
     const need = L => Math.round(1500 + 800 * Math.pow(L - 1, 1.85));
     const RANKS = [[1, 'Novato'], [5, 'Aprendiz'], [10, 'Jugador'], [15, 'Regular'], [20, 'Grinder'], [25, 'Semi-pro'], [30, 'Profesional'], [35, 'Experto'], [40, 'Élite'], [50, 'Leyenda']];
-    const rankOf = L => { let r = RANKS[0][1]; RANKS.forEach(x => { if (L >= x[0]) r = x[1]; }); return r; };
+    const rankOf = L => { let r = RANKS[0][1]; RANKS.forEach(x => { if (L >= x[0]) r = x[1]; }); return gT(r); };
     function lvlInfo() { let L = 1, x = P.xp; while (x >= need(L)) { x -= need(L); L++; } return { L, cur: x, need: need(L), pct: x / need(L) * 100 }; }
     const rng = seed => { let a = 0; for (let i = 0; i < seed.length; i++) a = (a * 31 + seed.charCodeAt(i)) >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
 
@@ -5992,7 +6061,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
       r.setProperty('--f1', f[4][0]); r.setProperty('--f2', f[4][1]); r.setProperty('--f3', f[4][2]); r.setProperty('--hat', h[4]); r.setProperty('--cbf', bk[4]); r.setProperty('--frm', fr[4]);
     }
     const titles = () => { const t = []; RANKS.forEach(x => { if (lvlInfo().L >= x[0]) t.push(x[1]); }); Object.keys(PTITLES).forEach(k => { if (P.season.claimed.indexOf(+k) >= 0 || P.owned['title:' + PTITLES[k]]) t.push(PTITLES[k]); }); LAD.forEach((l, i) => { if (i > 0 && P.ladder.i >= i) t.push('Jugador de ' + l[0]); }); Object.keys(P.owned).forEach(k => { if (k.indexOf('title:') === 0 && t.indexOf(k.slice(6)) < 0) t.push(k.slice(6)); }); return t; };
-    const curTitle = () => P.eq.title && titles().indexOf(P.eq.title) >= 0 ? P.eq.title : rankOf(lvlInfo().L);
+    const curTitle = () => P.eq.title && titles().indexOf(P.eq.title) >= 0 ? gT(P.eq.title) : rankOf(lvlInfo().L);
 
     /* ---- avisos ---- */
     let tq = [];
@@ -6021,7 +6090,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     function addXP(n, mult) {
       n = Math.max(1, Math.round(n * (mult === false ? 1 : dayMult()))); const before = lvlInfo().L;
       P.xp += n; P.season.xp += n; const after = lvlInfo().L; P.lvl = after;
-      if (after > before) { for (let L = before + 1; L <= after; L++) { const c = 15 + 4 * L; P.coins += c; const rk = RANKS.find(x => x[0] === L); toast('lvl', 'Nivel ' + L + (rk ? ' · ' + rk[1] : ''), '+' + c + ' pepitas'); } try { SFX.play('win'); } catch (e) { } }
+      if (after > before) { for (let L = before + 1; L <= after; L++) { const c = 15 + 4 * L; P.coins += c; const rk = RANKS.find(x => x[0] === L); toast('lvl', 'Nivel ' + L + (rk ? ' · ' + gT(rk[1]) : ''), '+' + c + ' pepitas'); } try { SFX.play('win'); } catch (e) { } }
       return n;
     }
     const coin = n => { P.coins += n; };
@@ -6212,7 +6281,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     else if (!q) h += `<div class="lbme">Tus manos en ${STAKES[i].n}: <b>${s.h.toLocaleString('es')}</b> / ${req.toLocaleString('es')}<div class="lbbar"><i style="width:${Math.min(100, s.h / req * 100)}%"></i></div><span class="small muted">Sin clasificar. Cuando llegues, tu puesto depende de tus BB/100: el corte del Top 100 es ahora ${f1(th)}.</span></div>`;
     else if (rank <= 100) { top.splice(rank - 1, 0, { k: rank, me: 1 }); top.pop(); h += `<div class="lbme ok">Estás en el puesto <b>#${rank}</b> de ${STAKES[i].n} con ${f1(me)} BB/100.</div>`; }
     else h += `<div class="lbme">Puesto <b>#${rank}</b> de 1.000 · tienes ${f1(me)} BB/100 · para entrar al Top 100 necesitas ${f1(th)}.</div>`;
-    h += '<div class="lbt"><div class="lbr lbh"><b>Puesto</b><span class="n">Jugador</span><em title="Ganancia media por cada 100 manos, en ciegas grandes">BB/100</em><small>Manos</small></div>' + top.map(x => x.me ? `<div class="lbr me"><b>${x.k}</b><span class="n">${'Tú'}</span><em>${f1(me)}</em><small>${s.h.toLocaleString('es')}</small></div>` : `<div class="lbr"><b>${x.k}</b><span class="n"><i class="la">${avSvg(x.r.o.av)}</i>${x.r.o.name}<i class="lf">${flagSvg(x.r.o.country)}</i></span><em>${f1(x.r.bb)}</em><small>${x.r.h.toLocaleString('es')}</small></div>`).join('') + '</div>';
+    h += '<div class="lbt"><div class="lbr lbh"><b>Puesto</b><span class="n">Jugador</span><em title="Ganancia media por cada 100 manos, en ciegas grandes">BB/100</em><small>Manos</small></div>' + top.map(x => x.me ? `<div class="lbr me"><b>${x.k}</b><span class="n">${HNAME}</span><em>${f1(me)}</em><small>${s.h.toLocaleString('es')}</small></div>` : `<div class="lbr"><b>${x.k}</b><span class="n"><i class="la">${avSvg(x.r.o.av)}</i>${x.r.o.name}<i class="lf">${flagSvg(x.r.o.country)}</i></span><em>${f1(x.r.bb)}</em><small>${x.r.h.toLocaleString('es')}</small></div>`).join('') + '</div>';
     box.innerHTML = h; box.querySelectorAll('.lbtabs button').forEach(b => b.onclick = () => { lbSel = +b.dataset.k; renderLB(); });
   }
   /* ruta a profesional: cuántas manos hacen falta y cómo es el perfil de un ganador de 6-max */
@@ -6251,8 +6320,17 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     }).join('') + `</div><div class="rg-k"><span><i></i>Rango de un ganador típico (6-max, micro límites)</span><span><u></u>Tú</span></div>${few ? `<p class="ci-n">Con menos de 500 manos de cash (llevas ${n}) estos números todavía no reflejan tu juego.</p>` : ''}`;
     box.innerHTML = h;
   }
-  document.addEventListener('click', e => { const a = e.target.closest('.pnav a'); if (!a) return; e.preventDefault(); const t = document.querySelector(a.getAttribute('href')), sc = SCR(); if (t && sc) sc.scrollTo({ top: sc.scrollTop + t.getBoundingClientRect().top - 12, behavior: 'smooth' }); });
+  const PTAB = { res: ['p-pro-c', 'p-plan-c', 'p-study-c', 'p-weak'], lb: ['p-lb-c'], st: ['p-stats-c', 'p-ctx', 'p-calc'], mon: ['p-money-c'], dat: ['p-sess-c', 'p-acct'] };
+  function pTab(k) {
+    const keep = new Set(PTAB[k].map(id => { const e = $(id); return e && e.closest('.card-p'); }));
+    document.querySelectorAll('#view-prof .pgrid>.card-p').forEach(c => c.classList.toggle('pt-off', !keep.has(c)));
+    document.querySelectorAll('.pnav a').forEach(a => a.setAttribute('aria-current', a.dataset.pt === k ? 'true' : 'false'));
+  }
+  { const nv = document.querySelector('.pnav'); if (nv) { nv.innerHTML = [['res', 'Resumen'], ['lb', 'Clasificación'], ['st', 'Estadísticas'], ['mon', 'Dinero'], ['dat', 'Mis datos']].map(x => `<a href="#" data-pt="${x[0]}">${x[1]}</a>`).join(''); pTab('res'); } }
+  document.addEventListener('click', e => { const a = e.target.closest('.pnav a'); if (!a) return; e.preventDefault(); pTab(a.dataset.pt); });
+  { const sl = $('sliders'), ac = document.querySelector('#view-sim .acts'); if (sl && ac && sl.parentNode === ac.parentNode) { const d = document.createElement('details'); d.className = 'simadv'; d.innerHTML = '<summary>Ajustes detallados</summary>'; const list = []; let n = sl; while (n && n !== ac) { list.push(n); n = n.nextElementSibling; } ac.parentNode.insertBefore(d, ac.nextSibling); list.forEach(x => d.appendChild(x)); } }
   function renderProf() {
+    try { $('p-name').textContent = HNAME; } catch (e) { }
     try { renderStudy(); } catch (e) { }
     try { renderLB(); } catch (e) { }
     try { $('p-av').innerHTML = avSvg(heroAv); $('p-avedit').onclick = avOpen; $('p-av').onclick = avOpen; } catch (e) { }
