@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="nl2-ver" content="9f4445662a">
+<meta name="nl2-ver" content="8c5bed98a7">
 <title>Mesa de práctica NL2</title>
 
 <style>
@@ -2848,6 +2848,14 @@ html body #scr :is(#view-learn,#view-rew,#view-prof,#view-sim) .card-p>h3:first-
 html body #scr .tag{color:var(--rdh)!important}
 html body .cbn{color:var(--rdh)!important}
 #splash .sp-name{font:800 26px/1 "Public Sans","Segoe UI",Arial,sans-serif!important;letter-spacing:-.01em!important;color:#ececea!important}
+/* ===== Ronda 20: aviso de la nota sobre la mesa ===== */
+html body #mode-table .tfloor{position:relative}
+html body .gpop{position:absolute;top:10px;right:10px;z-index:40;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:rgba(14,14,15,.92);border:1px solid var(--gc);color:var(--gc);font:800 13px/1 var(--body);opacity:0;transform:translateY(-6px) scale(.96);transition:opacity .18s ease,transform .18s ease;pointer-events:none;white-space:nowrap}
+html body .gpop.on{opacity:1;transform:none}
+html body .gpop i{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:var(--gc);color:#121214;font:900 11px/1 var(--body)}
+html body .gpop b{color:var(--gc)!important}
+html body .gpop span{color:#ef8a8f;font-weight:700;margin-left:2px}
+@media (max-width:640px){html body .gpop{top:6px;right:6px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -4651,7 +4659,12 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
       win: t => { [523, 659, 784, 1047].forEach((f, i) => tone(f, t + i * .09, .22, 'triangle', .24)); },
       lose: t => tone(220, t, .32, 'sine', .3, 130),
       good: t => { tone(880, t, .1, 'sine', .22); tone(1320, t + .08, .16, 'sine', .18); },
-      bad: t => { tone(230, t, .2, 'sine', .3, 150); }
+      bad: t => { tone(230, t, .2, 'sine', .3, 150); },
+      g_top: t => { tone(784, t, .09, 'sine', .2); tone(1046, t + .07, .09, 'sine', .2); tone(1568, t + .14, .22, 'sine', .18); },
+      g_ok: t => { tone(880, t, .1, 'sine', .18); tone(1175, t + .08, .16, 'sine', .15); },
+      g_inac: t => { tone(660, t, .12, 'triangle', .16); tone(587, t + .11, .2, 'triangle', .14); },
+      g_err: t => { tone(300, t, .24, 'sine', .3, 190); },
+      g_blun: t => { tone(220, t, .16, 'triangle', .32, 170); tone(165, t + .18, .3, 'triangle', .32, 110); }
     };
 
     /* ---- sonidos mejorados: capas, variación al azar, eco de sala y compresor ---- */
@@ -6773,7 +6786,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
     if (!lastAsk || lastAsk !== ev) return; clearTimer(); lastAsk = null;
     const c = ev.coach, act = a.t === 'f' && ev.toCall <= 0 ? 'c' : a.t, G = gradeOf(c, act), gk = G.g.k, good = gk === 'top' || gk === 'ok', kk = good ? 'ok' : gk === 'inac' ? 'mid' : 'bad';
     T.dec++; T.st[ev.street].n++; if (good) { T.ok++; T.st[ev.street].ok++; }
-    tSnd(good ? 'good' : 'bad');
+    tSnd('g_' + gk); try { gradePop(gk, G.loss); } catch (e) { }
     const mine = a.t === 'r' && a.to >= ev.maxTo - 0.01 ? 'All-in' : LBL(act, ev);
     if (!good) { T.errs.unshift(`${STN[ev.street]}: ${mine} (mejor: ${LBL(c.best, ev)})`); T.errs = T.errs.slice(0, 8); }
     const sz = a.t === 'r' && !c.pf ? sizeCheck(ev, a.to) : null;
@@ -6793,6 +6806,14 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
   const GI = { top: '★', ok: '✓', inac: '?!', err: '?', blun: '??' }, GT = { top: 'Excelente', ok: 'Buena', inac: 'Imprecisión', err: 'Error', blun: 'Error grave' };
   const GS = { top: 100, ok: 88, inac: 62, err: 30, blun: 8 };
   const gKey = d => d.g || (d.k === 'bad' ? 'err' : d.k === 'mid' ? 'ok' : 'top');
+  let gpT = 0;
+  function gradePop(g, loss) {
+    const fl = document.querySelector('#mode-table .tfloor'); if (!fl) return;
+    let el = $('gpop'); if (!el) { el = document.createElement('div'); el.id = 'gpop'; el.setAttribute('aria-hidden', 'true'); }
+    if (el.parentNode !== fl) fl.appendChild(el);
+    el.className = 'gpop g-' + g; el.innerHTML = `<i>${GI[g]}</i><b>${GT[g]}</b>${loss > .05 ? `<span>−${loss} BB</span>` : ''}`;
+    void el.offsetWidth; el.classList.add('on'); clearTimeout(gpT); gpT = setTimeout(() => el.classList.remove('on'), 2600);
+  }
   const gChip = g => `<span class="gchip g-${g}"><i>${GI[g]}</i>${GT[g]}</span>`;
   // lo que dice Don Ernesto, en primera persona
   function coachLine(d) {
@@ -6815,7 +6836,8 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
   }
   // voz de Don Ernesto: la voz en español del sistema, más grave y pausada
   const VOZ = (() => {
-    const CP = window.Capacitor, NT = CP && CP.isNativePlatform && CP.isNativePlatform() && CP.Plugins && CP.Plugins.TextToSpeech;
+    const CP = window.Capacitor, NB = CP && CP.isNativePlatform && CP.isNativePlatform() && typeof CP.nativePromise === 'function';
+    const NT = NB ? { speak: o => CP.nativePromise('TextToSpeech', 'speak', o), stop: () => CP.nativePromise('TextToSpeech', 'stop', {}), getSupportedVoices: () => CP.nativePromise('TextToSpeech', 'getSupportedVoices', {}) } : null;
     if (NT) {
       const SUITN = { '♠': ' de picas', '♥': ' de corazones', '♦': ' de diamantes', '♣': ' de tréboles' };
       const cleanN = t => String(t || '').replace(/<[^>]+>/g, '').replace(/([2-9TJQKA]|10)([♠♥♦♣])/g, (m, r, u) => ({ T: '10', J: 'jota', Q: 'reina', K: 'rey', A: 'as' }[r] || r) + SUITN[u]).replace(/≈\s?/g, 'cerca de ').replace(/(\d+(?:[.,]\d+)?)\s?%/g, '$1 por ciento').replace(/\bBB\/100\b/g, 'ciegas grandes cada cien manos').replace(/\bBB\b/g, 'ciegas grandes').replace(/\bvs\.?\b/gi, 'contra').replace(/·/g, ',').replace(/\s+/g, ' ').trim();
@@ -6830,14 +6852,16 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
           const b = L.sort((a, c) => sc(c) - sc(a))[0];
           nv = { i: b.i, name: /-(esd|eed|eef)-|male/i.test(id(b)) ? 'Google (hombre)' : 'Google', lang: b.x.lang, male: /-(esd|eed|eef)-|male/i.test(id(b)) };
           voiceInfo();
-        }).catch(() => { });
+        }).catch(() => { nv = null; voiceInfo(); });
       } catch (e) { }
       let busy = 0;
       return {
         get voice() { return nv ? { name: nv.name, lang: nv.lang } : null; },
         say(t, queue) {
           if (!nv || !t) return; const c = $('coach'), my = ++busy;
-          const go = () => { if (c) c.classList.add('talk'); return NT.speak({ text: cleanN(t), lang: nv.lang, voice: nv.i, rate: .93, pitch: nv.male ? .85 : .6, volume: Math.max(.1, Math.min(1, (prefs.vol || 60) / 100 + .2)), category: 'ambient', queueStrategy: queue ? 1 : 0 }).then(() => { if (c && my === busy) c.classList.remove('talk'); }, () => { if (c) c.classList.remove('talk'); }); };
+          const o = { text: cleanN(t), lang: nv.lang, rate: .93, pitch: nv.male ? .85 : .6, volume: Math.max(.1, Math.min(1, (prefs.vol || 60) / 100 + .2)), category: 'ambient', queueStrategy: queue ? 1 : 0 }; if (nv.i != null) o.voice = nv.i;
+          const go = () => { if (c) c.classList.add('talk'); return NT.speak(o).then(() => { if (c && my === busy) c.classList.remove('talk'); }, () => { if (c) c.classList.remove('talk'); }); };
+          const go0 = () => { return NT.speak({ text: cleanN(t), lang: nv.lang, voice: nv.i, rate: .93, pitch: nv.male ? .85 : .6, volume: Math.max(.1, Math.min(1, (prefs.vol || 60) / 100 + .2)), category: 'ambient', queueStrategy: queue ? 1 : 0 }).then(() => { if (c && my === busy) c.classList.remove('talk'); }, () => { if (c) c.classList.remove('talk'); }); };
           try { go(); } catch (e) { }
         },
         stop() { try { NT.stop(); } catch (e) { } const c = $('coach'); if (c) c.classList.remove('talk'); }
