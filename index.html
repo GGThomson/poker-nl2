@@ -2463,6 +2463,49 @@ html body #felt.felt::after{border:1.5px dashed color-mix(in srgb,var(--trim,#6b
 html body #felt.felt::before{border:1.5px solid rgba(255,255,255,.13)!important}
 /* ===== Ronda 8: reparto fluido ===== */
 html body .seat .anim-deal,html body .anim-flip,html body .boardc .anim-deal{will-change:transform,opacity;backface-visibility:hidden}
+/* ===== Ronda 9: hora/batería propias, espaciado más junto, marco grabado ===== */
+html body .hstat{display:flex;align-items:center;gap:5px;margin-right:8px;color:#fff;font:700 15px/1 var(--cond),system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.01em}
+html body .hstat[hidden],html body .hstat [hidden]{display:none!important}
+html body .hstat b{font-weight:800;font-size:16px}
+html body .hstat small{font-size:12px;font-weight:700;opacity:.92}
+html body .hsb{position:relative;display:inline-block;width:22px;height:11px;margin-left:5px;border:1.5px solid rgba(255,255,255,.88);border-radius:3px;box-sizing:border-box}
+html body .hsb::after{content:'';position:absolute;right:-4px;top:2.5px;width:2px;height:3.5px;border-radius:0 1px 1px 0;background:rgba(255,255,255,.88)}
+html body .hsb u{position:absolute;left:1px;top:1px;bottom:1px;width:calc((100% - 2px) * var(--lv,1));border-radius:1px;background:#fff}
+html body .hsb.chg u{background:#b8ffd0}html body .hsb.low u{background:#ffd23f}
+@media (max-width:360px){html body .hstat small{display:none}}
+/* espaciado: el contenido no pega con el encabezado y los cuadros van más juntos */
+html body #scr section[role=tabpanel]{padding-top:14px}
+html body #scr :is(.rsub,.pnav) .pbtn{padding:6px 12px!important;min-height:34px!important;height:auto!important}
+html body #scr :is(.rsub,.pnav){gap:6px!important}
+html body #scr .chal .pbtn{min-height:32px!important;padding:5px 12px!important}
+html body #scr .card-p,html body #scr .lobby,html body #scr .cfgwrap,html body #scr .revbox{padding:12px 14px!important}
+html body #scr section>.card-p,html body #scr .pgrid>.card-p,html body #scr .grid>div>.card-p,html body #scr .card-p{margin-bottom:8px!important}
+html body #scr section>.card-p+.card-p,html body #scr .pgrid,html body #scr .grid{row-gap:8px!important;column-gap:8px!important}
+html body #scr .card-p h3{margin:12px 0 6px!important}
+html body #scr .card-p>h3:first-child,html body #scr .card-p>h2:first-child,html body #scr .card-p>:first-child h3:first-child{margin-top:0!important}
+html body #scr .card-p p{line-height:1.42}
+html body #scr .pfhead{margin:0 0 8px!important;gap:10px!important}
+html body #scr .pkpi{gap:6px!important;margin-bottom:4px!important}
+html body #scr .pkpi>div{padding:6px 9px!important}
+html body #scr .pnav{padding:6px 14px!important;margin-bottom:6px!important}
+html body #scr .rhead{gap:12px!important}
+html body #scr .rsub{margin-bottom:8px!important}
+html body #scr .rstat{margin-top:6px!important}
+html body #scr .chal{padding:8px 0 4px!important}
+html body #scr .lrn-u{margin-top:10px!important}
+html body #scr .lrn-h{margin-bottom:8px!important}
+@media (max-width:640px){
+html body #scr section[role=tabpanel]{padding-top:10px}
+html body #scr .card-p,html body #scr .lobby,html body #scr .cfgwrap,html body #scr .revbox{padding:10px 12px!important}
+html body #scr .rring{width:72px!important;height:72px!important;flex-basis:72px!important}html body #scr .rring b{font-size:30px!important}
+html body #scr .rinfo h2{font-size:25px!important}
+}
+/* marco: el grabado reemplaza la costura */
+html body #felt.felt{border-width:clamp(15px,2.7vw,30px)!important}
+html body #felt.felt.tall{border-width:clamp(14px,4.2vw,22px)!important}
+@media (min-width:641px) and (max-width:1100px){html body .hstat small{display:none}}
+html body #felt .railart{position:absolute;z-index:0;pointer-events:none;background:0 0/100% 100% no-repeat;border-radius:inherit}
+html body #felt.rart::after{display:none!important}
 </style>
 </head>
 <body>
@@ -2480,7 +2523,7 @@ html body .seat .anim-deal,html body .anim-flip,html body .boardc .anim-deal{wil
       <button class="tab" role="tab" id="tab-prof" aria-selected="false" aria-controls="view-prof"><i>♥</i><span>Perfil</span></button>
       <button class="tab" role="tab" id="tab-sim" aria-selected="false" aria-controls="view-sim"><i>%</i><span>Simulador</span></button>
     </div>
-    <div class="navbtns"><button class="gear snd" id="sndbtn" type="button" aria-label="Sonido" aria-pressed="true" title="Sonido"></button><button class="gear" id="gear" type="button" aria-label="Configuración general" title="Configuración general">⚙</button></div>
+    <div class="navbtns"><span class="hstat" id="hstat" hidden aria-label="Hora y batería"><b id="hs-t">--:--</b><i class="hsb" id="hs-b"><u></u></i><small id="hs-p"></small></span><button class="gear snd" id="sndbtn" type="button" aria-label="Sonido" aria-pressed="true" title="Sonido"></button><button class="gear" id="gear" type="button" aria-label="Configuración general" title="Configuración general">⚙</button></div>
   </div>
 </header>
 
@@ -4811,6 +4854,72 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     const t = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'><text x='100' y='84' text-anchor='middle' font-family='Georgia,serif' font-size='92' fill='#fff' fill-opacity='.075'>${sym}</text>${sub ? `<text x='100' y='122' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='19' letter-spacing='7' fill='#fff' fill-opacity='.1'>${sub}</text>` : ''}</svg>`;
     return `url("data:image/svg+xml,${encodeURIComponent(t)}")`;
   }
+  /* marco: se dibuja una vez por tamaño y sala (una sola imagen, no cuesta nada al jugar) */
+  let railK = '', railT = 0;
+  function railArt(force) {
+    const f = $('felt'); if (!f) return; let el = f.querySelector(':scope>.railart');
+    if (!el) { el = document.createElement('div'); el.className = 'railart'; el.setAttribute('aria-hidden', 'true'); f.insertBefore(el, f.firstChild); f.classList.add('rart'); }
+    const w = Math.round(f.offsetWidth), h = Math.round(f.offsetHeight); if (w < 60 || h < 60) return;
+    const cs = getComputedStyle(f), bw = parseFloat(cs.borderTopWidth) || 14, tr = (f.style.getPropertyValue('--trim') || cs.getPropertyValue('--trim') || '#6b4a2c').trim();
+    const lit = (c, m) => { const x = /^#([0-9a-f]{6})$/i.exec(c); if (!x) return c; const n = parseInt(x[1], 16); return '#' + [16, 8, 0].map(sh => Math.round(((n >> sh) & 255) * (1 - m) + 255 * m).toString(16).padStart(2, '0')).join(''); }, tl = lit(tr, .38);
+    const tall = f.classList.contains('tall'), i = +f.dataset.sala || 0, nm = (STAKES[i] ? STAKES[i].n : 'NL2') + ' · ' + SALAS[i][0];
+    const k = [w, h, bw, tr, tall, i, LOOK.emb | 0].join("|"); if (k === railK) return; railK = k;
+    const cx = w / 2, cy = h / 2, rx = cx - bw / 2, ry = cy - bw / 2, a = bw * .24, F = v => v.toFixed(1);
+    const pr = (v, L) => { v = String(v || '').trim(); return /%$/.test(v) ? parseFloat(v) / 100 * L : parseFloat(v) || 0; };
+    const brp = (cs.borderTopLeftRadius || '50% 48%').split(/\s+/), RX = Math.min(w / 2, pr(brp[0], w)), RY = Math.min(h / 2, pr(brp[1] || brp[0], h));
+    const ring = (d) => { const x0 = d, y0 = d, x1 = w - d, y1 = h - d, ax = Math.max(0, RX - d), ay = Math.max(0, RY - d);
+      return `M${F(x0 + ax)},${F(y0)}H${F(x1 - ax)}A${F(ax)},${F(ay)} 0 0 1 ${F(x1)},${F(y0 + ay)}V${F(y1 - ay)}A${F(ax)},${F(ay)} 0 0 1 ${F(x1 - ax)},${F(y1)}H${F(x0 + ax)}A${F(ax)},${F(ay)} 0 0 1 ${F(x0)},${F(y1 - ay)}V${F(y0 + ay)}A${F(ax)},${F(ay)} 0 0 1 ${F(x0 + ax)},${F(y0)}z`; };
+    /* línea central del borde, muestreada por distancia, con su normal hacia afuera */
+    const cl = (() => { const d = bw / 2, x0 = d, y0 = d, x1 = w - d, y1 = h - d, ax = Math.max(.01, RX - d), ay = Math.max(.01, RY - d), P = [];
+      const seg = (xa, ya, xb, yb) => { const m = Math.max(1, Math.ceil(Math.hypot(xb - xa, yb - ya) / 3)); for (let j = 0; j < m; j++) P.push([xa + (xb - xa) * j / m, ya + (yb - ya) * j / m]); };
+      const arc = (ox, oy, t0) => { for (let j = 0; j < 40; j++) { const t = t0 + j / 40 * Math.PI / 2; P.push([ox + ax * Math.cos(t), oy + ay * Math.sin(t)]); } };
+      seg(x0 + ax, y0, x1 - ax, y0); arc(x1 - ax, y0 + ay, -Math.PI / 2); seg(x1, y0 + ay, x1, y1 - ay); arc(x1 - ax, y1 - ay, 0);
+      seg(x1 - ax, y1, x0 + ax, y1); arc(x0 + ax, y1 - ay, Math.PI / 2); seg(x0, y1 - ay, x0, y0 + ay); arc(x0 + ax, y0 + ay, Math.PI);
+      const Lc = [0]; for (let j = 1; j <= P.length; j++) Lc.push(Lc[j - 1] + Math.hypot(P[j % P.length][0] - P[j - 1][0], P[j % P.length][1] - P[j - 1][1]));
+      const at = u => { const s0 = (u % 1) * Lc[P.length]; let lo = 0, hi = P.length; while (hi - lo > 1) { const md = (lo + hi) >> 1; if (Lc[md] <= s0) lo = md; else hi = md; }
+        const A = P[lo], B = P[(lo + 1) % P.length], q = (s0 - Lc[lo]) / ((Lc[lo + 1] - Lc[lo]) || 1), tx = B[0] - A[0], ty = B[1] - A[1], tn = Math.hypot(tx, ty) || 1;
+        return [A[0] + tx * q, A[1] + ty * q, ty / tn, -tx / tn]; };
+      return { L: Lc[P.length], at, cm: [[x1 - ax + ax * .7071, y0 + ay - ay * .7071], [x1 - ax + ax * .7071, y1 - ay + ay * .7071], [x0 + ax - ax * .7071, y1 - ay + ay * .7071], [x0 + ax - ax * .7071, y0 + ay - ay * .7071]] }; })();
+    const per = cl.L, n = Math.max(40, Math.round(per / (bw * .72)));
+    const wave = (amp, mul, ph) => { const N = n * mul * 5; let d = ''; for (let j = 0; j <= N; j++) { const u = j / N, pt = cl.at(u), o = amp * Math.sin(2 * Math.PI * n * mul * u + ph); d += (j ? 'L' : 'M') + F(pt[0] + pt[2] * o) + ',' + F(pt[1] + pt[3] * o); } return d; };
+    let g = '';
+    for (let q = 0; q < 3; q++) g += `<path d='${wave(a, 1, q * 2.094)}'/>`;
+    g += `<path d='${wave(a * .55, 2, 1.05)}' stroke-opacity='.55'/>`;
+    const sym = (LOOK.emb | 0) && EMBS[LOOK.emb | 0] && EMBS[LOOK.emb | 0][1] ? EMBS[LOOK.emb | 0][1] : SALAS[i][1];
+    const rosette = (x, y, r) => { let p = ''; for (let q = 0; q < 12; q++) { const an = q / 12 * 2 * Math.PI; p += `<circle cx='${F(x + Math.cos(an) * r * .42)}' cy='${F(y + Math.sin(an) * r * .42)}' r='${F(r * .5)}'/>`; }
+      return `<g><circle cx='${F(x)}' cy='${F(y + r * .12)}' r='${F(r * 1.04)}' fill='#000' opacity='.45' filter='url(#b2)'/><circle cx='${F(x)}' cy='${F(y)}' r='${F(r)}' fill='url(#md)' stroke='${tr}' stroke-width='${F(Math.max(1, r * .08))}'/>`
+        + `<g fill='none' stroke='${tl}' stroke-width='.6' opacity='.75'>${p}</g><circle cx='${F(x)}' cy='${F(y)}' r='${F(r * .44)}' fill='url(#md)' stroke='${tr}' stroke-width='.8'/>`
+        + `<circle cx='${F(x)}' cy='${F(y)}' r='${F(r * .82)}' fill='none' stroke='${tr}' stroke-width='.5' stroke-dasharray='1 1.6' opacity='.8'/>`
+        + `<text x='${F(x)}' y='${F(y + r * .2)}' text-anchor='middle' font-family='Georgia,serif' font-size='${F(r * .62)}' fill='${tl}'>${sym}︎</text>`
+        + `<ellipse cx='${F(x - r * .25)}' cy='${F(y - r * .45)}' rx='${F(r * .5)}' ry='${F(r * .22)}' fill='#fff' opacity='.16'/></g>`; };
+    const plaque = (x, y, pw, ph, txt) => `<g><rect x='${F(x - pw / 2)}' y='${F(y - ph / 2 + ph * .14)}' width='${F(pw)}' height='${F(ph)}' rx='${F(ph * .5)}' fill='#000' opacity='.45' filter='url(#b2)'/>`
+      + `<rect x='${F(x - pw / 2)}' y='${F(y - ph / 2)}' width='${F(pw)}' height='${F(ph)}' rx='${F(ph * .5)}' fill='url(#md)' stroke='${tr}' stroke-width='1.1'/>`
+      + `<rect x='${F(x - pw / 2 + 2.5)}' y='${F(y - ph / 2 + 2.5)}' width='${F(pw - 5)}' height='${F(ph - 5)}' rx='${F(ph * .5 - 2.5)}' fill='url(#gl)' stroke='${tr}' stroke-width='.5' stroke-opacity='.7'/>`
+      + `<text x='${F(x)}' y='${F(y + ph * .17)}' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='${F(ph * .42)}' letter-spacing='${F(ph * .14)}' fill='${tl}'>${txt.toUpperCase()}</text>`
+      + `<rect x='${F(x - pw / 2 + 1)}' y='${F(y - ph / 2 + 1)}' width='${F(pw - 2)}' height='${F(ph * .42)}' rx='${F(ph * .4)}' fill='#fff' opacity='.1'/></g>`;
+    const stud = (pt) => { const x = pt[0], y = pt[1], r = bw * .2; return `<g transform='translate(${F(x)},${F(y)}) rotate(45)'><rect x='${F(-r)}' y='${F(-r)}' width='${F(2 * r)}' height='${F(2 * r)}' fill='${tl}'/><rect x='${F(-r)}' y='${F(-r)}' width='${F(r)}' height='${F(r)}' fill='#fff' opacity='.35'/><rect x='${F(-r * .35)}' y='${F(-r * .35)}' width='${F(r * .7)}' height='${F(r * .7)}' fill='#000' opacity='.35'/></g>`; };
+    const mr = bw * (tall ? 1 : 1.2);
+    let orn = rosette(mr + 1.5, cy, mr) + rosette(w - mr - 1.5, cy, mr);
+    if (!tall) { const pw = Math.min(w * .3, bw * 9.5), ph = bw * 1.05; orn += plaque(cx, cy - ry, pw, ph, nm) + plaque(cx, cy + ry, pw, ph, 'Texas Hold’em'); }
+    cl.cm.forEach(pt => orn += stud(pt));
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'><defs>`
+      + `<linearGradient id='hl' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#fff' stop-opacity='.55'/><stop offset='.45' stop-color='#fff' stop-opacity='.14'/><stop offset='1' stop-color='#fff' stop-opacity='.03'/></linearGradient>`
+      + `<radialGradient id='md' cx='.4' cy='.3' r='.9'><stop offset='0' stop-color='#3a332c'/><stop offset='.6' stop-color='#17130f'/><stop offset='1' stop-color='#050404'/></radialGradient>`
+      + `<linearGradient id='gl' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${tr}' stop-opacity='.16'/><stop offset='1' stop-color='${tr}' stop-opacity='0'/></linearGradient>`
+      + `<filter id='b1' x='-5%' y='-5%' width='110%' height='110%'><feGaussianBlur stdDeviation='${F(bw * .14)}'/></filter><filter id='b2' x='-30%' y='-30%' width='160%' height='160%'><feGaussianBlur stdDeviation='${F(bw * .12)}'/></filter></defs>`
+      + `<g fill='none'>`
+      + `<path d='${ring(bw * .3)}' stroke='#000' stroke-opacity='.5' stroke-width='${F(bw * .35)}' filter='url(#b1)'/>`
+      + `<path d='${ring(bw * .42)}' stroke='url(#hl)' stroke-width='${F(bw * .42)}' filter='url(#b1)'/>`
+      + `<path d='${ring(bw * .8)}' stroke='#000' stroke-opacity='.4' stroke-width='${F(bw * .3)}' filter='url(#b1)'/>`
+      + `<g stroke='${tr}' stroke-width='${F(Math.max(.7, bw * .045))}' stroke-opacity='.78'>${g}</g>`
+      + `<g stroke='${tr}' stroke-opacity='.85' stroke-width='${F(Math.max(.8, bw * .05))}'><path d='${ring(bw / 2 - a - 1.6)}'/><path d='${ring(bw / 2 + a + 1.6)}'/></g>`
+      + `<path d='${ring(.75)}' stroke='#fff' stroke-opacity='.12' stroke-width='1'/>`
+      + `</g>${orn}</svg>`;
+    el.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+    el.style.inset = `-${bw}px`;
+  }
+  (function () { let tm = 0; const go = () => { clearTimeout(tm); tm = setTimeout(() => { try { railArt(); } catch (e) { } }, 160); };
+    try { const f = $('felt'); if (f && window.ResizeObserver) new ResizeObserver(go).observe(f); } catch (e) { } addEventListener('resize', go); })();
   function salaApply() {
     const f = $('felt'); if (!f) return; const i = Math.max(0, Math.min(SALAS.length - 1, curStake | 0)), fd = document.documentElement.dataset.feltdef !== '0';
     const now = Date.now(); if (!salaL.t || now - salaL.t > 5000) { try { salaL.L = PROG.ladInfo().L; } catch (e) { } salaL.t = now; } const L = salaL.L || 1; const LK = {}; ['rail', 'emb', 'chips'].forEach(q => { const v = LOOK[q] | 0; LK[q] = ((LUNL[q] || [])[v] || 0) <= L ? v : 0; });
@@ -4819,6 +4928,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     const r = RAILS[LK.rail] && LK.rail ? RAILS[LK.rail].slice(1) : S[3]; ['--r1', '--r2', '--r3', '--trim'].forEach((v, j) => st.setProperty(v, r[j]));
     const e = LK.emb && EMBS[LK.emb] ? EMBS[LK.emb][1] : S[1]; st.setProperty('--emb', e ? embUrl(e + '︎', LK.emb ? '' : STAKES[i].n) : 'none');
     f.dataset.chips = LK.chips; f.dataset.sala = i; f.title = 'Mesa: ' + S[0];
+    railArt(true);
   }
   function lookRows() {
     const box = $('av-look'); if (!box) return; const L = PROG.ladInfo().L;
@@ -4827,6 +4937,26 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   }
   setInterval(() => { try { salaApply(); } catch (e) { } }, 500);
   setInterval(updLeave, 400);
+  /* app del celular: se oculta la barra del sistema y la hora y la batería van en el encabezado */
+  (function () {
+    const C = window.Capacitor, nat = !!(C && C.isNativePlatform && C.isNativePlatform());
+    const fs = matchMedia('(display-mode: fullscreen)').matches && matchMedia('(pointer: coarse)').matches;
+    if (!nat && !fs && !/[?&]hstat=1/.test(location.search)) return;
+    const box = $('hstat'); if (!box) return; box.hidden = false; document.documentElement.classList.add('nstat');
+    const SB = nat && C.Plugins && C.Plugins.SystemBars;
+    const hideBar = () => { try { if (SB) SB.hide({ bar: 'StatusBar' }); } catch (e) { } };
+    hideBar(); document.addEventListener('visibilitychange', () => { if (!document.hidden) { hideBar(); tick(); } });
+    let hb = 0; document.addEventListener('touchend', () => { clearTimeout(hb); hb = setTimeout(hideBar, 2500); }, { passive: true });
+    const tEl = $('hs-t'), bEl = $('hs-b'), pEl = $('hs-p');
+    function tick() { const d = new Date(), t = (d.getHours() % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0'); if (tEl.textContent !== t) tEl.textContent = t; }
+    tick(); setInterval(tick, 5000);
+    const noBat = () => { bEl.hidden = true; pEl.hidden = true; };
+    if (!navigator.getBattery) noBat();
+    else navigator.getBattery().then(b => {
+      const up = () => { const v = Math.round(b.level * 100); bEl.style.setProperty('--lv', b.level); pEl.textContent = (b.charging ? '⚡' : '') + v + '%'; bEl.classList.toggle('chg', b.charging); bEl.classList.toggle('low', v <= 20 && !b.charging); box.title = 'Batería ' + v + '%' + (b.charging ? ' (cargando)' : ''); };
+      up(); b.addEventListener('levelchange', up); b.addEventListener('chargingchange', up);
+    }).catch(noBat);
+  })();
   /* versión de PC: modo de pantalla (lo da la app de escritorio) */
   (function () {
     const pc = window.nl2pc, box = $('pcdisp'); if (!pc || !box) return; box.hidden = false; const seg = $('pcd-seg');
