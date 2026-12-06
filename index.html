@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="nl2-ver" content="a732e82746">
+<meta name="nl2-ver" content="3fd27a5943">
 <title>Mesa de práctica NL2</title>
 
 <style>
@@ -2829,6 +2829,11 @@ html body #fbs .cb p,html body #repmodal .cb p{font-size:14px!important}
 html body #fbs .cb.now::before{top:16px}
 }
 html body #repmodal .rep-h .cd,html body #repmodal .rep-h .cd:not(.red){color:#15181a!important;background:#fff!important}html body #repmodal .rep-h .cd.red{color:#c8102e!important}
+/* ===== Ronda 18: voz del coach ===== */
+html body .coach.talk .cc-must{animation:ccTalk .24s ease-in-out infinite!important}
+html body .coach.talk .cc-mo{translate:0 .6px}
+@keyframes ccTalk{0%,100%{translate:0 0}50%{translate:0 .8px}}
+html body #voice-row{display:flex;align-items:center;gap:8px}html body #voice-row[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -3147,6 +3152,8 @@ html body #repmodal .rep-h .cd,html body #repmodal .rep-h .cd:not(.red){color:#1
       </div>
       <div class="cfgg"><h4>Aprendizaje</h4>
         <div class="c2"><label class="chip" style="display:flex;margin:0"><input type="checkbox" id="tb-learn" checked> Modo aprendizaje (teoría y consejos)</label></div>
+        <div class="c2" id="voice-row" hidden><label class="chip" style="display:flex;margin:0"><input type="checkbox" id="tb-voice" checked> Voz del coach</label> <button class="pbtn" id="tb-voice-t" type="button">Probar</button></div>
+        <p class="small muted" id="voice-n" style="margin:0" hidden></p>
         <div class="c2"><label class="chip" style="display:flex;margin:0"><input type="checkbox" id="tb-types"> Revelar el estilo de los rivales</label></div>
       </div>
       <div class="cfgg" hidden><h4>Rivales</h4>
@@ -6762,6 +6769,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
       head: (timedOut ? 'Se acabó el tiempo. ' : '') + (c.marg ? `Dudosa: ${mine} también vale` : good ? `Bien hecho: ${mine}` : `Lo mejor era ${LBL(c.best, ev)} (hiciste ${mine})`) });
     PROG.dec({ cash: !tour, stake: curStake, good, marg: !!c.marg, street: ev.street, act, allin: a.t === 'r' && a.to >= ev.maxTo - 0.01, sizeOk: !!(sz && sz.ok) });
     renderFbs(); tsave(); renderT();
+    try { coachSay(coachLine(handDecs[handDecs.length - 1])); } catch (e) { }
     $('theory').hidden = true;
     $('actbar').innerHTML = '<div class="waiting">…</div>';
     step(a);
@@ -6790,6 +6798,41 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
       `<div class="cbbody">${now ? '<span class="cbn">Don Ernesto</span>' : ''}<p class="cbs">${sui(coachLine(d))}</p>${d.tip ? `<p class="cbt">${sui(d.tip)}</p>` : ''}${sz}${x}` +
       `<div class="cbb"><button type="button" data-cb="x" data-l="${lbl}">${lbl}</button>${d.rep && i != null ? `<button type="button" data-cb="r" data-i="${i}">Repetir</button>` : ''}</div></div></div>`;
   }
+  // voz de Don Ernesto: la voz en español del sistema, más grave y pausada
+  const VOZ = (() => {
+    const ss = window.speechSynthesis; if (!ss || !window.SpeechSynthesisUtterance) return null;
+    let v = null;
+    const MALE = /pablo|ra[uú]l|jorge|diego|carlos|enrique|juan|andr[eé]s|[aá]lvaro|gonzalo|tom[aá]s|jos[eé]|alonso|mateo|federico|lorenzo|gerardo|emilio|male|hombre/i;
+    const pick = () => {
+      const L = ss.getVoices().filter(x => /^es/i.test(x.lang)); if (!L.length) return null;
+      const sc = x => (MALE.test(x.name) ? 8 : 0) + (/es[-_](419|MX|US|AR|CL|CO|PE)/i.test(x.lang) ? 3 : 0) + (/natural|online|neural/i.test(x.name) ? 2 : 0) + (x.localService ? 1 : 0);
+      return L.slice().sort((a, b) => sc(b) - sc(a))[0];
+    };
+    const ready = () => { v = pick(); setTimeout(() => { try { voiceInfo(); } catch (e) { } }, 0); };
+    ready(); if (ss.addEventListener) ss.addEventListener('voiceschanged', ready); else ss.onvoiceschanged = ready;
+    const SUITW = { '♠': ' de picas', '♥': ' de corazones', '♦': ' de diamantes', '♣': ' de tréboles' };
+    const clean = t => String(t || '').replace(/<[^>]+>/g, '').replace(/([2-9TJQKA]|10)([♠♥♦♣])/g, (m, r, u) => ({ T: '10', J: 'jota', Q: 'reina', K: 'rey', A: 'as' }[r] || r) + SUITW[u]).replace(/\bBB\b/g, 'ciegas grandes').replace(/\bAll-in\b/gi, 'all in').replace(/\s+/g, ' ').trim();
+    return {
+      get voice() { return v; },
+      say(t, queue) {
+        if (!v || !t) return; const u = new SpeechSynthesisUtterance(clean(t)); u.voice = v; u.lang = v.lang;
+        u.pitch = MALE.test(v.name) ? .82 : .55; u.rate = .93; u.volume = Math.max(.1, Math.min(1, (prefs.vol || 60) / 100 + .2));
+        const c = $('coach'); u.onstart = () => c && c.classList.add('talk'); u.onend = u.onerror = () => c && c.classList.remove('talk');
+        if (!queue) ss.cancel(); ss.speak(u);
+      },
+      stop() { ss.cancel(); const c = $('coach'); if (c) c.classList.remove('talk'); }
+    };
+  })();
+  function voiceInfo() {
+    const row = $('voice-row'), n = $('voice-n'); if (!row || !n) return;
+    row.hidden = !VOZ; n.hidden = !VOZ; if (!VOZ) return;
+    const v = VOZ.voice; n.textContent = v ? `Voz: ${v.name.replace(/^Microsoft\s+|\s+-\s+.*$/g, '')} (${v.lang})` : (/Windows/.test(navigator.userAgent) ? 'Windows no tiene voces en español instaladas. Agrégalas en Configuración > Hora e idioma > Voz > Agregar voces (Español, México).' : 'Este dispositivo no tiene voces en español.');
+  }
+  const coachSay = (t, queue) => { if (!VOZ || !prefs.snd || prefs.voice === false || DEMO || document.hidden || !tblSeen()) return; VOZ.say(t, queue); };
+  let recapSay = '';
+  $('tb-voice').checked = prefs.voice !== false; voiceInfo();
+  $('tb-voice').onchange = e => { prefs.voice = e.target.checked; psave(); if (!prefs.voice && VOZ) VOZ.stop(); };
+  $('tb-voice-t').onclick = () => { if (!VOZ) return; if (!prefs.snd) { $('tb-snd').checked = true; $('tb-snd').onchange({ target: $('tb-snd') }); } VOZ.say('Buenas. Soy Don Ernesto. Juega tranquilo, que yo te voy diciendo.'); };
   // repetir: la misma situación en una ventana aparte (no toca la mano real, ni la banca ni las estadísticas)
   function repOpen(d) {
     const R0 = d && d.rep; if (!R0) return; const evL = { toCall: R0.toCall, street: R0.street, cur: R0.cur };
@@ -6805,6 +6848,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
           `<div class="cbb"><button type="button" data-o="">Probar otra vez</button></div>`;
       }
       $('rep-b').innerHTML = h;
+      if (o) { const G2 = gradeOf(R0.c, o); try { if (VOZ && prefs.snd && prefs.voice !== false) VOZ.say(coachLine({ g: G2.g.k, mine: LBL(o, evL), best: LBL(R0.c.best, evL), marg: !!R0.c.marg })); } catch (e) { } }
     };
     $('rep-b').onclick = e => { const b = e.target.closest('button[data-o]'); if (b) { draw(b.dataset.o || null); SFX.play('chip'); } };
     draw(null); $('repmodal').hidden = false; clearTimer();
@@ -6837,11 +6881,13 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
     const w = $('fbwrap'); w.classList.remove('pop'); if (has) { void w.offsetWidth; w.classList.add('pop'); }
   }
   function recapHTML(r) {
+    recapSay = '';
     const n = handDecs.length, good = handDecs.filter(d => d.good).length, bad = handDecs.find(d => !d.good), net = r.net;
     let body = '';
     if (!n) body = '<p>Todos foldearon hasta ti: ganas las ciegas sin tomar decisiones.</p>';
     else {
       const acc = Math.round(handDecs.reduce((a, d) => a + GS[gKey(d)], 0) / n), lost = Math.round(handDecs.reduce((a, d) => a + (d.loss || 0), 0) * 10) / 10;
+      recapSay = n >= 2 ? `Mano terminada. Precisión: ${acc} por ciento.` : '';
       const worst = handDecs.filter(d => !d.good).sort((a, b) => (b.loss || 0) - (a.loss || 0))[0] || bad;
       body = `<div class="rcp"><span class="acc"><b>${acc}%</b> precisión</span><span class="rcd">${handDecs.map(d => `<span class="gdot g-${gKey(d)}" title="${d.st}: ${GT[gKey(d)]}"><i>${GI[gKey(d)]}</i><small>${d.st}</small></span>`).join('')}</span></div>`;
       if (lost > .05) body += `<p><b>Te costaron:</b> ${lost} BB tus decisiones en esta mano.</p>`;
@@ -6872,7 +6918,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
     if (H) { H.board = lastSn ? lastSn.board.map(cs) : []; H.net = Math.round(r.net * 10) / 10; H.ts = Date.now(); H.ctx = curCtx; HIST.push(H); if (HIST.length > 150) HIST.shift(); LOG.push(compact(H)); H = null; hsave(); lsave(); exInfo(); }
     if (!BG && lastMood && lastSn) { labels = {}; Object.keys(lastMood).forEach(s => { if (lastMood[s].msg) labels[s] = lastMood[s].msg; }); render(lastSn, {}); }
     if (BG) { tsave(); renderT(); schedNext(slotI, 1800); renderTilesSoon(); return; }
-    tsave(); renderT(); recap = recapHTML(r); renderFbs(); $('theory').hidden = true; if (leaveReq) { leaveReq = false; setTimeout(finalizeLeave, 1400); }
+    tsave(); renderT(); recap = recapHTML(r); renderFbs(); if (recapSay) coachSay(recapSay, true); $('theory').hidden = true; if (leaveReq) { leaveReq = false; setTimeout(finalizeLeave, 1400); }
     const w = r.net > 0.005 ? 'pos' : r.net < -0.005 ? 'neg' : '';
     $('actbar').innerHTML = `<div class="result"><div><div class="l muted small">Resultado de la mano</div><div class="big ${w}">${fmt(r.net)} BB</div></div><div class="acts" style="gap:8px"><button class="btn" id="rpbtn">Revisar mano</button>${prefs.learn && thList.length ? '<button class="btn" id="thbtn">Ver teoría</button>' : ''}<button class="btn go" id="nexth">Siguiente mano</button></div></div>`;
     try { heroShowUI(); } catch (e) { }
