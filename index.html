@@ -2624,6 +2624,68 @@ html body #scr #lobby .lrow.lock .go2{max-width:170px}
 html body #scr .pnav a{background:var(--z2)!important;border:1px solid var(--zl2)!important;border-radius:var(--r2)!important;box-shadow:none!important;color:var(--tx2)!important;font-weight:600!important;transition:background-color .15s,color .15s}
 html body #scr .pnav a:hover{color:var(--tx)!important}
 html body #scr .pnav a[aria-current="true"]{background:var(--z3)!important;color:var(--tx)!important;box-shadow:inset 0 -2px 0 var(--rd)!important}
+/* ===== Ronda 11: el sistema llega a Aprender, Premios, Perfil y Simulador ===== */
+/* tarjetas grandes -> secciones separadas por una línea fina */
+html body #scr :is(#view-learn,#view-rew,#view-prof,#view-sim) .card-p{background:transparent!important;border:0!important;border-top:1px solid var(--zl)!important;border-radius:0!important;box-shadow:none!important;padding:14px 0 10px!important;margin:0!important}
+html body #scr #view-learn>.card-p:first-child,html body #scr #view-rew>.card-p:first-child,html body #scr #view-sim .grid>.card-p:first-child,html body #scr #view-prof .pgrid>.card-p:first-child{border-top:0!important;padding-top:4px!important}
+html body #scr :is(#view-rew,#view-prof,#view-sim) :is(.pgrid,.grid.sim){row-gap:0!important}
+html body #scr :is(#view-learn,#view-rew,#view-prof,#view-sim) .card-p>h3:first-child,html body #scr :is(#view-rew,#view-prof) .rsec>h3:first-child{font-size:12px!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.08em;color:var(--tx2)!important;margin:0 0 8px!important}
+html body #scr #view-sim .card-p>h2:first-child{font-size:12px!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.08em;color:var(--tx2)!important;margin:0 0 10px!important}
+html body #scr #view-rew .rsec{margin:0!important;padding:14px 0 6px;border-top:1px solid var(--zl)}
+html body #scr #view-rew .rsec:first-child{border-top:0;padding-top:4px}
+/* pestañas internas (Premios y Perfil): texto con subrayado rojo, sin cajas */
+html body #scr :is(.rsub,.pnav){display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:2px!important;border-bottom:1px solid var(--zl);background:var(--z0)!important;padding:0!important;margin:0 0 4px!important}
+html body #scr :is(.rsub,.pnav)::-webkit-scrollbar{display:none}
+html body #scr #rew-sub .pbtn,html body #scr .pnav a{flex:none!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-height:40px!important;padding:0 12px!important;display:inline-flex!important;align-items:center;color:var(--tx2)!important;font-size:14px!important;font-weight:600!important;text-decoration:none}
+html body #scr #rew-sub .pbtn:hover,html body #scr .pnav a:hover{color:var(--tx)!important;background:transparent!important}
+html body #scr #rew-sub .pbtn[aria-pressed="true"],html body #scr .pnav a[aria-current="true"]{color:var(--tx)!important;background:transparent!important;box-shadow:inset 0 -2px 0 var(--rd)!important}
+/* Aprender: la carta de cabecera pasa a carta oscura con sus índices */
+html body #scr .lrn-h{background:var(--z1)!important;border:1px solid var(--zl)!important;border-radius:var(--r3)!important;color:var(--tx)!important;margin-bottom:6px!important}
+html body #scr .lrn-h *{color:var(--tx)!important}
+html body #scr .lrn-h .muted{color:var(--tx2)!important}
+html body #scr .lrn-h .btn.go{color:#fff!important}
+html body #scr .lrn-h .pbar{background:var(--z3)!important}
+html body #scr .lrn-h::before,html body #scr .lrn-h::after{font-family:var(--body)!important;font-weight:800!important;font-size:18px!important;color:var(--rd)!important}
+html body #scr .lrn-u{padding-top:12px;border-top:1px solid var(--zl)}
+html body #scr .lrn-u h3{margin:0 0 2px!important}
+html body #scr .lrn-l li{border-color:var(--zl)!important}
+html body #scr .lrn-l li:first-child{border-top:0!important}
+html body #scr .lrn-l button{min-height:44px!important;padding:8px 2px!important;font-size:14px!important}
+html body #scr .lrn-l button:before{width:24px!important;height:24px!important;font-size:12px!important;border-color:var(--zl2)!important;color:var(--tx2)}
+html body #scr .lrn .lrn-l li.ok button:before{background:transparent!important;border-color:var(--grn)!important;color:var(--grn)!important}
+html body #scr .lrn .lrn-l li.nx button{box-shadow:inset 3px 0 0 var(--rd);padding-left:10px!important}
+html body #scr .lrn .lrn-l li.nx button em{color:var(--tx)!important}
+/* Premios: cabecera de nivel sin caja; el número del nivel se lee como el índice de una carta */
+html body #scr #rew-head{border-top:0!important;padding-top:4px!important}
+html body #scr .rring .rf{stroke:var(--rd)!important}
+html body #scr .rring .rg{stroke:var(--z3)!important}
+html body #scr .rring>div{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+html body #scr .rring small{color:var(--tx3)!important;letter-spacing:.1em}
+html body #scr .rring b{font-family:var(--body)!important;font-weight:800!important;color:var(--tx)!important}
+html body #scr .rring>div::after{content:"";width:12px;height:12px;margin-top:3px;background:var(--rd);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.2c-2.4 3.4-8.6 6.6-8.6 11.2 0 2.8 2.2 4.6 4.6 4.6 1.5 0 2.6-.6 3.3-1.5L10 21.8h4l-1.3-5.3c.7.9 1.8 1.5 3.3 1.5 2.4 0 4.6-1.8 4.6-4.6 0-4.6-6.2-7.8-8.6-11.2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.2c-2.4 3.4-8.6 6.6-8.6 11.2 0 2.8 2.2 4.6 4.6 4.6 1.5 0 2.6-.6 3.3-1.5L10 21.8h4l-1.3-5.3c.7.9 1.8 1.5 3.3 1.5 2.4 0 4.6-1.8 4.6-4.6 0-4.6-6.2-7.8-8.6-11.2z'/%3E%3C/svg%3E") center/contain no-repeat}
+html body #scr .rinfo .pbar .f,html body #scr .rinfo .pbar>i{background:var(--rd)!important}
+/* barra de la mesa: el nivel como esquina de carta */
+html body #scr .tbar #hud .hlv{border:1.5px solid var(--tx)!important;border-radius:4px!important;padding:1px 6px!important;font-family:var(--body)!important;font-weight:800!important;font-size:12px!important;background:transparent!important;color:var(--tx)!important;position:relative}
+html body #scr .tbar #hud .hlv::after{content:"";display:inline-block;width:9px;height:9px;margin-left:4px;vertical-align:-.05em;background:var(--rd);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.2c-2.4 3.4-8.6 6.6-8.6 11.2 0 2.8 2.2 4.6 4.6 4.6 1.5 0 2.6-.6 3.3-1.5L10 21.8h4l-1.3-5.3c.7.9 1.8 1.5 3.3 1.5 2.4 0 4.6-1.8 4.6-4.6 0-4.6-6.2-7.8-8.6-11.2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.2c-2.4 3.4-8.6 6.6-8.6 11.2 0 2.8 2.2 4.6 4.6 4.6 1.5 0 2.6-.6 3.3-1.5L10 21.8h4l-1.3-5.3c.7.9 1.8 1.5 3.3 1.5 2.4 0 4.6-1.8 4.6-4.6 0-4.6-6.2-7.8-8.6-11.2z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Perfil: cifras en una grilla con divisores, sin cajitas */
+html body #scr .pfhead{padding-bottom:10px;margin-bottom:0!important}
+html body #scr .pkpi{gap:0!important;margin:0 0 10px!important;border-top:1px solid var(--zl)}
+html body #scr .pkpi>.kp2{background:transparent!important;border:0!important;border-bottom:1px solid var(--zl)!important;border-radius:0!important;box-shadow:none!important;padding:8px 10px 8px 0!important}
+html body #scr .pkpi>.kp2 span{font-size:12px!important;color:var(--tx2)!important}
+html body #scr .pkpi>.kp2 b{font-family:var(--body)!important;font-size:20px!important;font-weight:800!important}
+html body #scr .pkpi>.kp2:not(:nth-child(3n+1)){padding-left:12px!important;border-left:1px solid var(--zl)!important}
+html body #scr #p-av{border-width:1.5px!important;border-color:var(--zl2)!important}
+/* Simulador */
+html body #scr #view-sim .presets{gap:6px!important}
+html body #scr #view-sim .presets .pbtn[aria-pressed="true"]{box-shadow:inset 0 -2px 0 var(--rd)!important;background:var(--z3)!important}
+html body #scr #view-sim details.simadv{border-color:var(--zl)!important}
+html body #scr #view-sim .prog{background:var(--z3)!important}
+@media (max-width:640px){
+html body #scr .pkpi{grid-template-columns:repeat(2,1fr)!important}
+html body #scr .pkpi>.kp2:not(:nth-child(3n+1)){padding-left:0!important;border-left:0!important}
+html body #scr .pkpi>.kp2:nth-child(2n){padding-left:12px!important;border-left:1px solid var(--zl)!important}
+html body #scr #rew-sub .pbtn,html body #scr .pnav a{padding:0 10px!important;font-size:13.5px!important}
+}
 </style>
 </head>
 <body>
