@@ -1733,8 +1733,8 @@ linear-gradient(180deg,#0f1d17,#0c1813)!important}
 .floordeco,.railfx{display:none!important}
 .felt{background:var(--grain) padding-box,radial-gradient(ellipse at 50% 42%,var(--f1,#2c6b52) 0,var(--f2,#1b4a37) 58%,var(--f3,#0f2f23) 100%) padding-box,
 radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.10),rgba(255,255,255,0) 55%) border-box,
-linear-gradient(180deg,#2a2521,#15120f 52%,#0a0908) border-box!important;
-box-shadow:0 2px 0 rgba(255,255,255,.04),0 18px 36px rgba(0,0,0,.55),inset 0 0 0 2px #0a0807,inset 0 0 0 5px #6b4a2c,inset 0 0 0 6px rgba(0,0,0,.6),inset 0 0 70px rgba(0,0,0,.5)!important}
+linear-gradient(180deg,var(--r1,#2a2521),var(--r2,#15120f) 52%,var(--r3,#0a0908)) border-box!important;
+box-shadow:0 2px 0 rgba(255,255,255,.04),0 18px 36px rgba(0,0,0,.55),inset 0 0 0 2px #0a0807,inset 0 0 0 5px var(--trim,#6b4a2c),inset 0 0 0 6px rgba(0,0,0,.6),inset 0 0 70px rgba(0,0,0,.5)!important}
 .felt::before{border-color:rgba(244,242,236,.16)!important;box-shadow:none!important}
 .felt::after{content:""!important;position:absolute!important;inset:-9px!important;border:1px dashed rgba(244,242,236,.13)!important;border-radius:50%/48%!important;transform:none!important;background:none!important;pointer-events:none;z-index:0}
 /* dentro de la mesa todo queda como estaba: colores, placas, bote y letra */
@@ -2380,6 +2380,27 @@ html body #mode-table.inlobby :is(#tb-lobby,#tb-leave){display:none!important}
 html body #tb-leave.arm{background:#3a2a06!important;border-color:#f0b429!important;color:#ffd98a!important;box-shadow:0 3px 0 #000!important}
 /* celular: "Tu perfil en vivo" repite la pestaña Perfil */
 @media (max-width:640px){html body #livep{display:none!important}}
+/* ===== Ronda 6 ===== */
+html body .bankchip{cursor:default!important}
+html body #felt::before{background:var(--emb,none) 50% 50%/34% auto no-repeat!important}html body #felt.tall::before{background-size:56% auto!important}
+html body .avlh{margin:16px 0 6px;font:800 20px/1 var(--cond);color:#f4f4f2}
+html body .avlook .avr{grid-template-columns:1fr 30px minmax(92px,auto) 30px}
+html body .avlook .avr b{font-size:13px;white-space:nowrap}
+/* fichas de stack: torres de fichas con cara, cantos y separación entre fichas */
+html body #felt .tw{--h:.62cqw;--w:2.3cqw;--ins:9%;position:relative;display:block;width:var(--w);height:calc(var(--n)*var(--h) + var(--w)*.4);border-radius:50%/calc(var(--w)*.2);outline:0;
+background:linear-gradient(90deg,#000000a0,#0000 24%,#ffffff38 44%,#0000 64%,#000000a8),
+repeating-linear-gradient(180deg,#0000 0 calc(var(--h) - .12cqw),#00000080 calc(var(--h) - .12cqw) var(--h)) 0 calc(var(--w)*.2)/100% 100% no-repeat,
+linear-gradient(90deg,var(--cc) 0 12%,var(--sp) 12% calc(12% + var(--ins)),var(--cc) 0 44%,var(--sp) 44% calc(44% + var(--ins)),var(--cc) 0 76%,var(--sp) 76% calc(76% + var(--ins)),var(--cc) 0);
+box-shadow:0 .3cqw .5cqw #000b}
+html body #felt .tw::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--w)*.4);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--cc) 78%,#fff) 0 50%,var(--sp) 51% 60%,var(--cc) 61% 75%,#0000 76%),repeating-conic-gradient(var(--cc) 0 22deg,var(--sp) 22deg 38deg);box-shadow:inset 0 -.12cqw 0 #0007}
+html body #felt.tall .tw{--h:1.05cqw;--w:4.1cqw}
+html body #felt .seat .cs{gap:.35cqw}html body #felt.tall .seat .cs{gap:.6cqw}
+html body #felt[data-chips="1"] .tw{--ins:0%;--sp:color-mix(in srgb,var(--cc) 70%,#fff)}
+html body #felt[data-chips="2"] .tw{--ins:15%}
+html body #felt[data-chips="2"] .tw.r{--cc:#d0242c;--sp:#fff}html body #felt[data-chips="2"] .tw.b{--cc:#1f63c6;--sp:#fff}html body #felt[data-chips="2"] .tw.g{--cc:#1f9a52;--sp:#fff}html body #felt[data-chips="2"] .tw.k{--cc:#1a1a1a;--sp:#f0c94a}html body #felt[data-chips="2"] .tw.w{--cc:#f2efe6;--sp:#3a6fd8}
+html body #felt[data-chips="3"] .tw.r{--cc:#f08a9a;--sp:#fff}html body #felt[data-chips="3"] .tw.b{--cc:#8ab8f0;--sp:#fff}html body #felt[data-chips="3"] .tw.g{--cc:#8ad6a8;--sp:#fff}html body #felt[data-chips="3"] .tw.k{--cc:#a894e0;--sp:#fff}html body #felt[data-chips="3"] .tw.w{--cc:#fff4d6;--sp:#f0a0b8}
+html body #felt[data-chips="4"] .tw{--cc:#17171a}html body #felt[data-chips="4"] .tw.r{--sp:#e05050}html body #felt[data-chips="4"] .tw.b{--sp:#4f8fe0}html body #felt[data-chips="4"] .tw.g{--sp:#4fd08a}html body #felt[data-chips="4"] .tw.k{--sp:#d8b65e}html body #felt[data-chips="4"] .tw.w{--sp:#e8e8e8}
+html body #felt[data-chips="5"] .tw{--cc:#0c0c10;--ins:12%;box-shadow:0 0 .7cqw var(--sp),0 .3cqw .5cqw #000b}html body #felt[data-chips="5"] .tw.r{--sp:#ff3b6b}html body #felt[data-chips="5"] .tw.b{--sp:#3bd8ff}html body #felt[data-chips="5"] .tw.g{--sp:#5bff8f}html body #felt[data-chips="5"] .tw.k{--sp:#ffd23b}html body #felt[data-chips="5"] .tw.w{--sp:#f0f0ff}
 </style>
 </head>
 <body>
@@ -2389,7 +2410,7 @@ html body #tb-leave.arm{background:#3a2a06!important;border-color:#f0b429!import
 <header class="nav">
   <div class="plank">
     <div class="tabs" role="tablist">
-      <button class="bankchip" id="bankchip" type="button" aria-label="Banca"><span>Banca</span><b id="bank-num">$30</b></button>
+      <div class="bankchip" id="bankchip" aria-label="Banca"><b id="bank-num">$30</b></div>
       <button class="tab" role="tab" id="tab-train" aria-selected="true" aria-controls="view-train"><i>♠</i><span>Mesa</span></button>
       <button class="tab" role="tab" id="tab-learn" aria-selected="false" aria-controls="view-learn"><i>♦</i><span>Aprender</span></button>
       <button class="tab" role="tab" id="tab-calc" aria-selected="false" aria-controls="view-calc"><i>♦</i><span>Cálculo</span></button>
@@ -2450,7 +2471,7 @@ html body #tb-leave.arm{background:#3a2a06!important;border-color:#f0b429!import
           <div class="small muted" id="tb-bb100" style="margin-top:8px"></div>
           <h3>Aciertos por calle</h3>
           <div id="tb-streets"></div>
-          <p class="sfoot"><button class="pbtn" id="tb-reset">Borrar sesión</button></p>
+          
         </div>
         <div class="card-p" id="livep" style="margin-top:12px"></div>
       </div>
@@ -2613,6 +2634,7 @@ html body #tb-leave.arm{background:#3a2a06!important;border-color:#f0b429!import
     <span class="avgl">Género</span><div class="avg" role="group" aria-label="Género"><button type="button" class="pbtn" data-g="h">Hombre</button><button type="button" class="pbtn" data-g="m">Mujer</button><button type="button" class="pbtn" data-g="x">Prefiero no decir</button></div>
     <span class="avgl">Estilo</span><div class="avg"><button type="button" class="pbtn" id="av-ther" aria-pressed="false">Therian</button></div></div>
     <div class="avedit"><div class="avprev" id="av-prev"></div><div id="av-rows" class="avrows"></div></div>
+    <h4 class="avlh">Tu mesa</h4><div id="av-look" class="avrows avlook"></div>
     <p style="margin:12px 0 0"><button class="pbtn" id="av-rnd" type="button">Aleatorio</button></p>
   </div>
 </div>
@@ -4553,7 +4575,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     const num = $('bank-num'); if (!num) return;
     const m = curMode, i = curStake, S = STAKES[i], r = bankRec(m, i), bk = BANK.get(), eq = eqNow(), n = eq / r.unit, bi = BI[m];
     const st = n >= bi[1] ? 'ok' : n >= bi[0] ? 'mid' : 'bad', stT = n >= bi[1] ? 'cómoda' : n >= bi[0] ? 'justa' : n >= bi[0] * .8 ? 'en peligro' : 'insuficiente';
-    num.textContent = usd(bk); const chip = $('bankchip'); chip.className = 'bankchip ' + st; chip.title = `Tu banca total: ${usd(eq)} (${usd(bk)} en el bolsillo${sat ? ' + ' + usd(eq - bk) + ' en la mesa' : ''}). Para ${m === 'cash' ? S.n : CN(curCtx)}: ${Math.floor(n)} ${m === 'cash' ? 'buy-ins' : 'entradas'}, ${stT}. Toca para ver las reglas.`;
+    num.textContent = usd(bk); const chip = $('bankchip'); chip.className = 'bankchip ' + st; chip.title = `Tu banca total: ${usd(eq)} (${usd(bk)} en el bolsillo${sat ? ' + ' + usd(eq - bk) + ' en la mesa' : ''}). Para ${m === 'cash' ? S.n : CN(curCtx)}: ${Math.floor(n)} ${m === 'cash' ? 'buy-ins' : 'entradas'}, ${stT}. `;
     const sess = !tour && T && T.net <= -300;
     const rows = STAKES.map((s, k) => { const c = bankRec('cash', k), a = bankRec('sng', k), q = bankRec('mtt', k), w = null; return `<tr class="${k === i ? 'cur' : ''}"><td><b>${s.n}</b></td><td>${usd(c.unit)}</td><td>${usd(c.min)}</td><td>${usd(c.rec)}</td><td>${usd(a.unit)} / ${usd(a.rec)}</td><td>${usd(q.unit)} / ${usd(q.rec)}</td></tr>`; }).join('');
     $('bank-body').innerHTML = `<p class="small"><b>Ahora:</b> ${usd(eq)} en total (${usd(bk)} en el bolsillo${sat ? ' y ' + usd(eq - bk) + ' en la mesa' : ''}). ${Math.floor(n)} ${m === 'cash' ? 'buy-ins de ' + S.n : 'entradas de ' + CN(curCtx)} · <span class="bk ${st}">${stT}</span>${sess ? ' · <span class="bk bad">stop-loss: para hoy</span>' : ''}</p>
@@ -4705,6 +4727,39 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     for (let i = 0; i <= mx; i++) { const E = bankRec(lbFmt, i).unit; if (allowed(lbFmt, i) && E * (lbFmt === 'cash' ? lbTables : 1) <= pocket + 1e-9) best = i; }
     if (best < 0) { showLobby(true); return; } lbPlay(lbFmt, best);
   }
+  /* cada límite tiene su sala; "Tu mesa" deja cambiar borde, logo y fichas (se desbloquean por nivel) */
+  const SALAS = [['Club de barrio', '♣', ['#2c6b52', '#1b4a37', '#0f2f23'], ['#2a2521', '#15120f', '#0a0908', '#6b4a2c']],
+    ['Salón azul', '♦', ['#2d5f8a', '#1e3f5e', '#102338'], ['#1d2026', '#0f1114', '#060708', '#9aa4ae']],
+    ['Casino rojo', '♥', ['#7a2f3d', '#552031', '#2e121c'], ['#231a17', '#120d0b', '#070504', '#c9a24a']],
+    ['Sala esmeralda', '♠', ['#1f8f5a', '#13603b', '#08341f'], ['#4a2316', '#2a130b', '#140804', '#d8b65e']],
+    ['Noche púrpura', '★', ['#5a3a86', '#3d2760', '#1f1236'], ['#1a1720', '#0e0c12', '#060508', '#c9a24a']],
+    ['High roller', '♛', ['#2c2c30', '#1c1c20', '#0c0c0e'], ['#3a2c12', '#1e160a', '#0c0904', '#e8c766']]];
+  const RAILS = [['Según el límite'], ['Madera', '#3a2a1c', '#1f160e', '#0d0905', '#7a5232'], ['Cuero negro', '#1d2026', '#0f1114', '#060708', '#9aa4ae'], ['Caoba', '#4a2316', '#2a130b', '#140804', '#d8b65e'], ['Marfil', '#d8d0bf', '#a89f8b', '#6e6758', '#5a4a2c'], ['Carbono', '#2a2d33', '#16181c', '#08090b', '#3fb0d8'], ['Oro', '#8f7326', '#5c4914', '#2e2408', '#ffe08a']];
+  const EMBS = [['Según el límite'], ['Sin logo', ''], ['Pica', '♠'], ['Corazón', '♥'], ['Diamante', '♦'], ['Trébol', '♣'], ['Estrella', '★'], ['Corona', '♛']];
+  const CHIPS = [['Clásicas'], ['Lisas'], ['Casino'], ['Pastel'], ['Negro y oro'], ['Neón']];
+  const LOOKN = [['Borde de la mesa', 'rail', RAILS], ['Logo del centro', 'emb', EMBS], ['Fichas', 'chips', CHIPS]];
+  const LUNL = { rail: [0, 0, 3, 7, 12, 20, 35], emb: [0, 0, 2, 4, 6, 9, 15, 25], chips: [0, 4, 8, 13, 18, 28] };
+  let LOOK = { rail: 0, emb: 0, chips: 0 }; try { Object.assign(LOOK, JSON.parse(localStorage.getItem('nl2_look') || '{}')); } catch (e) { }
+  let salaK = '';
+  function embUrl(sym, sub) {
+    const t = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130'><text x='100' y='84' text-anchor='middle' font-family='Georgia,serif' font-size='92' fill='#fff' fill-opacity='.075'>${sym}</text>${sub ? `<text x='100' y='122' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='19' letter-spacing='7' fill='#fff' fill-opacity='.1'>${sub}</text>` : ''}</svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(t)}")`;
+  }
+  function salaApply() {
+    const f = $('felt'); if (!f) return; const i = Math.max(0, Math.min(SALAS.length - 1, curStake | 0)), fd = document.documentElement.dataset.feltdef !== '0';
+    let L = 1; try { L = PROG.ladInfo().L; } catch (e) { } const LK = {}; ['rail', 'emb', 'chips'].forEach(q => { const v = LOOK[q] | 0; LK[q] = ((LUNL[q] || [])[v] || 0) <= L ? v : 0; });
+    const k = [i, fd, LK.rail, LK.emb, LK.chips].join('|'); if (k === salaK) return; salaK = k; const S = SALAS[i], st = f.style;
+    ['--f1', '--f2', '--f3'].forEach((v, j) => fd ? st.setProperty(v, S[2][j]) : st.removeProperty(v));
+    const r = RAILS[LK.rail] && LK.rail ? RAILS[LK.rail].slice(1) : S[3]; ['--r1', '--r2', '--r3', '--trim'].forEach((v, j) => st.setProperty(v, r[j]));
+    const e = LK.emb && EMBS[LK.emb] ? EMBS[LK.emb][1] : S[1]; st.setProperty('--emb', e ? embUrl(e + '︎', LK.emb ? '' : STAKES[i].n) : 'none');
+    f.dataset.chips = LK.chips; f.dataset.sala = i; f.title = 'Mesa: ' + S[0];
+  }
+  function lookRows() {
+    const box = $('av-look'); if (!box) return; const L = PROG.ladInfo().L;
+    box.innerHTML = LOOKN.map(q => { const lk = (LUNL[q[1]] || []).filter(v => v > L), nx = lk.length ? Math.min.apply(null, lk) : 0, v0 = (LOOK[q[1]] | 0) % q[2].length, v = ((LUNL[q[1]] || [])[v0] || 0) <= L ? v0 : 0; return `<div class="avr"><span>${q[0]}${nx ? ` <small>· Nv ${nx} desbloquea más</small>` : ''}</span><button type="button" data-l="${q[1]}" data-d="-1" aria-label="${q[0]} anterior">◀</button><b>${q[2][v][0]}</b><button type="button" data-l="${q[1]}" data-d="1" aria-label="${q[0]} siguiente">▶</button></div>`; }).join('');
+    box.querySelectorAll('button').forEach(b => b.onclick = () => { const q = LOOKN.find(z => z[1] === b.dataset.l), n = q[2].length, d = +b.dataset.d; let v = LOOK[q[1]] | 0; for (let k = 0; k < n; k++) { v = (v + d + n) % n; if (((LUNL[q[1]] || [])[v] || 0) <= L) break; } LOOK[q[1]] = v; try { localStorage.setItem('nl2_look', JSON.stringify(LOOK)); } catch (e) { } salaApply(); lookRows(); });
+  }
+  setInterval(() => { try { salaApply(); } catch (e) { } }, 500);
   setInterval(updLeave, 400);
   $('tb-leave').onclick = () => {
     const b = $('tb-leave'), inT = tour && tour.bought && !tour.over, seated = curMode === 'cash' && !tour && (sat || SLOT.some(s => s.sat));
@@ -4844,8 +4899,8 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   function stackH(v) {
     let rem = Math.round(v); if (rem < 1) return ''; const parts = []; let tot = 0;
     for (let i = 0; i < DEN.length; i++) { const d = DEN[i], n = Math.min(30, i === DEN.length - 1 ? rem : Math.floor(rem * d[2] / d[0])); if (n < 1) continue; rem -= n * d[0]; parts.push([d[1], n]); tot += n; }
-    const H = Math.max(6, Math.ceil(tot / 3)); let cols = '';
-    parts.forEach(p => { let n = p[1]; while (n > 0) { const k = Math.min(H, n); cols += `<b class="tw ${p[0]}" style="--n:${k}"></b>`; n -= k; } });
+    const H = Math.min(10, Math.max(5, Math.ceil(tot / 4))); let cols = '', nt = 0;
+    parts.forEach(p => { let n = p[1]; while (n > 0 && nt < 5) { nt++; const k = Math.min(H, n); cols += `<b class="tw ${p[0]}" style="--n:${k}"></b>`; n -= k; } });
     return `<div class="cs">${cols}</div>`;
   }
   const felt = $('felt'), seatEl = [], betEl = [], dealerEl = document.createElement('div');
@@ -5155,8 +5210,8 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   }
 
   /* ---------- personajes: pixel art 24x24 ---------- */
-  const AVC = { skin: ['#f6d3b3', '#eab98f', '#d49a6a', '#b97a4e', '#8d5a36', '#6a3f24', '#f1c6a0', '#4e2e1a'], hc: ['#15100b', '#3a2312', '#6b4423', '#a56b2c', '#d9b25b', '#b8b8b8', '#8a2a1c', '#2c4a7a', '#7a3a8a', '#e8e8e0', '#c0392b', '#2f7a58'], sc: ['#b33a3a', '#2f6aa8', '#3d8a4f', '#caa23a', '#6a3d9a', '#d97a2b', '#2a2a2a', '#d8d8d0', '#1f7a7a', '#8a4a2a', '#c05a8a', '#44546a'], bg: ['#35261a', '#1f3a2e', '#2c3050', '#4a2323', '#263c47', '#3a2d4a', '#4a3c1f', '#242424'] };
-  const AVN = [['Piel', 'skin', 8], ['Cara', 'face', 3], ['Pelo', 'hair', 14], ['Color de pelo', 'hc', 12], ['Barba', 'beard', 8], ['Ojos', 'eyes', 6], ['Cejas', 'brow', 4], ['Nariz', 'nose', 3], ['Boca', 'mouth', 5], ['Lentes', 'glasses', 6], ['Sombrero', 'hat', 8], ['Orejas (therian)', 'ears', 4], ['Ropa', 'clothes', 7], ['Color de ropa', 'sc', 12], ['Extra', 'extra', 8], ['Fondo', 'bg', 8]];
+  const AVC = { skin: ['#f6d3b3', '#eab98f', '#d49a6a', '#b97a4e', '#8d5a36', '#6a3f24', '#f1c6a0', '#4e2e1a'], hc: ['#15100b', '#3a2312', '#6b4423', '#a56b2c', '#d9b25b', '#b8b8b8', '#8a2a1c', '#2c4a7a', '#7a3a8a', '#e8e8e0', '#c0392b', '#2f7a58', '#ff6fae', '#43c6db', '#9b59ff', '#ff8c1a', '#7fd36b', '#f2f2f2'], sc: ['#b33a3a', '#2f6aa8', '#3d8a4f', '#caa23a', '#6a3d9a', '#d97a2b', '#2a2a2a', '#d8d8d0', '#1f7a7a', '#8a4a2a', '#c05a8a', '#44546a', '#e0245e', '#18b4c8', '#8bc34a', '#ffb300', '#5c6bc0', '#111111'], bg: ['#35261a', '#1f3a2e', '#2c3050', '#4a2323', '#263c47', '#3a2d4a', '#4a3c1f', '#242424', '#5a1f3a', '#1f4a5a', '#0f3d2a', '#5a4a12', '#2a1f5a', '#6a2a14'] };
+  const AVN = [['Piel', 'skin', 8], ['Cara', 'face', 3], ['Pelo', 'hair', 20], ['Color de pelo', 'hc', 18], ['Barba', 'beard', 8], ['Ojos', 'eyes', 8], ['Cejas', 'brow', 4], ['Nariz', 'nose', 3], ['Boca', 'mouth', 7], ['Lentes', 'glasses', 9], ['Sombrero', 'hat', 14], ['Orejas (therian)', 'ears', 7], ['Ropa', 'clothes', 13], ['Color de ropa', 'sc', 18], ['Extra', 'extra', 13], ['Fondo', 'bg', 14]];
   function mixc(h, f) { const n = parseInt(h.slice(1), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255; const m = f < 0 ? 0 : 255, a = Math.abs(f); r = Math.round(r + (m - r) * a); g = Math.round(g + (m - g) * a); b = Math.round(b + (m - b) * a); return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1); }
   const AVB = { shark: { hat: [0, 0, 7, 7, 4], clothes: [1, 1, 2], glasses: [0, 4, 4, 3], extra: [0, 5, 5, 1] }, fish: { hat: [0, 1, 1, 2, 3, 6], clothes: [0, 6, 6, 3], glasses: [0, 0, 0, 5], extra: [0, 3, 4, 4, 2] }, nit: { hat: [0, 0, 0, 2], clothes: [3, 3, 2, 1], glasses: [1, 2, 1, 0, 0], extra: [0, 0, 3] }, lag: { hat: [0, 1, 1, 4, 6], clothes: [0, 4, 4, 2], glasses: [4, 3, 0], extra: [1, 1, 7, 0, 2] }, reg: { hat: [0, 0, 1, 7], clothes: [1, 1, 0, 3, 5], glasses: [0, 0, 2, 1], extra: [0, 5, 5, 0] }, tag: { hat: [0, 0, 0, 1], clothes: [2, 3, 3, 0, 5], glasses: [0, 0, 2, 1], extra: [0, 0, 6] }, station: { hat: [0, 2, 3, 6], clothes: [0, 4, 6, 3], glasses: [0, 0, 5], extra: [0, 4, 3, 2] } };
   function genAv(id, kind) {
@@ -5171,7 +5226,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   const HERO_OPP = { id: -1, get name() { return HNAME; }, get av() { return heroAv; }, country: 'Perú', traits: [] };
   let AVK = 0;
   function avSvg(a, fg) {
-    const sk = AVC.skin[a.skin % 8], skd = mixc(sk, -.18), skl = mixc(sk, .12), hc = AVC.hair ? '' : '', H = AVC.hc[a.hc % 12], Hd = mixc(H, -.3), Hl = mixc(H, .25), sc = AVC.sc[a.sc % 12], scd = mixc(sc, -.25), bg = AVC.bg[a.bg % 8];
+    const sk = AVC.skin[a.skin % 8], skd = mixc(sk, -.18), skl = mixc(sk, .12), hc = AVC.hair ? '' : '', H = AVC.hc[a.hc % AVC.hc.length], Hd = mixc(H, -.3), Hl = mixc(H, .25), sc = AVC.sc[a.sc % AVC.sc.length], scd = mixc(sc, -.25), bg = AVC.bg[a.bg % AVC.bg.length];
     const G = { bg: '', b1: '', e: '', p: '', b2: '', m: '', b3: '' }; let cur = 'bg';
     const R = (x, y, w, h, c, o) => { G[cur] += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"${o ? ` opacity="${o}"` : ''}/>`; };
     if (!fg) { R(0, 0, 24, 24, bg); R(0, 15, 24, 9, mixc(bg, .1)); R(2, 2, 3, 1, mixc(bg, .12)); R(19, 4, 2, 1, mixc(bg, .12)); }
@@ -5179,6 +5234,8 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     const hr = a.hair, hat = a.hat, face = a.face;
     // pelo trasero
     if (hr === 5) R(6, 5, 12, 14, H); if (hr === 6) { R(16, 6, 3, 9, H); R(17, 14, 2, 2, Hd); } if (hr === 8) { R(4, 3, 16, 9, H); R(3, 5, 1, 5, H); R(20, 5, 1, 5, H); } if (hr === 9) { R(5, 3, 14, 8, H); R(4, 5, 1, 4, H); R(19, 5, 1, 4, H); } if (hr === 11) R(6, 5, 12, 10, H); if (hr === 13) { R(6, 8, 2, 11, H); R(16, 8, 2, 11, H); }
+    if (hr === 14) { R(4, 1, 16, 11, H); R(3, 3, 1, 7, H); R(20, 3, 1, 7, H); }
+    if (hr === 19) { R(6, 5, 2, 13, H); R(16, 5, 2, 13, H); for (let y = 7; y < 18; y += 2) { R(6, y, 2, 1, Hd); R(16, y, 2, 1, Hd); } }
     // ropa
     R(4, 18, 16, 6, sc); R(3, 20, 1, 4, sc); R(20, 20, 1, 4, sc); R(4, 18, 16, 1, mixc(sc, .15)); R(4, 22, 16, 2, scd, .5);
     const cl = a.clothes;
@@ -5188,6 +5245,12 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     if (cl === 4) { R(4, 20, 16, 1, '#ffffff66'); R(4, 22, 16, 1, '#ffffff66'); R(10, 17, 4, 1, scd); }
     if (cl === 5) { R(4, 18, 16, 6, '#e8e8e0'); R(4, 18, 5, 6, '#1d1d1d'); R(15, 18, 5, 6, '#1d1d1d'); R(10, 18, 4, 1, '#a22'); R(9, 18, 1, 1, '#a22'); R(14, 18, 1, 1, '#a22'); R(9, 20, 1, 1, '#d2a94f'); R(14, 20, 1, 1, '#d2a94f'); }
     if (cl === 6) { R(4, 18, 16, 6, sc); [[6, 20], [9, 22], [14, 20], [17, 22], [12, 19], [7, 23], [16, 18]].forEach(q => { R(q[0], q[1], 2, 1, '#f3d9a0'); R(q[0], q[1] - 1, 1, 1, '#e86a8a'); }); }
+    if (cl === 7) { R(6, 16, 3, 3, scd); R(15, 16, 3, 3, scd); R(9, 20, 1, 3, '#e8e8e0'); R(14, 20, 1, 3, '#e8e8e0'); R(8, 22, 8, 2, scd); }
+    if (cl === 8) { R(4, 18, 16, 6, '#f2f2f2'); [6, 10, 14, 18].forEach(x => R(x, 18, 2, 6, sc)); R(10, 17, 4, 1, scd); }
+    if (cl === 9) { R(4, 18, 16, 6, '#1b1b1f'); R(10, 18, 4, 6, sc); R(9, 18, 1, 4, '#34343c'); R(14, 18, 1, 4, '#34343c'); R(6, 21, 2, 1, '#b8b8c0'); R(16, 21, 2, 1, '#b8b8c0'); }
+    if (cl === 10) { [[9, 17], [10, 18], [11, 19], [12, 20], [14, 17], [13, 18]].forEach(q => R(q[0], q[1], 2, 1, '#f2e2c8')); R(4, 22, 16, 1, scd); }
+    if (cl === 11) { R(4, 18, 16, 6, '#b8922e'); R(9, 18, 6, 6, '#f4f0ea'); R(11, 18, 2, 1, '#111'); R(8, 18, 1, 6, '#7a5f1c'); R(15, 18, 1, 6, '#7a5f1c'); R(6, 20, 1, 1, '#fff3b0'); R(17, 22, 1, 1, '#fff3b0'); }
+    if (cl === 12) { R(4, 18, 16, 6, '#8a8f99'); R(4, 18, 16, 1, '#c4c9d2'); R(4, 21, 16, 1, '#5d626b'); R(11, 18, 2, 6, '#6d727b'); R(3, 18, 3, 2, '#a3a8b2'); R(18, 18, 3, 2, '#a3a8b2'); R(6, 19, 1, 1, '#e0e4ea'); R(17, 19, 1, 1, '#e0e4ea'); }
     // cuello
     R(10, 15, 4, 4, skd); R(10, 17, 4, 1, mixc(sk, -.32), .6);
     // orejas y cabeza
@@ -5206,6 +5269,8 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
       else if (ey === 2) { R(x, 8, 2, 3, ew); R(x, 9, 2, 1, ed); R(x + (x < 12 ? 0 : 1), 9, 1, 2, ed); }
       else if (ey === 3) { R(x, 9, 2, 1, skd); R(x, 10, 2, 1, ew); R(x + 1, 10, 1, 1, ed); }
       else if (ey === 4) { R(x, 9, 2, 2, ew); R(x, 9, 1, 2, ed); }
+      else if (ey === 6) { R(x, 9, 2, 2, '#9ed04a'); R(x + (x < 12 ? 1 : 0), 9, 1, 2, ed); }
+      else if (ey === 7) { R(x, 9, 2, 2, ew); R(x + 1, 9, 1, 2, '#2f6fd0'); R(x + 1, 10, 1, 1, ed); }
       else { R(x, 9, 2, 2, ew); R(x, 10, 1, 1, ed); R(x + 1, 9, 1, 1, ed); R(x, 11, 2, 1, skd, .6); }
     };
     eye(9); eye(13); cur = 'b2';
@@ -5214,7 +5279,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     const ns = a.nose; if (ns === 0) R(11, 11, 2, 2, skd); if (ns === 1) { R(11, 11, 1, 2, skd); R(12, 12, 1, 1, skd); R(11, 13, 2, 0.01, skd); } if (ns === 2) { R(11, 10, 2, 3, skd); R(10, 12, 4, 1, skd); }
     // boca
     const mo = a.mouth, lip = '#8a3d33'; cur = 'm';
-    if (mo === 0) R(10, 14, 4, 1, lip); if (mo === 1) { R(10, 14, 4, 1, lip); R(9, 13, 1, 1, lip); R(14, 13, 1, 1, lip); } if (mo === 2) { R(10, 14, 4, 1, lip); R(14, 13, 1, 1, lip); } if (mo === 3) { R(10, 14, 4, 1, lip); R(9, 15, 1, 1, lip); R(14, 15, 1, 1, lip); } if (mo === 4) { R(10, 14, 4, 2, '#5a1a14'); R(10, 14, 4, 1, '#f4f0ea'); }
+    if (mo === 0) R(10, 14, 4, 1, lip); if (mo === 1) { R(10, 14, 4, 1, lip); R(9, 13, 1, 1, lip); R(14, 13, 1, 1, lip); } if (mo === 2) { R(10, 14, 4, 1, lip); R(14, 13, 1, 1, lip); } if (mo === 3) { R(10, 14, 4, 1, lip); R(9, 15, 1, 1, lip); R(14, 15, 1, 1, lip); } if (mo === 4) { R(10, 14, 4, 2, '#5a1a14'); R(10, 14, 4, 1, '#f4f0ea'); } if (mo === 5) { R(10, 14, 4, 1, lip); R(11, 15, 2, 1, '#e0607a'); } if (mo === 6) { R(10, 14, 4, 1, lip); R(10, 15, 1, 1, '#f4f0ea'); R(13, 15, 1, 1, '#f4f0ea'); }
     // barba
     cur = 'b3'; const bd = a.beard;
     if (bd === 1) R(7, 12, 10, 4, H, .3); if (bd === 2) R(9, 13, 6, 1, H); if (bd === 3) { R(10, 15, 4, 2, H); R(9, 13, 6, 1, H); } if (bd === 4) { R(7, 11, 2, 5, H); R(15, 11, 2, 5, H); R(8, 15, 8, 2, H); R(9, 13, 6, 1, H); } if (bd === 5) { R(7, 11, 2, 5, H); R(15, 11, 2, 5, H); R(8, 15, 8, 2, H); R(9, 17, 6, 3, H); R(9, 13, 6, 1, H); } if (bd === 6) R(11, 15, 2, 1, H); if (bd === 7) { R(8, 13, 8, 1, H); R(7, 12, 1, 2, H); R(16, 12, 1, 2, H); }
@@ -5232,6 +5297,12 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     if (hr === 11) { R(7, 4, 10, 3, H); R(6, 5, 1, 9, H); R(17, 5, 1, 9, H); R(7, 6, 10, 1, H); R(8, 4, 3, 1, Hl); }
     if (hr === 12) { R(6, 4, 2, 5, H); R(16, 4, 2, 5, H); R(8, 3, 8, 1, H); R(8, 2, 1, 1, H, 0); }
     if (hr === 13) { R(7, 3, 10, 3, H); R(6, 4, 1, 4, H); R(17, 4, 1, 4, H); R(6, 11, 2, 1, Hd); R(16, 11, 2, 1, Hd); R(6, 15, 2, 1, Hd); R(16, 15, 2, 1, Hd); }
+    if (hr === 14) { R(6, 2, 12, 4, H); R(5, 3, 1, 6, H); R(18, 3, 1, 6, H); R(8, 2, 2, 1, Hl); R(13, 3, 2, 1, Hl); }
+    if (hr === 15) { R(7, 3, 10, 3, H); R(6, 4, 1, 4, H); R(17, 4, 1, 4, H); R(10, 0, 4, 3, H); R(11, 0, 2, 1, Hl); R(10, 3, 4, 1, Hd); }
+    if (hr === 16) { R(7, 3, 10, 3, H); R(6, 4, 1, 5, H); R(17, 4, 1, 5, H); R(3, 6, 3, 6, H); R(18, 6, 3, 6, H); R(4, 12, 2, 2, H); R(18, 12, 2, 2, H); R(5, 6, 1, 1, '#e86a8a'); R(18, 6, 1, 1, '#e86a8a'); }
+    if (hr === 17) { R(7, 3, 10, 2, H); R(6, 4, 1, 4, H); R(17, 4, 1, 3, H); R(7, 5, 7, 2, H); R(7, 7, 4, 1, H); R(9, 3, 4, 1, Hl); }
+    if (hr === 18) { R(7, 4, 10, 2, H, .6); R(6, 5, 1, 3, H, .6); R(17, 5, 1, 3, H, .6); R(13, 4, 1, 2, skl); }
+    if (hr === 19) { R(7, 3, 10, 3, H); R(11, 3, 1, 3, Hd); R(6, 4, 1, 4, H); R(17, 4, 1, 4, H); R(8, 3, 2, 1, Hl); }
     // lentes
     const gl = a.glasses, fr = '#1d1d22';
     if (gl === 1) { R(8, 8, 4, 1, fr); R(8, 11, 4, 1, fr); R(8, 8, 1, 4, fr); R(11, 8, 1, 4, fr); R(12, 9, 1, 1, fr); R(13, 8, 4, 1, fr); R(13, 11, 4, 1, fr); R(13, 8, 1, 4, fr); R(16, 8, 1, 4, fr); }
@@ -5244,14 +5315,24 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     if (ex === 1) { R(6, 12, 1, 1, '#e6c26a'); R(6, 13, 1, 1, '#e6c26a', .6); } if (ex === 2) { R(14, 6, 1, 6, '#c97a6a'); R(13, 8, 3, 1, '#c97a6a'); } if (ex === 3) R(14, 12, 1, 1, '#3a2418'); if (ex === 4) { [[8, 11], [10, 12], [14, 11], [15, 12], [9, 12]].forEach(q => R(q[0], q[1], 1, 1, mixc(sk, -.32))); }
     if (ex === 5) { R(6, 3, 12, 1, '#2a2a30'); R(5, 4, 1, 6, '#2a2a30'); R(18, 4, 1, 6, '#2a2a30'); R(4, 8, 3, 4, '#3a3a44'); R(17, 8, 3, 4, '#3a3a44'); R(4, 9, 1, 2, '#d33'); R(19, 9, 1, 2, '#d33'); }
     if (ex === 6) { R(9, 18, 6, 1, '#e6c26a'); R(11, 19, 2, 1, '#e6c26a'); R(11, 20, 2, 1, '#caa23a'); } if (ex === 7) { R(9, 5, 4, 1, '#f2e2c8'); R(10, 4, 2, 3, '#f2e2c8'); R(11, 5, 1, 1, '#c33', .6); }
+    if (gl === 6) { [9, 14].forEach(x => { R(x, 8, 2, 1, fr); R(x - 1, 9, 1, 2, fr); R(x + 2, 9, 1, 2, fr); R(x, 11, 2, 1, fr); }); R(12, 9, 1, 1, fr); }
+    if (gl === 7) { [8, 13].forEach(x => { R(x, 8, 4, 2, '#e0245e'); R(x + 1, 10, 2, 1, '#e0245e'); R(x, 8, 1, 1, '#ff8fb0'); }); R(12, 8, 1, 1, '#7a1030'); }
+    if (gl === 8) { R(7, 8, 11, 3, '#1b1b22'); R(6, 8, 1, 1, '#1b1b22'); R(18, 9, 1, 1, '#1b1b22'); R(9, 9, 2, 1, ew); R(13, 9, 2, 1, ew); R(10, 9, 1, 1, ed); R(14, 9, 1, 1, ed); }
+    if (ex === 8) { R(6, 12, 1, 1, '#e6c26a'); R(17, 12, 1, 1, '#e6c26a'); R(6, 13, 1, 1, '#e6c26a', .6); R(17, 13, 1, 1, '#e6c26a', .6); }
+    if (ex === 9) { R(8, 12, 3, 1, '#d7192d'); R(13, 12, 3, 1, '#d7192d'); R(8, 13, 2, 1, '#f2f2f2'); R(14, 13, 2, 1, '#f2f2f2'); }
+    if (ex === 10) { R(8, 18, 8, 1, '#e6c26a'); R(9, 19, 6, 1, '#e6c26a'); R(11, 20, 2, 2, '#d2a94f'); R(11, 20, 1, 1, '#fff3b0'); }
+    if (ex === 11) { R(8, 12, 2, 1, '#f08a8a', .6); R(14, 12, 2, 1, '#f08a8a', .6); }
+    if (ex === 12) { R(16, 12, 1, 1, '#2a2a6a'); R(15, 13, 3, 1, '#2a2a6a'); R(16, 14, 1, 1, '#2a2a6a'); }
     // orejas therian: 1 gato, 2 lobo, 3 zorro
     const ea = a.ears | 0;
-    if (ea) {
+    if (ea >= 1 && ea <= 3) {
       const ec = ea === 3 ? '#e07a2b' : ea === 2 ? '#a3a3ad' : '#efefef', ei = ea === 3 ? '#fff4e6' : ea === 2 ? '#5d5d66' : '#f29db0', t = ea === 2 ? 1 : 2;
       R(7, t, 2, 1, ec); R(6, t + 1, 4, 1, ec); R(6, t + 2, 5, 2, ec); R(7, t + 1, 2, 2, ei);
       R(15, t, 2, 1, ec); R(14, t + 1, 4, 1, ec); R(13, t + 2, 5, 2, ec); R(15, t + 1, 2, 2, ei);
       R(6, t + 1, 1, 1, mixc(ec, -.3)); R(17, t + 1, 1, 1, mixc(ec, -.3));
     }
+    if (ea === 4) { R(7, 0, 2, 4, '#f2f2f2'); R(15, 0, 2, 4, '#f2f2f2'); R(8, 1, 1, 2, '#f29db0'); R(15, 1, 1, 2, '#f29db0'); }
+    if (ea === 5 || ea === 6) { const c = ea === 5 ? '#7a4a2a' : '#1b1b1f', ci = ea === 5 ? '#c08a5a' : '#45454d'; R(6, 2, 3, 3, c); R(15, 2, 3, 3, c); R(7, 3, 1, 1, ci); R(16, 3, 1, 1, ci); }
     // sombreros
     const hcol = AVC.sc[(a.sc + 5) % 12], hd = mixc(hcol, -.3);
     if (hat === 1) { R(6, 3, 12, 3, hcol); R(7, 2, 10, 1, hcol); R(13, 5, 7, 2, hd); R(6, 5, 7, 1, hd); R(11, 2, 2, 1, mixc(hcol, .3)); }
@@ -5261,6 +5342,12 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     if (hat === 5) { R(6, 4, 12, 1, '#2f7a4a'); R(5, 5, 14, 2, '#2f7a4a'); R(5, 7, 14, 1, '#1d4f30'); R(5, 4, 1, 1, '#2f7a4a'); R(18, 4, 1, 1, '#2f7a4a'); }
     if (hat === 6) { R(7, 5, 10, 1, hcol); R(7, 4, 10, 1, hd); }
     if (hat === 7) { R(5, 3, 14, 3, '#3a3f4a'); R(5, 4, 2, 12, '#3a3f4a'); R(17, 4, 2, 12, '#3a3f4a'); R(6, 3, 12, 1, '#4a505c'); R(8, 6, 8, 1, '#2a2e36'); }
+    if (hat === 8) { R(7, 2, 10, 3, '#e2b83a'); R(7, 0, 1, 2, '#e2b83a'); R(11, 0, 2, 2, '#e2b83a'); R(16, 0, 1, 2, '#e2b83a'); R(9, 1, 1, 1, '#e2b83a'); R(14, 1, 1, 1, '#e2b83a'); R(9, 3, 1, 1, '#d2334a'); R(12, 3, 1, 1, '#3f7fdf'); R(14, 3, 1, 1, '#3fbf7f'); R(7, 4, 10, 1, '#a8851f'); }
+    if (hat === 9) { R(6, 2, 12, 4, hcol); R(7, 1, 10, 1, hcol); R(10, 4, 4, 2, hd); R(11, 5, 2, 1, '#e8e8e0'); }
+    if (hat === 10) { R(6, 2, 12, 4, hcol); R(6, 3, 12, 1, mixc(hcol, .25)); R(6, 5, 12, 2, hd); R(11, 0, 2, 2, '#f2f2f2'); }
+    if (hat === 11) { R(7, 2, 10, 1, '#26262b'); R(6, 3, 1, 5, '#26262b'); R(17, 3, 1, 5, '#26262b'); R(4, 8, 3, 4, '#d7192d'); R(17, 8, 3, 4, '#d7192d'); R(4, 9, 1, 2, '#26262b'); R(19, 9, 1, 2, '#26262b'); }
+    if (hat === 12) { R(6, 3, 12, 3, '#c0392b'); R(6, 4, 12, 1, '#e86a5a'); R(8, 3, 1, 1, '#fff'); R(12, 4, 1, 1, '#fff'); R(15, 3, 1, 1, '#fff'); R(17, 5, 3, 2, '#a32d22'); }
+    if (hat === 13) { R(4, 6, 16, 1, '#141417'); R(7, 0, 10, 6, '#1d1d22'); R(7, 4, 10, 1, '#d7192d'); R(8, 0, 2, 4, '#2c2c33'); }
     // caras alternativas (risa, ojos felices, tristeza): ocultas salvo en los asientos de la mesa
     let L = '', E = '', S = ''; const P = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
     L = P(10, 13, 4, 3, '#5a1a14') + P(10, 13, 4, 1, '#f4f0ea') + P(9, 13, 1, 1, lip) + P(14, 13, 1, 1, lip) + P(11, 15, 2, 1, '#c4574a');
@@ -5270,9 +5357,9 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     return `<svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><defs><clipPath id="avb${++AVK}"><circle cx="12" cy="12" r="12"/></clipPath><clipPath id="avc${AVK}"><circle cx="12" cy="12" r="12"/></clipPath></defs><g clip-path="url(#avb${AVK})">${G.bg}</g><g clip-path="url(#avc${AVK})"><g class="avch">${G.b1}<g class="ave"><g class="avew">${G.e}</g><g class="avpu">${G.p}</g></g><g class="aveh">${eyeCover}${E}</g>${G.b2}<g class="avm">${G.m}</g><g class="avml">${P(9, 13, 6, 4, sk)}${L}</g><g class="avms">${P(9, 13, 6, 3, sk)}${S}</g>${G.b3}</g></g></svg>`;
   }
 
-  const UNL = { hair: [0, 0, 0, 2, 4, 6, 9, 12, 15, 18, 22, 27, 33, 40], hc: [0, 0, 0, 0, 3, 6, 10, 14, 20, 26, 32, 38], beard: [0, 0, 0, 3, 5, 8, 13, 19], eyes: [0, 0, 0, 4, 9, 16], brow: [0, 0, 0, 6], mouth: [0, 0, 0, 7, 14], glasses: [0, 2, 5, 11, 17, 24], hat: [0, 3, 6, 10, 15, 20, 28, 36], clothes: [0, 0, 4, 7, 12, 19, 30], sc: [0, 0, 0, 0, 5, 9, 13, 17, 23, 29, 35, 41], extra: [0, 5, 8, 12, 16, 21, 27, 45], bg: [0, 0, 5, 10, 15, 22, 31, 42] };
+  const UNL = { hair: [0, 0, 0, 2, 4, 6, 9, 12, 15, 18, 22, 27, 33, 40, 8, 14, 21, 29, 37, 48], hc: [0, 0, 0, 0, 3, 6, 10, 14, 20, 26, 32, 38, 7, 12, 18, 25, 34, 46], beard: [0, 0, 0, 3, 5, 8, 13, 19], eyes: [0, 0, 0, 4, 9, 16, 11, 24], brow: [0, 0, 0, 6], mouth: [0, 0, 0, 7, 14, 10, 20], glasses: [0, 2, 5, 11, 17, 24, 13, 26, 39], hat: [0, 3, 6, 10, 15, 20, 28, 36, 50, 7, 11, 23, 14, 33], ears: [0, 0, 0, 0, 6, 12, 19], clothes: [0, 0, 4, 7, 12, 19, 30, 9, 16, 24, 28, 38, 52], sc: [0, 0, 0, 0, 5, 9, 13, 17, 23, 29, 35, 41, 6, 11, 16, 21, 27, 33], extra: [0, 5, 8, 12, 16, 21, 27, 45, 4, 18, 26, 3, 31], bg: [0, 0, 5, 10, 15, 22, 31, 42, 3, 8, 13, 19, 26, 36] };
   const unl = (k, i) => (k === 'hair' && HGEN === 'm' && (i === 5 || i === 8 || i === 9)) ? 0 : ((UNL[k] || [])[i] || 0);
-  const NMS = { hair: 'peinado', hc: 'color de pelo', beard: 'barba', eyes: 'ojos', brow: 'cejas', mouth: 'boca', glasses: 'lentes', hat: 'sombrero', clothes: 'ropa', sc: 'color de ropa', extra: 'extra', bg: 'fondo' };
+  const NMS = { hair: 'peinado', hc: 'color de pelo', beard: 'barba', eyes: 'ojos', brow: 'cejas', mouth: 'boca', glasses: 'lentes', hat: 'sombrero', clothes: 'ropa', sc: 'color de ropa', extra: 'extra', bg: 'fondo', ears: 'orejas therian' };
   let lvSeen = +(localStorage.getItem('nl2_lvseen') || 0);
   function lvCheck() {
     try {
@@ -5309,7 +5396,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   });
   function avFixHair() { try { if (HGEN !== 'm' && [5, 8, 9].indexOf(heroAv.hair) >= 0 && unl('hair', heroAv.hair) > PROG.ladInfo().L) { heroAv.hair = 2; avSave(); } } catch (e) { } }
   setTimeout(avFixHair, 0);
-  function avOpen() { avFixHair(); heroAv.ears = heroAv.ears | 0; avRows(); avIdSync(); $('av-nmsg').textContent = 'De 3 a 14 letras o números.'; $('av-nmsg').className = ''; $('avmodal').hidden = false; $('av-x').focus(); }
+  function avOpen() { try { lookRows(); } catch (e) { } avFixHair(); heroAv.ears = heroAv.ears | 0; avRows(); avIdSync(); $('av-nmsg').textContent = 'De 3 a 14 letras o números.'; $('av-nmsg').className = ''; $('avmodal').hidden = false; $('av-x').focus(); }
   const DS = 5, withDS = fn => { const c = curStake; curStake = DS; try { return fn(); } finally { curStake = c; } };
   let DEMO = false, demoHero = null, demoTm = 0, demoBtn = 0, SPEC = false, revealNow = false, showMap = {}, heroShown = [], winInfo = null; const popAt = {}, talkAt = {};
   const popOn = s => popAt[s] && Date.now() - popAt[s].t < popAt[s].d, talkOn = s => talkAt[s] && Date.now() < talkAt[s];
@@ -6082,7 +6169,6 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     $('tb-errs').innerHTML = T.errs.length ? T.errs.map(e => `<li>${e}</li>`).join('') : '<li>Todavía ninguno.</li>';
     $('tb-mini').textContent = `${T.hands} manos · ${fmt(T.net)} BB · ${T.dec ? Math.round(T.ok / T.dec * 100) : 0}% bien`;
   }
-  $('tb-reset').onclick = () => { T = blankT(); CTX[curCtx] = T; tsave(); renderT(); };
   $('tb-types').onchange = () => { if (lastSn) render(lastSn, {}); };
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
@@ -6180,7 +6266,7 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
     const item = id => IT.find(x => x[0] === id);
     function applyEq() {
       const f = item('felt:' + P.eq.felt) || IT[0], h = item('hat:' + P.eq.hat) || item('hat:brown'), r = document.documentElement.style, bk = item('back:' + (P.eq.back || 'red')) || item('back:red'), fr = item('frame:' + (P.eq.frame || 'gold')) || item('frame:gold');
-      r.setProperty('--f1', f[4][0]); r.setProperty('--f2', f[4][1]); r.setProperty('--f3', f[4][2]); r.setProperty('--hat', h[4]); r.setProperty('--cbf', bk[4]); r.setProperty('--frm', fr[4]);
+      document.documentElement.dataset.feltdef = f[0] === 'felt:green' ? '1' : '0'; r.setProperty('--f1', f[4][0]); r.setProperty('--f2', f[4][1]); r.setProperty('--f3', f[4][2]); r.setProperty('--hat', h[4]); r.setProperty('--cbf', bk[4]); r.setProperty('--frm', fr[4]);
     }
     const titles = () => { const t = []; RANKS.forEach(x => { if (lvlInfo().L >= x[0]) t.push(x[1]); }); Object.keys(PTITLES).forEach(k => { if (P.season.claimed.indexOf(+k) >= 0 || P.owned['title:' + PTITLES[k]]) t.push(PTITLES[k]); }); LAD.forEach((l, i) => { if (i > 0 && P.ladder.i >= i) t.push('Jugador de ' + l[0]); }); Object.keys(P.owned).forEach(k => { if (k.indexOf('title:') === 0 && t.indexOf(k.slice(6)) < 0) t.push(k.slice(6)); }); return t; };
     const curTitle = () => P.eq.title && titles().indexOf(P.eq.title) >= 0 ? gT(P.eq.title) : rankOf(lvlInfo().L);
@@ -6493,7 +6579,6 @@ if (typeof module !== 'undefined') module.exports = { humanTable, effTable, lear
   try { const sv = JSON.parse(localStorage.getItem(modeKey)); if (sv && TSD[sv.m] || (sv && sv.m === 'cash')) { $('tb-mode').value = sv.m; fillStakes(); if (sv.s <= PROG.maxStake()) $('tb-stake').value = String(sv.s); } } catch (e) { }
   fillStakes();
   $('tb-mode').onchange = () => { fillStakes(); askSwitch(); }; $('tb-stake').onchange = () => askSwitch();
-  $('bankchip').onclick = () => { tab('train'); const d = $('bankd'); d.hidden = !d.hidden; if (!d.hidden) { d.open = true; try { d.scrollIntoView({ block: 'nearest' }); } catch (e) { } } };
   $('tb-autoj').onchange = () => { AUTOJ = $('tb-autoj').checked; }; $('tb-tables').onchange = () => askSwitch();
   applyMode(true); $('tb-tables').value = String(SLOT.length); $('mode-table').classList.remove('inlobby');
   setTimeout(() => { try { tourResume(); } catch (e) { } }, 700);
