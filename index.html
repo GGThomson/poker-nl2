@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="nl2-ver" content="c52520f53f">
+<meta name="nl2-ver" content="00c6d79fcd">
 <title>Mesa de práctica NL2</title>
 
 <style>
@@ -1004,8 +1004,8 @@ h2,h3,.cfgwrap>summary,.sidecol summary,.theory>summary,.btn:not(.go),.sz{text-s
 
 .arow .acts .btn.f,.arow .acts .btn.c{background:#0a0706!important;background-image:none!important;border:1px solid #000!important}
 .arow .acts .btn.f{color:#ff5a4a!important}.arow .acts .btn.c{color:#4ade80!important}
-#mode-table.full .tcol:not(:has(.fbs .fb)) .tfloor{grid-column:1/-1}
-#mode-table.full .tcol:not(:has(.fbs .fb)) .fbs{display:none}
+#mode-table.full .tcol:not(.hfb) .tfloor{grid-column:1/-1}
+#mode-table.full .tcol:not(.hfb) .fbs{display:none}
 
 .arow .btn.c::before{background:#4ade80!important;width:24px!important;height:24px!important;display:block!important}
 @media (max-width:640px){#mode-table.full .arow .clock b{font-size:15px}.arow .btn.c::before{width:20px!important;height:20px!important}}
@@ -1020,7 +1020,7 @@ h2,h3,.cfgwrap>summary,.sidecol summary,.theory>summary,.btn:not(.go),.sz{text-s
  #mode-table.full .fbs .fb:nth-child(n+2){display:none!important}
  #mode-table.full .fbs .fb{font-size:13px!important}
  #mode-table.full .actbar{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important}
- #mode-table.full .tcol:not(:has(.fbs .fb)) .tfloor{grid-column:1/-1!important}
+ #mode-table.full .tcol:not(.hfb) .tfloor{grid-column:1/-1!important}
 }
 @media (max-width:759px){
  #mode-table.full .fbs{left:8px!important;right:auto!important;width:auto!important;max-width:calc(100% - 16px);top:46px!important;transition:opacity .2s}
@@ -1044,9 +1044,9 @@ h2,h3,.cfgwrap>summary,.sidecol summary,.theory>summary,.btn:not(.go),.sz{text-s
  #mode-table.full .fbs .fb:nth-child(n+2){display:block}
  #mode-table.full .fbs .recap{display:block!important;font-size:13px;padding:8px 10px!important}
  #mode-table.full .fbs .recap p{margin:3px 0}
- #mode-table.full .tcol:not(:has(.fbs .fb, .fbs .recap, .theory:not([hidden]))) .tfloor{grid-column:1/-1!important}
- #mode-table.full .tcol:has(.fbs .fb, .fbs .recap, .theory:not([hidden])) .tfloor{grid-column:1!important}
- #mode-table.full .tcol:not(:has(.fbs .fb, .fbs .recap)) .fbs{display:none}
+ #mode-table.full .tcol:not(.hany) .tfloor{grid-column:1/-1!important}
+ #mode-table.full .tcol.hany .tfloor{grid-column:1!important}
+ #mode-table.full .tcol:not(.hfr) .fbs{display:none}
 }
 @media (min-width:760px) and (max-width:999px){#mode-table.full .fbs .fb:nth-child(n+2){display:block!important}#mode-table.full .fbs .fb ~ .fb{display:none!important}}
 @media (max-width:759px){#mode-table.full .fbs .fb ~ .fb{display:none}#mode-table.full .fbs .recap{display:none}}
@@ -1143,14 +1143,14 @@ h2,h3,.cfgwrap>summary,.sidecol summary,.theory>summary,.btn:not(.go),.sz{text-s
 @keyframes fbIn{0%{transform:translateX(22px);opacity:0}100%{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.coach,.coach *,.fbwrap.pop .fbs>*{animation:none!important}}
 @media (max-width:640px){.coach{flex-basis:76px;width:76px}.cc-svg{width:76px}.cplate{font-size:9px;padding:2px 6px 1px}}
-.fbwrap:has(#fbs:empty) .coach{display:none}
+.fbwrap.fbe .coach{display:none}
 #mode-table.full .fbwrap{display:contents}
 #mode-table.full .coach{grid-column:2;grid-row:2;align-self:start;justify-self:end;width:84px;flex:none;z-index:5;margin:0;position:static;--arm:-62deg}
 #mode-table.full .cc-svg{width:84px}
 #mode-table.full .cplate{display:none}
 @media (min-width:760px){#mode-table.full .fbs:not(:empty){padding-top:92px}}
 @media (max-width:759px){#mode-table.full .coach{display:none}}
-@media (min-width:760px){#mode-table.full .tcol:not(:has(.fbs .fb, .fbs .recap)) .coach{display:none}}
+@media (min-width:760px){#mode-table.full .tcol:not(.hfr) .coach{display:none}}
 
 .arow .acts .btn.f,.arow .acts .btn.c{border:8px solid transparent!important;border-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAVklEQVR42mNkYGBg4GVn/s9ABPj88y8jIy878/8H7pbEqGdQ2HmcgYmBSFBz5T4DAwMDAwuyoPCmI4zYFGcqScOdTLQNw0kDC67QIGgDLJwJAUZSkwYAzAQVYgHRkHgAAAAASUVORK5CYII=) 4/8px stretch!important;border-radius:0!important;background-clip:padding-box!important;background-image:none!important;background-color:#4b1d17!important;color:#ffe3da!important;min-height:66px!important;padding:0 14px!important;box-shadow:inset 0 3px 0 #ffffff1f,inset 0 -3px 0 #0005!important;image-rendering:pixelated;overflow:visible;text-shadow:1px 1px 0 #000a}
 .arow .acts .btn.c{border-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAVklEQVR42mNkYGBg4GVn/s9ABPj88y8jIy8783+juZnEqGc4lzydgYmBSHB36REGBgYGBhZkwYMxUxixKZbxNIA7mWgbhpMGFlyhQdAGWDgTAoykJg0AFi0VlnVRClMAAAAASUVORK5CYII=) 4/8px stretch!important;background-color:#1f5a3a!important;color:#e0ffe9!important}
@@ -1193,7 +1193,7 @@ h2,h3,.cfgwrap>summary,.sidecol summary,.theory>summary,.btn:not(.go),.sz{text-s
 .actbar .waiting{min-height:0}
 #mode-table.full .actbar{min-height:0}
 @media (max-width:640px){.actbar{min-height:340px}}
-.actbar:has(>.result){min-height:0!important}
+.actbar.hres{min-height:0!important}
 
 /* ===== ambiente: fondo con vida ===== */
 body{background:#120a06!important}
@@ -2779,7 +2779,7 @@ html body #scr .tab i .ic{width:17px;height:17px}
 html body .fbwrap{display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:10px!important}
 html body .fbwrap .fbs{flex:1 1 auto;min-width:0}
 html body .fbwrap aside.coach{display:flex!important;flex-direction:column;align-items:center;order:-1;flex:0 0 68px!important;width:68px!important;position:sticky;top:8px;margin:0!important;transform:none!important;--arm:0deg;align-self:flex-start!important}
-html body .fbwrap:has(#fbs:empty) aside.coach{display:none!important}
+html body .fbwrap.fbe aside.coach{display:none!important}
 html body aside.coach .cc-svg{width:68px!important;height:auto!important;filter:none!important;background:linear-gradient(#2c2c33,#19191d);border:1px solid #36363d;border-radius:12px}
 html body aside.coach .cplate{display:none!important}
 html body .cc-arm{transform-box:view-box;transform-origin:52px 76px}
@@ -2878,12 +2878,12 @@ html body .recap h3{padding-right:0!important}
 /* PC: columna derecha fija (la mesa ya no cambia de tamaño entre manos); botones solo bajo la mesa */
 @media (min-width:760px){
  html body #mode-table.full .tcol{grid-template-columns:minmax(0,1fr) clamp(260px,24vw,340px)!important;grid-template-rows:auto minmax(0,1fr) auto auto!important;gap:10px 14px!important}
- html body #mode-table.full .tcol .tfloor,html body #mode-table.full .tcol:not(:has(.fbs .fb, .fbs .recap, .theory:not([hidden]))) .tfloor,html body #mode-table.full .tcol:has(.fbs .fb, .fbs .recap, .theory:not([hidden])) .tfloor{grid-column:1!important;grid-row:1/3!important}
+ html body #mode-table.full .tcol .tfloor,html body #mode-table.full .tcol:not(.hany) .tfloor,html body #mode-table.full .tcol.hany .tfloor{grid-column:1!important;grid-row:1/3!important}
  html body #mode-table.full .actbar{grid-column:1!important;grid-row:3!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;max-width:none!important}
  html body #mode-table.full .actbar>.arow:only-child,html body #mode-table.full .actbar>.result,html body #mode-table.full .actbar>.waiting{grid-column:1/-1!important}
  html body #mode-table.full .rpbar{grid-column:1!important;grid-row:4!important}
  html body #mode-table.full .theory:not([hidden]){grid-column:2!important;grid-row:1!important}
- html body #mode-table.full .fbs,html body #mode-table.full .tcol:not(:has(.fbs .fb, .fbs .recap)) .fbs{display:flex!important;grid-column:2!important;grid-row:2/5!important;position:static!important;max-height:none!important;background:none!important;border:0!important;padding:0 4px 0 0!important;overflow:auto!important;justify-content:flex-start!important}
+ html body #mode-table.full .fbs,html body #mode-table.full .tcol:not(.hfr) .fbs{display:flex!important;grid-column:2!important;grid-row:2/5!important;position:static!important;max-height:none!important;background:none!important;border:0!important;padding:0 4px 0 0!important;overflow:auto!important;justify-content:flex-start!important}
  html body #mode-table.full .fbs:empty::before{content:"Don Ernesto comenta cada decisión aquí.";display:block;margin-top:8px;padding:14px;border:1px dashed #2e2e34;border-radius:12px;color:var(--tx3);font:600 13px/1.4 var(--body)}
  html body #mode-table.full .fbs .fb.cb,html body #mode-table.full .fbs .recap{display:block!important;flex:0 0 auto}
  html body #mode-table.full #fbs .cb.now::before{display:none}
@@ -5849,7 +5849,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
   function startHand() {
     const fresh = tour ? !tour.bought : !sat;
     if (rp) rpClose(); hn++; playTok++; off = false; thList = [];
-    clearTimer(); clearAuto(); autoPaused = false; if (thinkRaf) { cancelAnimationFrame(thinkRaf); thinkRaf = 0; } if (thinkSeat >= 0) { seatEl[thinkSeat].classList.remove('think', 'low'); thinkSeat = -1; } queue.length = 0; playing = false; labels = {}; lastAsk = null; ended = false; handDecs = []; winners = []; names = {}; heroFolded = false; prevBoard = 0; prevBets = [0, 0, 0, 0, 0, 0]; rebuyNow = false;
+    clearTimer(); clearAuto(); autoPaused = false; if (thinkRaf) { cancelAnimationFrame(thinkRaf); thinkRaf = 0; document.querySelectorAll('.seat .plate').forEach(q => q.style.removeProperty('--p')); } if (thinkSeat >= 0) { seatEl[thinkSeat].classList.remove('think', 'low'); thinkSeat = -1; } queue.length = 0; playing = false; labels = {}; lastAsk = null; ended = false; handDecs = []; winners = []; names = {}; heroFolded = false; prevBoard = 0; prevBets = [0, 0, 0, 0, 0, 0]; rebuyNow = false;
     logEl.innerHTML = ''; H = { n: T.hands + 1, pos: '', hole: [], stack: 100, net: 0, riv: [], acts: [], decs: [], show: '' }; $('fbs').innerHTML = ''; $('theory').hidden = true; $('actbar').innerHTML = '<div class="waiting">Repartiendo…</div>';
     if (!sat && BANK.get() < MINCOST - 1e-9 && !(tour && tour.bought && !tour.over) && eqNow() < MINCOST) { bustBar(); return; }
     if (!tour) {
@@ -5909,12 +5909,12 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
     })();
   }
   function thinkRing(s, dur, done) {
-    thinkSeat = s; const el = seatEl[s], t0 = performance.now(); el.classList.add('think');
+    thinkSeat = s; const el = seatEl[s], pl = el.querySelector('.plate') || el, stp = LOWFX.matches ? 4 : 1, t0 = performance.now(); el.classList.add('think');
     const mx = Math.max(dur + 1500, DEMO ? 20000 : Math.max(8000, (+prefs.time || 15) * 1000));
     const tick = () => {
       const el2 = performance.now() - t0, f = 1 - el2 / mx;
-      if (el2 >= dur) { thinkSeat = -1; el.classList.remove('think', 'low'); el.style.removeProperty('--p'); thinkRaf = 0; done(); return; }
-      const q = Math.round(f * 100); if (q !== el._q) { el._q = q; el.style.setProperty('--p', q); el.classList.toggle('low', f < .3); } thinkRaf = requestAnimationFrame(tick);
+      if (el2 >= dur) { thinkSeat = -1; el.classList.remove('think', 'low'); pl.style.removeProperty('--p'); thinkRaf = 0; done(); return; }
+      const q = Math.round(f * 100 / stp) * stp; if (q !== el._q) { el._q = q; pl.style.setProperty('--p', q); el.classList.toggle('low', f < .3); } thinkRaf = requestAnimationFrame(tick);
     };
     tick();
   }
@@ -6234,6 +6234,24 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
 
   const IDLEK = { fish: { p: .2, g: ['bounce', 'sway', 'look', 'look2', 'lean'], d: 800 }, station: { p: .16, g: ['look', 'nod', 'look2', 'sway'], d: 1000 }, lag: { p: .14, g: ['lean', 'shake', 'bounce', 'look'], d: 700 }, tag: { p: .08, g: ['look', 'nod', 'look2'], d: 1100 }, reg: { p: .065, g: ['look', 'look2', 'nod'], d: 1300 }, nit: { p: .055, g: ['nod', 'look'], d: 1500 }, shark: { p: .06, g: ['look', 'look2'], d: 1700 } };
   const LOWFX = matchMedia('(max-width:759px),(pointer:coarse)');
+  // celular: las texturas (paño, cartas, papel) son dibujos con filtro de ruido que el celular recalculaba
+  // cada vez que aparecía o se movía una carta. Se convierten una vez en imagen fija, que se ve igual.
+  (function () {
+    if (!LOWFX.matches || !window.URL || !document.createElement('canvas').toBlob) return;
+    const RX = /url\("((?:[^"\\]|\\.)*)"\)/g, un = x => x.replace(/\\(.)/g, '$1');
+    const hits = [], srcs = new Set();
+    const walk = L => { for (const r of L) { if (r.cssRules && r.type !== 1) { walk(r.cssRules); continue; } if (r.type !== 1 || !r.style) continue;
+      for (let i = 0; i < r.style.length; i++) { const pr = r.style[i], v = r.style.getPropertyValue(pr); if (v.indexOf('urbulence') < 0) continue;
+        let m, any = false; RX.lastIndex = 0; while ((m = RX.exec(v))) { const u = un(m[1]); if (u.indexOf('data:image/svg') === 0 && u.indexOf('urbulence') > 0) { srcs.add(u); any = true; } }
+        if (any) hits.push([r, pr]); } } };
+    const toPng = src => new Promise(res => { const im = new Image(); im.onload = () => { try { const w = im.naturalWidth || 256, h = im.naturalHeight || 256, c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(im, 0, 0, w, h); c.toBlob(b => res(b ? URL.createObjectURL(b) : null), 'image/png'); } catch (e) { res(null); } }; im.onerror = () => res(null); im.src = src; });
+    setTimeout(async () => {
+      try { for (const sh of document.styleSheets) { try { walk(sh.cssRules); } catch (e) { } } } catch (e) { return; }
+      const map = new Map(); for (const u of srcs) { const b = await toPng(u); if (b) map.set(u, b); await new Promise(r => setTimeout(r, 30)); }
+      if (!map.size) return;
+      for (const [r, pr] of hits) { const v = r.style.getPropertyValue(pr), nv = v.replace(RX, (all, q) => { const b = map.get(un(q)); return b ? 'url("' + b + '")' : all; }); if (nv !== v) r.style.setProperty(pr, nv, r.style.getPropertyPriority(pr)); }
+    }, 1200);
+  })();
   function gesture(s, g, d) {
     const el = seatEl[s], f = el && el.querySelector(LOWFX.matches ? '.avf > svg' : '.avf .avch'); if (!f || !f.animate || document.body.classList.contains('nomove') || el.style.display === 'none') return;
     const kind = s === 0 ? (DEMO && demoHero ? demoHero.kind : 'tag') : (opp && opp[s] && opp[s].kind) || 'tag', c = IDLEK[kind] || IDLEK.tag;
@@ -6245,6 +6263,18 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
     gesture(ev.s, g, c.d * (kind === 'shark' || kind === 'nit' ? .9 : 1));
   }
   let idleT = 0;
+  // estado de la mesa como clases (antes eran reglas :has(), muy caras en el celular)
+  (function () {
+    const tc = document.querySelector('#mode-table .tcol'), fb = $('fbs'), th = $('theory'), wr = $('fbwrap'), ab = $('actbar');
+    const T = (el, k, v) => { if (el && el.classList.contains(k) !== v) el.classList.toggle(k, v); };
+    const sync = () => {
+      const hfb = !!(fb && fb.querySelector('.fb')), hrc = !!(fb && fb.querySelector('.recap')), hth = !!(th && !th.hidden);
+      T(tc, 'hfb', hfb); T(tc, 'hfr', hfb || hrc); T(tc, 'hany', hfb || hrc || hth);
+      T(wr, 'fbe', !!fb && !fb.firstChild); T(ab, 'hres', !!(ab && ab.querySelector(':scope>.result')));
+    };
+    sync(); const mo = new MutationObserver(sync);
+    if (fb) mo.observe(fb, { childList: true }); if (th) mo.observe(th, { attributes: true, attributeFilter: ['hidden'] }); if (ab) mo.observe(ab, { childList: true });
+  })();
   function idleTick() {
     if (document.hidden || !opp && !(DEMO && demoHero) || BG) return; const lay = $('mode-table'); if (!lay || lay.hidden || !lay.offsetParent) return;
     for (let s = 0; s < 6; s++) {
@@ -6551,7 +6581,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
   function demoOK() { return !(tour && tour.bought && !tour.over) && !sat && !SLOT.some(s => s.sat) && SLOT.length < 2; }
   function stopDemo() {
     if (!DEMO) return; DEMO = false; window.__demo = false; clearTimeout(demoTm); playTok++; queue.length = 0; gen = null; ended = true; lastAsk = null; labels = {}; playing = false;
-    if (thinkRaf) { cancelAnimationFrame(thinkRaf); thinkRaf = 0; } if (thinkSeat >= 0) { seatEl[thinkSeat].classList.remove('think', 'low'); thinkSeat = -1; }
+    if (thinkRaf) { cancelAnimationFrame(thinkRaf); thinkRaf = 0; document.querySelectorAll('.seat .plate').forEach(q => q.style.removeProperty('--p')); } if (thinkSeat >= 0) { seatEl[thinkSeat].classList.remove('think', 'low'); thinkSeat = -1; }
     SEAT_NAMES[0] = HNAME; try { setStake(curStake); } catch (e) { } SPEC = false; revealNow = false; showMap = {}; heroShown = []; stacks = [100, 100, 100, 100, 100, 100]; stacks0 = null; const sl = $('saylayer'); if (sl) sl.innerHTML = ''; $('demobadge').classList.remove('on'); opp = null; tableObj = null; lastSn = null;
     for (let s = 0; s < 6; s++) { try { seatEl[s].style.display = 'none'; betEl[s].hidden = true; } catch (e) { } }
   }
@@ -6567,7 +6597,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
     clearTimeout(demoTm); demoTm = setTimeout(demoNext, 600);
   }
   function demoNext() {
-    if (!DEMO) return; playTok++; clearTimer(); if (thinkRaf) { cancelAnimationFrame(thinkRaf); thinkRaf = 0; } if (thinkSeat >= 0) { seatEl[thinkSeat].classList.remove('think', 'low'); thinkSeat = -1; }
+    if (!DEMO) return; playTok++; clearTimer(); if (thinkRaf) { cancelAnimationFrame(thinkRaf); thinkRaf = 0; document.querySelectorAll('.seat .plate').forEach(q => q.style.removeProperty('--p')); } if (thinkSeat >= 0) { seatEl[thinkSeat].classList.remove('think', 'low'); thinkSeat = -1; }
     queue.length = 0; playing = false; labels = {}; lastAsk = null; ended = false; handDecs = []; winners = []; names = {}; heroFolded = false; prevBoard = 0; prevBets = [0, 0, 0, 0, 0, 0]; H = null; $('saylayer').innerHTML = ''; $('actbar').innerHTML = '';
     revealNow = false; showMap = {}; try { withDS(rotateOpps); } catch (e) { } SEAT_NAMES[0] = demoHero.name;
     stacks = [0, 1, 2, 3, 4, 5].map(() => Math.round(70 + Math.random() * 110)); stacks0 = stacks.slice();
@@ -6644,7 +6674,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
   }
   function focus(k) {
     if (k === slotI || !SLOT[k] || SLOT[k].off) return;
-    clearTimer(); clearAuto(); playTok++; playing = false; if (thinkRaf) { cancelAnimationFrame(thinkRaf); thinkRaf = 0; } if (thinkSeat >= 0) { seatEl[thinkSeat].classList.remove('think', 'low'); thinkSeat = -1; }
+    clearTimer(); clearAuto(); playTok++; playing = false; if (thinkRaf) { cancelAnimationFrame(thinkRaf); thinkRaf = 0; document.querySelectorAll('.seat .plate').forEach(q => q.style.removeProperty('--p')); } if (thinkSeat >= 0) { seatEl[thinkSeat].classList.remove('think', 'low'); thinkSeat = -1; }
     bgRun(slotI, bgPump); loadSlot(k); showSlotUI(); renderTiles();
   }
   function showSlotUI() {
