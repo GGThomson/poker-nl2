@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="nl2-ver" content="bc1e7ef34b">
+<meta name="nl2-ver" content="211b0b3710">
 <title>Mesa de práctica NL2</title>
 
 <style>
@@ -2937,6 +2937,12 @@ html body .recap h3{padding-right:0!important}
 }
 @keyframes dealM{0%{transform:translateY(-18px) scale(.5) rotate(-14deg);opacity:0}25%{opacity:1}75%{transform:translateY(0) scale(1.04) rotate(1deg)}100%{transform:none;opacity:1}}
 @keyframes ccTalkM{0%,100%{transform:none}50%{transform:translateY(1px)}}
+/* ===== Ronda 28: mesa tipo juego en el celular (cartas, fichas, bote y crupier se pintan en un lienzo) ===== */
+html body #felt>canvas.tcv{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1;background:none!important;border:0!important;box-shadow:none!important;margin:0!important;padding:0!important;filter:none!important;max-width:none!important}
+html.cvt body #felt .pc,html.cvt body #felt .betchip,html.cvt body #felt .flychip,html.cvt body #felt .potl,html.cvt body #felt .dealer{visibility:hidden!important;animation:none!important;transition:none!important;will-change:auto!important}
+html.cvt body #felt .boardc,html.cvt body #felt .scards{will-change:auto!important}
+/* cartas de la mesa: solo el número y el palo grande (el palo chico de la esquina repetía el símbolo) */
+html body #felt .pc .s1{display:none}
 </style>
 </head>
 <body>
@@ -5786,6 +5792,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
   const backCard = (ex, delay) => `<span class="pc mini back${ex ? ' ' + ex : ''}"${delay ? ` style="animation-delay:${delay}ms"` : ''}><b></b></span>`;
 
   function fly(from, to, txt, delay) {
+    if (TCV) { TCV.fly(from, to, txt, delay); return; }
     const d = document.createElement('div'); d.className = 'flychip ' + (parseFloat(txt) >= 20 ? 'c3' : parseFloat(txt) >= 5 ? 'c2' : 'c1'); d.textContent = txt || ''; d.style.left = from[0] + '%'; d.style.top = from[1] + '%';
     // se mueve con transform (lo hace la tarjeta gráfica) en vez de left/top, que recalculaba la página en cada fotograma
     const W = felt.clientWidth, Hh = felt.clientHeight, dx = (to[0] - from[0]) / 100 * W, dy = (to[1] - from[1]) / 100 * Hh;
@@ -5806,6 +5813,179 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
   function floatWin(seat, txt) {
     const d = document.createElement('div'); d.className = 'winfloat'; d.textContent = txt; d.style.left = LY.TP[seat][0] + '%'; d.style.top = (LY.TP[seat][1] - 8) + '%'; felt.appendChild(d); setTimeout(() => d.remove(), 1600);
   }
+
+
+  // ===== Mesa tipo juego (celular) =====
+  // Las cartas, fichas, bote y botón del crupier se siguen armando igual en la página (siguen marcando
+  // posición y tamaño), pero quedan invisibles: se pintan en un lienzo con imágenes preparadas una vez
+  // y solo se mueven. Para volver al dibujo anterior: localStorage 'nl2-cv' = '0' o ?dom=1 en la dirección.
+  const TCV = (function () {
+    try {
+      if (!matchMedia('(max-width:759px),(pointer:coarse)').matches || localStorage.getItem('nl2-cv') === '0' || /[?&]dom=1/.test(location.search)) return null;
+      const cv = document.createElement('canvas'), g = cv.getContext('2d'); if (!g || !g.roundRect) return null;
+      cv.className = 'tcv'; cv.setAttribute('aria-hidden', 'true'); felt.insertBefore(cv, seatEl[0]);
+      document.documentElement.classList.add('cvt');
+      let W = 1, H = 1, K = 1, cq = 1, raf = 0, needSync = true, fading = false, ops = [], flies = [], dlr = null;
+      const SPR = new Map(), st = new WeakMap(), imgs = new Map();
+      const now = () => performance.now();
+      // curvas de aceleración iguales a las de CSS
+      const bez = (x1, y1, x2, y2) => { const A = (a, b) => 1 - 3 * b + 3 * a, B = (a, b) => 3 * b - 6 * a, C = a => 3 * a, cal = (t, a, b) => ((A(a, b) * t + B(a, b)) * t + C(a)) * t, sl = (t, a, b) => 3 * A(a, b) * t * t + 2 * B(a, b) * t + C(a);
+        return x => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x; for (let i = 0; i < 8; i++) { const d = sl(t, x1, x2); if (Math.abs(d) < 1e-6) break; t -= (cal(t, x1, x2) - x) / d; } return cal(Math.min(1, Math.max(0, t)), y1, y2); }; };
+      const EO = bez(0, 0, .58, 1), DF = bez(.22, .8, .32, 1), FL = bez(.4, 0, .2, 1);
+      // pista de animación: [[momento, valor], ...] con la curva aplicada a cada tramo, como hace CSS
+      const tr = (k, t, ez) => { if (t <= k[0][0]) return k[0][1]; for (let i = 1; i < k.length; i++) if (t <= k[i][0]) { const a = k[i - 1], b = k[i], u = ez((t - a[0]) / (b[0] - a[0])); return a[1] + (b[1] - a[1]) * u; } return k[k.length - 1][1]; };
+      const fit = () => {
+        W = felt.clientWidth || 1; H = felt.clientHeight || 1; K = Math.min(2, window.devicePixelRatio || 1);
+        const w = Math.round(W * K), h = Math.round(H * K); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+        const pr = document.createElement('i'); pr.style.cssText = 'position:absolute;visibility:hidden;width:100cqw;height:0'; felt.appendChild(pr); cq = (pr.getBoundingClientRect().width || W) / 100; pr.remove();
+        SPR.clear(); needSync = true; kick();
+      };
+      const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+      const img = u => { let o = imgs.get(u); if (!o) { o = new Image(); o.onload = () => { SPR.clear(); needSync = true; kick(); }; o.src = u; imgs.set(u, o); } return o.complete && o.naturalWidth ? o : null; };
+      const mk = (w, h, f) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w * K)); c.height = Math.max(1, Math.ceil(h * K)); const x = c.getContext('2d'); x.scale(K, K); f(x); return c; };
+      const lin = (x, w, h, deg, stops) => { const a = deg * Math.PI / 180, dx = Math.sin(a), dy = -Math.cos(a), L = (Math.abs(w * dx) + Math.abs(h * dy)) / 2, gr = x.createLinearGradient(w / 2 - dx * L, h / 2 - dy * L, w / 2 + dx * L, h / 2 + dy * L); stops.forEach(s => gr.addColorStop(s[0], s[1])); return gr; };
+      const sprite = (key, make) => { let c = SPR.get(key); if (!c) { if (SPR.size > 400) SPR.clear(); c = make(); SPR.set(key, c); } return c; };
+      // ---- carta ----
+      const M = 14;
+      function cardSpr(c) {
+        return sprite('c|' + [c.w, c.h, c.r, c.fs, c.rk, c.su, c.col, c.back, c.shown, c.flt, c.grain, JSON.stringify(c.lay)].join('|'), () => mk(c.w + M * 2, c.h + M * 2, x => {
+          x.translate(M, M); const path = (e = 0) => { x.beginPath(); x.roundRect(-e, -e, c.w + e * 2, c.h + e * 2, c.r + e); };
+          x.save(); x.fillStyle = '#000';
+          if (c.shown) { x.shadowColor = '#f2c94c99'; x.shadowBlur = 10 * K; path(); x.fill(); }
+          else { x.shadowColor = '#0009'; x.shadowBlur = 7 * K; x.shadowOffsetY = 5 * K; path(); x.fill(); x.shadowColor = '#000c'; x.shadowBlur = 0; x.shadowOffsetY = 2 * K; path(); x.fill(); }
+          x.restore();
+          if (c.back) {
+            const t = mk(c.w, c.h, y => {
+              y.beginPath(); y.roundRect(0, 0, c.w, c.h, c.r); y.clip();
+              y.fillStyle = lin(y, c.w, c.h, 160, [[0, '#8a2620'], [1, '#5e1712']]); y.fillRect(0, 0, c.w, c.h);
+              const s = 1.1 * cq; y.strokeStyle = '#e8d3a066'; y.lineWidth = Math.max(s * Math.SQRT2 * .06, .8); y.beginPath();
+              for (let i = -c.h - s; i < c.w + c.h + s; i += s) { y.moveTo(i + c.h, 0); y.lineTo(i, c.h); } y.stroke();
+            });
+            x.save(); if (c.flt && c.flt !== 'none') x.filter = c.flt; x.drawImage(t, 0, 0, c.w, c.h); x.restore();
+          } else {
+            x.save(); path(); x.clip();
+            x.fillStyle = lin(x, c.w, c.h, 160, [[0, '#f8f0da'], [1, '#e6d7b3']]); x.fillRect(0, 0, c.w, c.h);
+            const gi = c.grain && img(c.grain); if (gi) { const pt = x.createPattern(gi, 'repeat'); if (pt) { x.globalCompositeOperation = 'multiply'; x.fillStyle = pt; x.fillRect(0, 0, c.w, c.h); x.globalCompositeOperation = 'source-over'; } }
+            x.fillStyle = c.col; x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+            for (const q of c.lay) { // q = [texto, fuente, ls, opacidad, x, y, ancho, alto, alto de línea, centrado]
+              x.font = q[1]; try { x.letterSpacing = q[2]; } catch (e) { } x.globalAlpha = q[3];
+              const m = x.measureText(q[0]), asc = m.fontBoundingBoxAscent || m.actualBoundingBoxAscent, dsc = m.fontBoundingBoxDescent || m.actualBoundingBoxDescent, tw = m.width;
+              const lh = q[8] || q[7]; x.fillText(q[0], q[4] + (q[9] ? (q[6] - tw) / 2 : 0), q[5] + (lh - (asc + dsc)) / 2 + asc);
+            }
+            try { x.letterSpacing = '0px'; } catch (e) { } x.globalAlpha = 1;
+            x.restore();
+          }
+          x.strokeStyle = '#0d0703'; x.lineWidth = 2; path(1); x.stroke();
+        }));
+      }
+      // ---- ficha de apuesta ----
+      const CC = { c1: '#8f2620', c2: '#1f4e7a', c3: '#232323' };
+      function chipSpr(d, cc, txt, font) {
+        return sprite('f|' + [d, cc, txt, font].join('|'), () => { const m = 6; return mk(d + m * 2, d + m * 2, x => {
+          const R = d / 2, cx = m + R, cy = m + R;
+          x.save(); x.shadowColor = '#0009'; x.shadowOffsetY = .2 * cq * K; x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.fillStyle = '#efe3c8'; x.fill(); x.restore();
+          x.save(); x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.clip();
+          for (let i = 0; i < 20; i++) { const a0 = -Math.PI / 2 + i * Math.PI / 10; x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, R + 1, a0, a0 + Math.PI / 10 + .002); x.closePath(); x.fillStyle = i % 2 ? cc : '#efe3c8'; x.fill(); }
+          const D = R * Math.SQRT2; x.beginPath(); x.arc(cx, cy, D * .605, 0, Math.PI * 2); x.fillStyle = '#efe3c8'; x.fill(); x.beginPath(); x.arc(cx, cy, D * .555, 0, Math.PI * 2); x.fillStyle = cc; x.fill();
+          x.restore();
+          if (txt) { x.font = font; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.shadowColor = '#000a'; x.shadowOffsetY = K; x.shadowBlur = K; x.fillText(txt, cx, cy + .5); }
+        }); });
+      }
+      // ---- botón del crupier ----
+      function dlrSpr(d, font, col, txt) {
+        return sprite('d|' + [d, font, col, txt].join('|'), () => { const m = 5; return mk(d + m * 2, d + m * 2, x => {
+          const R = d / 2, cx = m + R, cy = m + R;
+          x.save(); x.shadowColor = '#0009'; x.shadowOffsetY = .15 * cq * K; x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2);
+          const gr = x.createRadialGradient(cx, cy, 0, cx, cy, R * Math.SQRT2); gr.addColorStop(0, '#f3dc9a'); gr.addColorStop(1, '#b8913f'); x.fillStyle = gr; x.fill(); x.restore();
+          const b = .2 * cq; x.beginPath(); x.arc(cx, cy, R - b / 2, 0, Math.PI * 2); x.lineWidth = b; x.strokeStyle = '#7a5a1c'; x.stroke();
+          x.font = font; x.fillStyle = col; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, cx, cy + .5);
+        }); });
+      }
+      const opac = el => { let o = 1; for (let e = el; e && e !== felt; e = e.parentElement) { const v = parseFloat(getComputedStyle(e).opacity); if (v < 1) o *= v; if (e.getAnimations && e.getAnimations().some(q => q.playState === 'running')) fading = true; } return o; };
+      // ---- leer la mesa armada en la página ----
+      function sync(t) {
+        const fr = felt.getBoundingClientRect(); if (!fr.width) return; const sx = fr.width / (felt.offsetWidth || W) || 1, ox = fr.left + felt.clientLeft * sx, oy = fr.top + felt.clientTop * sx, list = [];
+        const box = el => { const r = el.getBoundingClientRect(); return r.width ? { x: (r.left - ox) / sx, y: (r.top - oy) / sx, w: r.width / sx, h: r.height / sx } : null; };
+        const pot = [W * ((LY && LY.POT) ? LY.POT[0] : 50) / 100, H * ((LY && LY.POT) ? LY.POT[1] : 46) / 100];
+        // cartas
+        let grain = null;
+        felt.querySelectorAll('.pc').forEach(el => {
+          const b = box(el); if (!b) return; const cl = el.classList, cs = getComputedStyle(el);
+          if (!cl.contains('back') && grain === null) { const m = /url\("?([^")]+)"?\)/.exec(cs.backgroundImage); grain = m ? m[1] : ''; }
+          const lay = [], r0 = el.getBoundingClientRect(), f1 = v => Math.round(v * 10) / 10;
+          if (!cl.contains('back')) for (const ch of el.children) { const q = getComputedStyle(ch), rr = ch.getBoundingClientRect(); if (!rr.width || q.display === 'none') continue;
+            lay.push([ch.textContent, q.fontStyle + ' ' + q.fontWeight + ' ' + q.fontSize + ' ' + q.fontFamily, q.letterSpacing === 'normal' ? '0px' : q.letterSpacing, +q.opacity, f1((rr.left - r0.left) / sx), f1((rr.top - r0.top) / sx), f1(rr.width / sx), f1(rr.height / sx), parseFloat(q.lineHeight) || 0, q.textAlign === 'center' ? 1 : 0]); }
+          const c = { w: Math.round(b.w * 10) / 10, h: Math.round(b.h * 10) / 10, r: parseFloat(cs.borderTopLeftRadius) || 4, col: cs.color, lay, back: cl.contains('back'), shown: cl.contains('shown'), flt: cl.contains('back') ? cs.filter : '', grain: cl.contains('back') ? '' : (grain || '') };
+          let s = st.get(el); if (!s) { s = { t0: t + (parseFloat(el.style.animationDelay) || 0), a: cl.contains('anim-flip') ? 'flip' : cl.contains('anim-deal') ? (el.closest('.seat') ? 'fly' : 'drop') : '' }; st.set(el, s); }
+          list.push({ k: 'c', c, b, s, o: opac(el.parentElement), pot, z: el.closest('.seat') ? 0 : 4 });
+        });
+        // fichas apostadas
+        betEl.forEach(el => {
+          if (el.hidden) { el._pp = null; return; } const b = box(el); if (!b) return; const cs = getComputedStyle(el), cc = CC[['c3', 'c2', 'c1'].find(k => el.classList.contains(k)) || 'c1'], txt = el.textContent;
+          let s = st.get(el); if (!s) { s = {}; st.set(el, s); } if (el.classList.contains('pop') && el._pp !== txt) { el._pp = txt; s.t0 = t; s.a = 'pop'; }
+          list.push({ k: 'b', d: Math.round(b.w), cc, txt, font: cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily, cx: b.x + b.w / 2, cy: b.y + b.h / 2, s });
+        });
+        // bote
+        if (!potEl.hidden && potEl.textContent) { const b = box(potEl); if (b) { const cs = getComputedStyle(potEl), bf = getComputedStyle(potEl, '::before'); list.push({ k: 'p', b, txt: potEl.textContent, bg: cs.backgroundColor, col: cs.color, font: cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily, pl: parseFloat(cs.paddingLeft) || 0, il: parseFloat(bf.left) || 0, iw: parseFloat(bf.width) || 0 }); } }
+        // botón del crupier: se desliza al nuevo asiento
+        if (!dealerEl.hidden) { const b = box(dealerEl); if (b) { const cs = getComputedStyle(dealerEl), cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+          if (!dlr || (Math.abs(dlr.tx - cx) > .5 || Math.abs(dlr.ty - cy) > .5)) { const from = dlr ? cur(dlr, t) : [cx, cy]; dlr = { fx: from[0], fy: from[1], tx: cx, ty: cy, t0: t }; }
+          list.push({ k: 'd', d: Math.round(b.w), font: cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily, col: cs.color, txt: dealerEl.textContent }); } } else dlr = null;
+        // mismo orden de capas que la página: cartas de asientos, fichas, botón, bote y cartas de la mesa arriba
+        const Z = { b: 1, d: 2, p: 3 }; list.forEach((o, i) => { o.i = i; if (o.z === undefined) o.z = Z[o.k] || 0; }); list.sort((x, y) => x.z - y.z || x.i - y.i);
+        ops = list;
+      }
+      const cur = (d, t) => { const u = EO(Math.min(1, Math.max(0, (t - d.t0) / 450))); return [d.fx + (d.tx - d.fx) * u, d.fy + (d.ty - d.fy) * u]; };
+      // ---- pintar un cuadro ----
+      function draw(t) {
+        let busy = false; g.setTransform(K, 0, 0, K, 0, 0); g.clearRect(0, 0, W, H);
+        for (const o of ops) {
+          if (o.k === 'c') {
+            const c = o.c, b = o.b, sp = cardSpr(c), s = o.s; let x = b.x + b.w / 2, y = b.y + b.h / 2, sc = 1, sxx = 1, rot = 0, al = o.o;
+            if (s.a) { const e = t - s.t0;
+              if (s.a === 'fly') { const D = 460, u = e / D; if (u < 1) { busy = true; const p = Math.max(0, u); const m = tr([[0, 1], [.7, 0], [1, 0]], p, DF); x += (o.pot[0] - x) * m; y += (o.pot[1] - y) * m; sc = tr([[0, .4], [.7, 1.04], [1, 1]], p, DF); rot = tr([[0, -28], [.7, 2], [1, 0]], p, DF); al *= tr([[0, 0], [.18, 1], [1, 1]], p, DF); } else s.a = ''; }
+              else if (s.a === 'drop') { const u = e / 340; if (u < 1) { busy = true; const p = Math.max(0, u); y += tr([[0, -18], [.75, 0], [1, 0]], p, EO); sc = tr([[0, .5], [.75, 1.04], [1, 1]], p, EO); rot = tr([[0, -14], [.75, 1], [1, 0]], p, EO); al *= tr([[0, 0], [.25, 1], [1, 1]], p, EO); } else s.a = ''; }
+              else if (s.a === 'flip') { const u = e / 380; if (u < 1) { busy = true; const p = EO(Math.max(0, u)); sxx = Math.cos((1 - p) * Math.PI / 2); sc = .9 + .1 * p; } else s.a = ''; } }
+            if (al <= .003 || sxx <= .003) continue;
+            g.save(); g.globalAlpha = al; g.translate(x, y); if (rot) g.rotate(rot * Math.PI / 180); g.scale(sc * sxx, sc); g.drawImage(sp, -b.w / 2 - M, -b.h / 2 - M, sp.width / K, sp.height / K); g.restore();
+          } else if (o.k === 'b') {
+            const sp = chipSpr(o.d, o.cc, o.txt, o.font); let sc = 1; const s = o.s;
+            if (s.a === 'pop') { const u = (t - s.t0) / 280; if (u < 1) { busy = true; sc = tr([[0, .4], [.6, 1.25], [1, 1]], u, EO); } else s.a = ''; }
+            const w = sp.width / K, h = sp.height / K; g.drawImage(sp, o.cx - w * sc / 2, o.cy - h * sc / 2, w * sc, h * sc);
+          } else if (o.k === 'p') {
+            const b = o.b; g.fillStyle = o.bg; g.beginPath(); g.roundRect(b.x, b.y, b.w, b.h, b.h / 2); g.fill();
+            if (o.iw) { const r = o.iw / 2, cx = b.x + o.il + r, cy = b.y + b.h / 2; [['#222', .6], ['#1f4e7a', .3], ['#a8322a', 0]].forEach(q => { g.beginPath(); g.arc(cx, cy - q[1] * cq, r, 0, Math.PI * 2); g.fillStyle = q[0]; g.fill(); }); }
+            g.font = o.font; g.fillStyle = o.col; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(o.txt, b.x + o.pl, b.y + b.h / 2 + .5);
+          } else if (o.k === 'd' && dlr) {
+            const sp = dlrSpr(o.d, o.font, o.col, o.txt), p = cur(dlr, t); if (t - dlr.t0 < 450) busy = true; const w = sp.width / K; g.drawImage(sp, p[0] - w / 2, p[1] - w / 2, w, w);
+          }
+        }
+        // fichas en vuelo
+        for (let i = flies.length - 1; i >= 0; i--) {
+          const f = flies[i], e = t - f.t0; if (e > 560) { flies.splice(i, 1); continue; } busy = true; if (e < 0) { const sp = chipSpr(f.d, f.cc, f.txt, f.font), w = sp.width / K; g.drawImage(sp, f.x - w / 2, f.y - w / 2, w, w); continue; }
+          const u = FL(e / 560), lerp = (a, b, c) => u < .5 ? a + (b - a) * (u / .5) : b + (c - b) * ((u - .5) / .5);
+          const x = f.x + lerp(0, f.dx * .55, f.dx), y = f.y + lerp(0, f.dy * .55 - 10, f.dy), sc = lerp(1, 1.08, .85), al = u < .5 ? 1 : 1 - (u - .5) / .5;
+          const sp = chipSpr(f.d, f.cc, f.txt, f.font), w = sp.width / K * sc; g.globalAlpha = al; g.drawImage(sp, x - w / 2, y - w / 2, w, w); g.globalAlpha = 1;
+        }
+        return busy;
+      }
+      function frame() { raf = 0; const t = now(); if (needSync) { needSync = false; fading = false; try { sync(t); } catch (e) { } } if (draw(t) || fading) { if (fading) needSync = true; kick(); } }
+      // cualquier cambio en la mesa vuelve a leerla en el siguiente cuadro
+      const REL = '.pc,.scards,.boardc,.betchip,.potl,.dealer,.seat';
+      new MutationObserver(L => { for (const m of L) { const tg = m.target.nodeType === 3 ? m.target.parentElement : m.target; if (!tg || tg === cv) continue; if (m.type === 'attributes' && m.attributeName === 'style' && tg.classList && tg.classList.contains('plate')) continue; if (tg === felt || (tg.closest && tg.closest(REL))) { needSync = true; kick(); return; } } })
+        .observe(felt, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+      if (window.ResizeObserver) { new ResizeObserver(fit).observe(felt); const ro = new ResizeObserver(() => { needSync = true; kick(); }); seatEl.forEach(e => ro.observe(e)); ro.observe(boardEl); ro.observe(potEl); } else addEventListener('resize', fit);
+      try { document.fonts && document.fonts.ready.then(() => { SPR.clear(); needSync = true; kick(); }); } catch (e) { }
+      fit();
+      return {
+        fly(from, to, txt, delay) {
+          const big = felt.classList.contains('tall'), d = Math.round((big ? 7 : 3.8) * cq), cs = getComputedStyle(betEl[0]), v = parseFloat(txt);
+          flies.push({ x: W * from[0] / 100, y: H * from[1] / 100, dx: W * (to[0] - from[0]) / 100, dy: H * (to[1] - from[1]) / 100, t0: now() + (delay || 0), d, cc: v >= 20 ? CC.c3 : v >= 5 ? CC.c2 : CC.c1, txt: txt || '', font: cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily });
+          kick();
+        }
+      };
+    } catch (e) { try { document.documentElement.classList.remove('cvt'); } catch (e2) { } return null; }
+  })();
 
   function render(sn, o) {
     if (!sn) return; o = o || {};
