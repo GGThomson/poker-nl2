@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="nl2-ver" content="00c6d79fcd">
+<meta name="nl2-ver" content="bc1e7ef34b">
 <title>Mesa de práctica NL2</title>
 
 <style>
@@ -2925,6 +2925,18 @@ html body .recap h3{padding-right:0!important}
  html body #mode-table .dealer{transition:none!important}
  html body .betbox #bet-go,html body .betbox .sz.go{animation:none!important}
 }
+/* ===== Ronda 27: celular, medido en un Redmi Note 14 (Mali-G57) ===== */
+@media (max-width:759px),(pointer:coarse){
+ /* repartir: animación que la tarjeta gráfica mueve sola (la anterior usaba medidas relativas a la mesa y se repintaba cada carta en cada cuadro) */
+ html body .anim-deal{animation:dealM .34s ease-out both!important}
+ html body .seat .anim-deal{animation:dealM .42s cubic-bezier(.22,.8,.32,1) both!important}
+ /* Don Ernesto hablando: se mueve el dibujo entero en vez del bigote por dentro */
+ html body .coach.talk [class*="cc-"]{animation:none!important}
+ html body .coach svg{will-change:transform}
+ html body .coach.talk svg{animation:ccTalkM .24s ease-in-out infinite}
+}
+@keyframes dealM{0%{transform:translateY(-18px) scale(.5) rotate(-14deg);opacity:0}25%{opacity:1}75%{transform:translateY(0) scale(1.04) rotate(1deg)}100%{transform:none;opacity:1}}
+@keyframes ccTalkM{0%,100%{transform:none}50%{transform:translateY(1px)}}
 </style>
 </head>
 <body>
@@ -5480,6 +5492,12 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
       + `<path d='${ring(.75)}' stroke='#fff' stroke-opacity='.12' stroke-width='1'/>`
       + `</g>${orn}</svg>`;
     el.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+    // celular: el desenfoque de la madera se recalculaba en la tarjeta gráfica con cada cambio sobre la mesa (congelones de 100-500 ms)
+    if (matchMedia('(max-width:759px),(pointer:coarse)').matches && document.createElement('canvas').toBlob) {
+      const tok = el._rt = (el._rt || 0) + 1, im = new Image();
+      im.onload = () => { if (el._rt !== tok) return; try { const k = Math.min(2.5, window.devicePixelRatio || 1), c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); c.toBlob(b => { if (!b || el._rt !== tok) return; if (el._rb) URL.revokeObjectURL(el._rb); el._rb = URL.createObjectURL(b); el.style.backgroundImage = 'url("' + el._rb + '")'; }); } catch (e) { } };
+      im.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+    }
     el.style.inset = `-${bw}px`;
   }
   (function () { let tm = 0; const go = () => { clearTimeout(tm); tm = setTimeout(() => { try { railArt(); } catch (e) { } }, 160); };
