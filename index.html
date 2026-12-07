@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="nl2-ver" content="211b0b3710">
+<meta name="nl2-ver" content="bb98fb5c79">
 <title>Mesa de práctica NL2</title>
 
 <style>
@@ -3184,8 +3184,9 @@ html body #felt .pc .s1{display:none}
       <div class="ctl"><label for="rake">Rake <output id="rake-o"></output></label><input type="range" id="rake" min="0" max="8" step="0.5" value="5"></div>
       <div class="ctl"><label for="hands">Manos a simular</label>
         <select id="hands"><option value="2000">2,000</option><option value="10000" selected>10,000</option><option value="30000">30,000</option><option value="100000">100,000</option></select></div>
-      <div class="ctl"><label for="seed">Semilla (mismas cartas = comparación justa)</label>
-        <div style="display:flex;gap:6px"><input type="number" id="seed" value="12345"><button class="pbtn" id="newseed">Nueva</button></div></div>
+      <div class="ctl"><label for="seed">Número de reparto (decide qué cartas salen)</label>
+        <div style="display:flex;gap:6px"><input type="number" id="seed" value="12345"><button class="pbtn" id="newseed">Nuevo</button></div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:.92em"><input type="checkbox" id="sameseed"> Repetir las mismas cartas (para comparar dos estrategias en igualdad)</label></div>
       <div class="acts"><button class="btn go" id="run">Simular</button><button class="btn" id="stop" disabled>Detener</button></div>
       <div class="prog"><span id="prog"></span></div>
     </div>
@@ -4577,6 +4578,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
     if (running) return;
     const strat = {}; SL.forEach(([k]) => strat[k] = +$('sl-' + k).value); strat.callTier = $('callTier').value; strat.bigTier = $('bigTier').value;
     const hero = heroProfile(strat), tname = $('table').value, table = makeTable(tname);
+    if (!$('sameseed').checked) $('seed').value = Math.floor(Math.random() * 900000) + 1000; // cada simulación reparte cartas nuevas
     const total = +$('hands').value, seed = (+$('seed').value | 0) || 1, cfg = { rakePct: +$('rake').value, rakeCap: 3 };
     const acc = newAcc(total); let i = 0; running = true; stopFlag = false; $('run').disabled = true; $('stop').disabled = false;
     const label = `${presetName} · ${$('table').selectedOptions[0].textContent.split(' (')[0]}`;
@@ -4617,7 +4619,7 @@ if (typeof module !== 'undefined') module.exports = { betRange, equityVs, gradeO
     if (s.wsd < 47) tips.push('Pierdes demasiados showdowns: estás pagando con manos que pierden. Pide más para pagar apuestas grandes.');
     if (s.af < 1.5) tips.push('Eres muy pasivo después del flop. Apuesta tus manos buenas para sacar valor.');
     if (s.wtsd > 38) tips.push('Llegas a showdown demasiado. Aprende a foldear parejas débiles ante apuestas.');
-    if (!tips.length) tips.push('No se ve un defecto claro en estos números. Compáralo con otras estrategias usando la misma semilla.');
+    if (!tips.length) tips.push('No se ve un defecto claro en estos números. Compáralo con otras estrategias marcando «Repetir las mismas cartas».');
     $('r-tips').innerHTML = tips.map(t => `<li>${t}</li>`).join('');
     runs.unshift({ label, n: s.n, bb: s.bb100, ci: s.ci, vpip: s.vpip, pfr: s.pfr, seed }); if (runs.length > 8) runs.pop();
     renderCmp(); drawChart(acc);
